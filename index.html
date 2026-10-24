@@ -46,12 +46,37 @@
     <!-- بدون جاوااسکریپت هم محتوای صفحه باید دیده شود؛ کلاس js فقط برای انیمیشن reveal است -->
     <script>document.documentElement.classList.add("js")</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <link rel="preload" href="assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/profile.webp" as="image">
 
     <style>
+        /* فونت محلی وزیرمتن (متغیر، همه وزن‌ها) — بدون هیچ درخواست خارجی */
+        @font-face {
+            font-family: "Vazirmatn";
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+            src: url("assets/fonts/vazirmatn-arabic.woff2") format("woff2");
+            unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+        }
+        @font-face {
+            font-family: "Vazirmatn";
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+            src: url("assets/fonts/vazirmatn-latin-ext.woff2") format("woff2");
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        @font-face {
+            font-family: "Vazirmatn";
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+            src: url("assets/fonts/vazirmatn-latin.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
         :root {
             --bg: #05070d;
             --bg2: #090d18;
@@ -173,40 +198,49 @@
             background: linear-gradient(145deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025));
             border: 1px solid var(--line);
             box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .06);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
         /* floating background lights */
         .orb {
             position: fixed;
             border-radius: 50%;
-            filter: blur(70px);
             pointer-events: none;
             z-index: -1;
-            opacity: .28
+            opacity: .35;
+            will-change: transform
         }
 
         .orb.one {
-            width: 260px;
-            height: 260px;
-            background: #246cff;
+            background: radial-gradient(circle, rgba(36, 108, 255, .55), transparent 65%)
+        }
+
+        .orb.two {
+            background: radial-gradient(circle, rgba(124, 60, 255, .5), transparent 65%)
+        }
+
+        .orb.three {
+            background: radial-gradient(circle, rgba(0, 207, 255, .45), transparent 65%)
+        }
+
+        .orb.one {
+            width: 420px;
+            height: 420px;
             top: 20%;
             left: -120px
         }
 
         .orb.two {
-            width: 300px;
-            height: 300px;
-            background: #7c3cff;
+            width: 480px;
+            height: 480px;
             right: -140px;
             top: 45%
         }
 
         .orb.three {
-            width: 220px;
-            height: 220px;
-            background: #00cfff;
+            width: 380px;
+            height: 380px;
             left: 35%;
             bottom: -130px
         }
@@ -617,7 +651,8 @@
             gap: 12px;
             width: max-content;
             padding-block: 14px;
-            animation: scroll 32s linear infinite
+            animation: scroll 32s linear infinite;
+            will-change: transform
         }
 
         .marquee:hover .marquee-track {
@@ -650,7 +685,9 @@
         /* sections */
         section {
             padding: 62px 0;
-            scroll-margin-top: 90px
+            scroll-margin-top: 90px;
+            content-visibility: auto;
+            contain-intrinsic-size: auto 640px
         }
 
         .section-head {
@@ -1248,7 +1285,7 @@
                 border-radius: 20px;
                 background: rgba(10, 14, 25, .9);
                 border: 1px solid var(--line);
-                backdrop-filter: blur(20px)
+                backdrop-filter: blur(12px)
             }
 
             .nav-links a {
@@ -1518,7 +1555,8 @@
             gap: 40px;
             width: max-content;
             align-items: baseline;
-            animation: scroll 46s linear infinite reverse
+            animation: scroll 46s linear infinite reverse;
+            will-change: transform
         }
 
         .big-track span {
@@ -1728,7 +1766,7 @@
                 </article>
 
                 <article class="tile photo glass card" style="--t:2">
-                    <img src="assets/profile.webp" alt="محمد حسین خادمی" width="370" height="370">
+                    <img src="assets/profile.webp" alt="محمد حسین خادمی" width="370" height="370" fetchpriority="high">
                 </article>
 
                 <article class="tile stat glass card exp" style="--t:3">
@@ -2019,7 +2057,7 @@
                     <div class="job-head">
                         <a class="company-logo" href="https://doondook.studio/" target="_blank" rel="noopener"
                             aria-label="وب‌سایت دوندوک">
-                            <img src="assets/doondook-logo.png" alt="لوگوی دوندوک" width="62" height="62" loading="lazy">
+                            <img src="assets/doondook-logo.png" alt="لوگوی دوندوک" width="62" height="62" loading="lazy" decoding="async">
                         </a>
                         <div>
                             <h3>کارآموزی بازی‌سازی</h3>
@@ -2038,7 +2076,7 @@
                     <div class="job-head">
                         <a class="company-logo" href="https://mafogh.com" target="_blank" rel="noopener"
                             aria-label="وب‌سایت آژانس برندینگ مافوق">
-                            <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="62" height="62" loading="lazy">
+                            <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="62" height="62" loading="lazy" decoding="async">
                         </a>
                         <div>
                             <h3>کارآموزی طراحی سایت</h3>
@@ -2055,7 +2093,7 @@
                     <div class="job-head">
                         <a class="company-logo" href="https://mafogh.com" target="_blank" rel="noopener"
                             aria-label="وب‌سایت آژانس برندینگ مافوق">
-                            <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="62" height="62" loading="lazy">
+                            <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="62" height="62" loading="lazy" decoding="async">
                         </a>
                         <div>
                             <h3>کارآموزی بازاریابی دیجیتال</h3>
@@ -2259,7 +2297,7 @@
                 '</div>';
             document.body.appendChild(pl);
             const bar = pl.querySelector(".pre-bar i");
-            const t0 = performance.now(), dur = 950;
+            const t0 = performance.now(), dur = 450;
             const fill = now => {
                 const p = Math.min(1, (now - t0) / dur);
                 bar.style.width = p * 100 + "%";
