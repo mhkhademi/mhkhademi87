@@ -46,55 +46,48 @@
     <!-- بدون جاوااسکریپت هم محتوای صفحه باید دیده شود؛ کلاس js فقط برای انیمیشن reveal است -->
     <script>document.documentElement.classList.add("js")</script>
 
-    <link rel="preload" href="assets/fonts/rokh/Rokh-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/rokh/Rokh-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Estedad/Estedad-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Estedad/Estedad-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/profile.webp" as="image">
 
     <style>
-        /* فونت رخ (تمرکز طراحی) — وزن‌های استفاده‌شده در صفحه */
+
+        /* فونت استعداد (متن‌باز) — سلسله‌مراتب وزن: Light برای متن توخالی، Medium بدنه، Bold تاکید، ExtraBold تیترها */
         @font-face {
-            font-family: "Rokh";
+            font-family: "Estedad";
+            font-style: normal;
+            font-weight: 300;
+            font-display: swap;
+            src: url("assets/fonts/Estedad/Estedad-Light.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Estedad";
             font-style: normal;
             font-weight: 400;
             font-display: swap;
-            src: url("assets/fonts/rokh/Rokh-Regular.woff2") format("woff2");
+            src: url("assets/fonts/Estedad/Estedad-Regular.woff2") format("woff2");
         }
         @font-face {
-            font-family: "Rokh";
+            font-family: "Estedad";
             font-style: normal;
             font-weight: 500;
             font-display: swap;
-            src: url("assets/fonts/rokh/Rokh-Medium.woff2") format("woff2");
+            src: url("assets/fonts/Estedad/Estedad-Medium.woff2") format("woff2");
         }
         @font-face {
-            font-family: "Rokh";
-            font-style: normal;
-            font-weight: 600;
-            font-display: swap;
-            src: url("assets/fonts/rokh/Rokh-SemiBold.woff2") format("woff2");
-        }
-        @font-face {
-            font-family: "Rokh";
+            font-family: "Estedad";
             font-style: normal;
             font-weight: 700;
             font-display: swap;
-            src: url("assets/fonts/rokh/Rokh-Bold.woff2") format("woff2");
+            src: url("assets/fonts/Estedad/Estedad-Bold.woff2") format("woff2");
         }
         @font-face {
-            font-family: "Rokh";
+            font-family: "Estedad";
             font-style: normal;
             font-weight: 800;
             font-display: swap;
-            src: url("assets/fonts/rokh/Rokh-ExtraBold.woff2") format("woff2");
+            src: url("assets/fonts/Estedad/Estedad-ExtraBold.woff2") format("woff2");
         }
-        @font-face {
-            font-family: "Rokh";
-            font-style: normal;
-            font-weight: 900;
-            font-display: swap;
-            src: url("assets/fonts/rokh/Rokh-Black.woff2") format("woff2");
-        }
-
         /* فونت وزیرمتن جاسازی‌شده (base64) — بدون درخواست شبکه و سازگار با file:// */
         @font-face {
             font-family: "Vazirmatn";
@@ -164,9 +157,8 @@
                 radial-gradient(circle at 90% 12%, rgba(133, 78, 255, .12), transparent 26%),
                 radial-gradient(circle at 50% 65%, rgba(30, 180, 255, .055), transparent 34%),
                 var(--bg);
-            font-family: "Rokh", "Vazirmatn", Tahoma, sans-serif;
-            /* فونت رخ فاصله خیلی باریکی دارد؛ جبران می‌شود */
-            word-spacing: .16em;
+            font-family: "Estedad", "Vazirmatn", Tahoma, sans-serif;
+            word-spacing: .05em;
             font-weight: 500;
             font-size: 17px;
             overflow-x: hidden;
@@ -541,6 +533,7 @@
         }
 
         h1 {
+            font-weight: 800;
             font-size: clamp(40px, 5.4vw, 66px);
             line-height: 1.12;
             margin: 16px 0 14px;
@@ -759,6 +752,7 @@
         }
 
         h2 {
+            font-weight: 800;
             font-size: clamp(28px, 4vw, 42px);
             margin: 7px 0 0
         }
@@ -1613,7 +1607,7 @@
 
         .big-track span {
             font-size: clamp(58px, 9vw, 128px);
-            font-weight: 900;
+            font-weight: 300;
             white-space: nowrap;
             color: transparent;
             -webkit-text-stroke: 1.5px rgba(255, 255, 255, .15);
