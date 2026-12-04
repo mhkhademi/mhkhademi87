@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0a0b0e" id="metaTheme">
+    <meta name="theme-color" content="#f5f2eb" id="metaTheme">
     <meta name="description" content="وب‌سایت شخصی محمد حسین خادمی — دانشجوی مهندسی کامپیوتر و برنامه‌نویس؛ پایتون، جنگو، وردپرس و فلاتر">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>محمد حسین خادمی | برنامه‌نویس و دانشجوی مهندسی کامپیوتر</title>
+    <title>محمد حسین خادمی — برنامه‌نویس و دانشجوی مهندسی کامپیوتر</title>
 
     <link rel="canonical" href="https://mhkhademi87.ir/">
 
@@ -43,12 +43,11 @@
     }
     </script>
 
-    <!-- اعمال تم ذخیره‌شده پیش از رندر برای جلوگیری از پرش رنگ -->
     <script>
         (function () {
             try {
-                var t = localStorage.getItem("theme");
-                if (t === "light" || t === "dark") {
+                var t = localStorage.getItem("mhkh_theme");
+                if (t === "dark" || t === "light") {
                     document.documentElement.setAttribute("data-theme", t);
                 }
             } catch (e) {}
@@ -56,7 +55,7 @@
     </script>
 
     <link rel="preload" href="assets/fonts/Estedad/Estedad-Medium.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/Estedad/Estedad-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Estedad/Estedad-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/profile.webp" as="image">
 
     <style>
@@ -90,40 +89,37 @@
         }
 
         :root,
-        [data-theme="dark"] {
-            --bg: #0a0b0e;
-            --surface: #111318;
-            --surface-hover: #171a22;
-            --border: rgba(255, 255, 255, 0.09);
-            --border-strong: rgba(255, 255, 255, 0.18);
-            --text: #f3f4f6;
-            --muted: #9ca3af;
-            --dim: #6b7280;
-            --accent: #3b82f6;
-            --accent-soft: rgba(59, 130, 246, 0.12);
-            --accent-text: #60a5fa;
-            --green: #10b981;
-            --green-soft: rgba(16, 185, 129, 0.12);
-            --nav-bg: rgba(10, 11, 14, 0.92);
-            --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+        [data-theme="light"] {
+            --bg: #f5f2eb;
+            --surface: #fbf9f5;
+            --surface-2: #ede9df;
+            --ink: #141413;
+            --ink-muted: #52514c;
+            --ink-dim: #78766f;
+            --line: rgba(20, 20, 19, 0.12);
+            --line-strong: rgba(20, 20, 19, 0.28);
+            --accent: #d9480f;
+            --accent-hover: #b83a09;
+            --accent-soft: rgba(217, 72, 15, 0.1);
+            --green: #15803d;
+            --green-soft: rgba(21, 128, 61, 0.12);
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
 
-        [data-theme="light"] {
-            --bg: #f7f6f2;
-            --surface: #ffffff;
-            --surface-hover: #f1f0eb;
-            --border: rgba(17, 24, 39, 0.1);
-            --border-strong: rgba(17, 24, 39, 0.22);
-            --text: #111827;
-            --muted: #4b5563;
-            --dim: #6b7280;
-            --accent: #2563eb;
-            --accent-soft: rgba(37, 99, 235, 0.09);
-            --accent-text: #1d4ed8;
-            --green: #059669;
-            --green-soft: rgba(5, 150, 105, 0.1);
-            --nav-bg: rgba(247, 246, 242, 0.94);
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        [data-theme="dark"] {
+            --bg: #111110;
+            --surface: #191917;
+            --surface-2: #22221f;
+            --ink: #f3f0e8;
+            --ink-muted: #b3b0a6;
+            --ink-dim: #7c7a72;
+            --line: rgba(243, 240, 232, 0.11);
+            --line-strong: rgba(243, 240, 232, 0.28);
+            --accent: #ff6b3d;
+            --accent-hover: #ff825c;
+            --accent-soft: rgba(255, 107, 61, 0.14);
+            --green: #4ade80;
+            --green-soft: rgba(74, 222, 128, 0.14);
         }
 
         *, *::before, *::after {
@@ -132,19 +128,17 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 84px;
+            scroll-padding-top: 24px;
         }
 
         body {
             margin: 0;
-            background-color: var(--bg);
-            color: var(--text);
+            background: var(--bg);
+            color: var(--ink);
             font-family: "Estedad", system-ui, -apple-system, Tahoma, sans-serif;
-            font-weight: 400;
             font-size: 16px;
             line-height: 1.8;
             -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
         }
 
         ::selection {
@@ -173,1234 +167,1170 @@
         :is(a, button):focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 2px;
-            border-radius: 8px;
+            border-radius: 6px;
         }
 
         .icon {
-            width: 1.1em;
-            height: 1.1em;
+            width: 1.05em;
+            height: 1.05em;
             fill: currentColor;
             display: inline-block;
-            vertical-align: -0.18em;
+            vertical-align: -0.15em;
             flex-shrink: 0;
         }
 
-        .container {
-            width: min(1080px, calc(100% - 32px));
-            margin-inline: auto;
+        /* ── Main Shell: Sticky Rail + Editorial Canvas ── */
+        .shell {
+            width: min(1240px, calc(100% - 32px));
+            margin: 28px auto 48px;
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 36px;
+            align-items: start;
         }
 
-        /* ── Navigation ── */
-        .site-header {
+        /* ── Right Sticky Rail (Identity Dossier) ── */
+        .rail {
             position: sticky;
-            top: 0;
-            z-index: 50;
-            background: var(--nav-bg);
-            border-bottom: 1px solid var(--border);
+            top: 24px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 20px;
         }
 
-        .nav-inner {
+        .rail-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 64px;
-            gap: 16px;
+            margin-bottom: 16px;
         }
 
         .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+            font-family: var(--mono);
             font-weight: 800;
-            font-size: 17px;
-            letter-spacing: -0.01em;
-        }
-
-        .brand-badge {
-            display: inline-grid;
-            place-items: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
-            background: var(--accent-soft);
-            color: var(--accent-text);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 13px;
-            font-weight: 700;
-            border: 1px solid var(--border);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-links a {
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--muted);
-            transition: color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--text);
-            background: var(--surface-hover);
-        }
-
-        .nav-actions {
-            display: flex;
+            font-size: 15px;
+            letter-spacing: 0.02em;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
         }
 
-        .icon-btn {
-            width: 38px;
-            height: 38px;
+        .brand-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .theme-btn {
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--surface);
+            border: 1px solid var(--line);
+            background: var(--bg);
             display: inline-grid;
             place-items: center;
-            color: var(--muted);
+            color: var(--ink-muted);
             transition: border-color 0.15s ease, color 0.15s ease;
         }
 
-        .icon-btn:hover {
-            border-color: var(--border-strong);
-            color: var(--text);
+        .theme-btn:hover {
+            border-color: var(--line-strong);
+            color: var(--ink);
         }
 
-        .nav-toggle {
-            display: none;
+        .avatar-frame {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            aspect-ratio: 1 / 1;
+            background: var(--surface-2);
+            margin-bottom: 16px;
         }
 
-        /* ── Hero ── */
-        .hero {
-            padding: 56px 0 40px;
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.45fr 0.95fr;
-            gap: 32px;
-            align-items: center;
-        }
-
-        .status-pill {
+        .status-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 5px 13px;
+            gap: 6px;
+            padding: 4px 10px;
             border-radius: 999px;
-            background: var(--green-soft);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            font-size: 12px;
+            font-weight: 600;
             color: var(--green);
-            font-size: 13px;
-            font-weight: 500;
-            margin-bottom: 18px;
         }
 
-        .status-dot {
+        .status-tag i {
             width: 7px;
             height: 7px;
             border-radius: 50%;
             background: var(--green);
         }
 
-        .hero h1 {
-            margin: 0 0 14px;
-            font-size: clamp(32px, 4.6vw, 48px);
+        .rail-name {
+            margin: 0 0 2px;
+            font-size: 21px;
             font-weight: 800;
-            line-height: 1.25;
-            letter-spacing: -0.02em;
+            line-height: 1.3;
         }
 
-        .hero-lead {
-            margin: 0 0 26px;
-            color: var(--muted);
-            font-size: 17px;
-            max-width: 56ch;
+        .rail-role {
+            margin: 0 0 14px;
+            font-size: 13.5px;
+            color: var(--ink-muted);
         }
 
-        .hero-actions {
+        .rail-specs {
+            display: grid;
+            gap: 8px;
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .spec-item {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .spec-item span {
+            color: var(--ink-dim);
+        }
+
+        .spec-item strong {
+            font-weight: 600;
+        }
+
+        .rail-nav {
+            display: grid;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .rail-nav a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .rail-nav a span.num {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--ink-dim);
+        }
+
+        .rail-nav a:hover,
+        .rail-nav a.active {
+            background: var(--surface-2);
+            color: var(--ink);
+        }
+
+        .rail-nav a.active span.num {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .rail-cta {
+            display: grid;
+            gap: 8px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            padding: 11px 18px;
-            border-radius: 11px;
-            font-size: 14px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
             font-weight: 600;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
             transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
         }
 
         .btn:hover {
+            border-color: var(--line-strong);
             transform: translateY(-1px);
-            border-color: var(--border-strong);
-            background: var(--surface-hover);
         }
 
-        .btn-primary {
+        .btn-accent {
             background: var(--accent);
             border-color: var(--accent);
             color: #fff;
         }
 
-        .btn-primary:hover {
-            background: var(--accent-text);
-            border-color: var(--accent-text);
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
             color: #fff;
         }
 
-        /* Profile Card */
-        .profile-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 18px;
-            box-shadow: var(--shadow);
-        }
-
-        .profile-img-wrap {
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            aspect-ratio: 1 / 1;
-            background: var(--bg);
-        }
-
-        .profile-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .profile-meta {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .meta-box {
-            padding: 10px 12px;
-            border-radius: 10px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-        }
-
-        .meta-box span {
-            display: block;
-            font-size: 12px;
-            color: var(--dim);
-        }
-
-        .meta-box strong {
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        /* ── Sections ── */
-        section {
-            padding: 44px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .lazy-section {
-            content-visibility: auto;
-            contain-intrinsic-size: auto 420px;
-        }
-
-        .section-head {
+        .rail-socials {
             display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
         }
 
-        .kicker {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        .rail-socials a {
+            flex: 1;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            color: var(--ink-muted);
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .rail-socials a:hover {
+            color: var(--accent);
+            border-color: var(--line-strong);
+        }
+
+        /* ── Left Editorial Canvas ── */
+        .canvas {
+            display: grid;
+            gap: 52px;
+            min-width: 0;
+        }
+
+        /* Hero Block */
+        .hero-block {
+            padding-top: 8px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: var(--mono);
             font-size: 12px;
-            font-weight: 600;
-            color: var(--accent-text);
+            font-weight: 700;
             letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            margin: 0 0 18px;
+            font-size: clamp(32px, 4.4vw, 52px);
+            font-weight: 800;
+            line-height: 1.24;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title mark {
+            background: none;
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            margin: 0 0 28px;
+            font-size: 17px;
+            color: var(--ink-muted);
+            max-width: 62ch;
+        }
+
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .metric {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .metric b {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.2;
             margin-bottom: 4px;
         }
 
-        .section-head h2 {
+        .metric span {
+            font-size: 13px;
+            color: var(--ink-dim);
+        }
+
+        /* Section Header */
+        .sec-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--ink);
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .sec-head h2 {
             margin: 0;
-            font-size: clamp(22px, 2.8vw, 28px);
+            font-size: 22px;
             font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .section-head p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14.5px;
-            max-width: 48ch;
+        .sec-head h2 span {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--accent);
         }
 
-        /* ── About ── */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.35fr 1fr;
-            gap: 20px;
+        .sec-sub {
+            font-size: 13.5px;
+            color: var(--ink-dim);
         }
 
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 22px;
-            box-shadow: var(--shadow);
+        .lazy-sec {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 380px;
         }
 
-        .about-text p {
-            margin: 0 0 18px;
-            color: var(--muted);
-            font-size: 15.5px;
-            text-align: justify;
-        }
-
-        .focus-tags {
+        /* ── Projects (Filterable Showcase) ── */
+        .filter-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 18px;
         }
 
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 11px;
-            border-radius: 8px;
-            font-size: 12.5px;
-            font-weight: 500;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--muted);
-        }
-
-        .facts-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .fact-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-        }
-
-        .fact-row:last-child {
-            padding-bottom: 0;
-            border-bottom: 0;
-        }
-
-        .fact-row span {
-            color: var(--dim);
-        }
-
-        .fact-row strong {
+        .filter-btn {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
             font-weight: 600;
-            text-align: left;
-        }
-
-        /* ── Skills ── */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .skill-card {
+            border: 1px solid var(--line);
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 16px;
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            transition: border-color 0.15s ease, transform 0.15s ease;
+            color: var(--ink-muted);
+            transition: all 0.15s ease;
         }
 
-        .skill-card:hover {
-            border-color: var(--border-strong);
-            transform: translateY(-2px);
+        .filter-btn:hover {
+            border-color: var(--line-strong);
+            color: var(--ink);
         }
 
-        .skill-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: var(--accent-soft);
-            color: var(--accent-text);
-            display: grid;
-            place-items: center;
-            font-size: 19px;
-            flex-shrink: 0;
+        .filter-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--bg);
         }
 
-        .skill-card h3 {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .skill-card span {
-            font-size: 12.5px;
-            color: var(--dim);
-        }
-
-        /* ── Projects ── */
-        .projects-grid {
+        .projects-wrap {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            gap: 14px;
         }
 
-        .project-card {
+        .proj {
             background: var(--surface);
-            border: 1px solid var(--border);
+            border: 1px solid var(--line);
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 12px;
             transition: border-color 0.15s ease, transform 0.15s ease;
         }
 
-        .project-card:hover {
-            border-color: var(--border-strong);
+        .proj:hover {
+            border-color: var(--line-strong);
             transform: translateY(-2px);
         }
 
-        .project-head {
+        .proj.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--surface) 65%, var(--accent-soft));
+            border-color: var(--line-strong);
+        }
+
+        .proj.hidden {
+            display: none;
+        }
+
+        .proj-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-        }
-
-        .project-title-wrap {
-            display: flex;
-            align-items: center;
             gap: 10px;
         }
 
-        .project-num {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 12px;
+        .proj-badge {
+            font-family: var(--mono);
+            font-size: 11.5px;
             font-weight: 700;
-            color: var(--accent-text);
-            background: var(--accent-soft);
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--ink-muted);
         }
 
-        .project-card h3 {
-            margin: 0;
-            font-size: 17px;
-            font-weight: 700;
+        .proj.featured .proj-badge {
+            background: var(--accent);
+            color: #fff;
         }
 
-        .project-card p {
+        .proj h3 {
             margin: 0;
-            color: var(--muted);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .proj p {
+            margin: 0;
             font-size: 14px;
+            color: var(--ink-muted);
             flex: 1;
         }
 
-        .project-foot {
+        .proj-foot {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        .project-stack {
-            color: var(--dim);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 12px;
-        }
-
-        .project-links {
-            display: inline-flex;
-            align-items: center;
             gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            flex-wrap: wrap;
         }
 
-        .project-links a {
-            color: var(--accent-text);
-            font-weight: 600;
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
-        .project-links a:hover {
+        .tag {
+            font-size: 12px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            color: var(--ink-muted);
+        }
+
+        .proj-links {
+            display: inline-flex;
+            gap: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .proj-links a:hover {
             text-decoration: underline;
         }
 
-        /* ── Experience & Education ── */
-        .exp-list {
+        /* ── Experience Timeline ── */
+        .timeline {
+            position: relative;
             display: grid;
-            gap: 14px;
-        }
-
-        .exp-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            display: grid;
-            grid-template-columns: 52px 1fr;
             gap: 16px;
-            align-items: start;
+            padding-right: 22px;
         }
 
-        .exp-logo {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            right: 5px;
+            width: 2px;
+            background: var(--line);
+        }
+
+        .tl-item {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            top: 24px;
+            right: -22px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2.5px solid var(--accent);
+        }
+
+        .tl-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .tl-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
             background: #fff;
-            padding: 6px;
+            border: 1px solid var(--line);
+            padding: 5px;
+            flex-shrink: 0;
             display: grid;
             place-items: center;
-            overflow: hidden;
         }
 
-        .exp-logo img {
+        .tl-logo img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
 
-        .exp-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
-            flex-wrap: wrap;
+        .tl-meta {
+            flex: 1;
+            min-width: 0;
         }
 
-        .exp-top h3 {
+        .tl-meta h3 {
             margin: 0;
-            font-size: 16.5px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 800;
         }
 
-        .exp-date {
+        .tl-org {
             font-size: 13px;
-            color: var(--dim);
-        }
-
-        .exp-org {
-            display: inline-block;
-            font-size: 13.5px;
+            color: var(--accent);
             font-weight: 600;
-            color: var(--accent-text);
-            margin: 2px 0 8px;
         }
 
-        .exp-card p {
+        .tl-date {
+            font-size: 12.5px;
+            color: var(--ink-dim);
+            white-space: nowrap;
+        }
+
+        .tl-item p {
             margin: 0 0 10px;
             font-size: 14px;
-            color: var(--muted);
+            color: var(--ink-muted);
         }
 
-        .edu-grid {
+        .edu-row {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
-            margin-top: 20px;
+            margin-top: 18px;
         }
 
-        .edu-card {
+        .edu-box {
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 18px 20px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .edu-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--accent-soft);
-            color: var(--accent-text);
-            display: grid;
-            place-items: center;
-            font-size: 20px;
-            flex-shrink: 0;
-        }
-
-        .edu-card h3 {
-            margin: 0 0 2px;
-            font-size: 16px;
-            font-weight: 700;
-        }
-
-        .edu-card p {
-            margin: 0;
-            font-size: 13.5px;
-            color: var(--muted);
-        }
-
-        /* ── Contact ── */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .contact-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            border: 1px solid var(--line);
             border-radius: 14px;
             padding: 16px 18px;
             display: flex;
             align-items: center;
             gap: 14px;
-            transition: border-color 0.15s ease, transform 0.15s ease;
         }
 
-        .contact-card:hover {
-            border-color: var(--border-strong);
-            transform: translateY(-2px);
-        }
-
-        .contact-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
+        .edu-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             background: var(--accent-soft);
-            color: var(--accent-text);
+            color: var(--accent);
             display: grid;
             place-items: center;
-            font-size: 19px;
+            font-size: 18px;
             flex-shrink: 0;
         }
 
-        .contact-icon img {
-            width: 22px;
-            height: 22px;
+        .edu-box h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 800;
         }
 
-        .contact-info {
+        .edu-box p {
+            margin: 2px 0 0;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        /* ── Categorized Stack Pillars ── */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .pillar {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .pillar h3 {
+            margin: 0 0 14px;
+            font-size: 15px;
+            font-weight: 800;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .stack-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .stack-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .stack-row b {
+            font-weight: 700;
+        }
+
+        .stack-row span {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--ink-muted);
+        }
+
+        /* ── Contact & Quick Copy ── */
+        .contact-panel {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .c-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: border-color 0.15s ease;
+        }
+
+        .c-card:hover {
+            border-color: var(--line-strong);
+        }
+
+        .c-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .c-ico img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .c-body {
             flex: 1;
             min-width: 0;
         }
 
-        .contact-info span {
+        .c-body span {
             display: block;
-            font-size: 12.5px;
-            color: var(--dim);
+            font-size: 12px;
+            color: var(--ink-dim);
         }
 
-        .contact-info strong {
+        .c-body a {
             display: block;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
-        .contact-arrow {
-            color: var(--dim);
-            font-size: 14px;
+        .copy-btn {
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
+
+        .copy-btn.copied {
+            background: var(--green-soft);
+            border-color: var(--green);
+            color: var(--green);
         }
 
         /* ── Footer ── */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 26px 0 36px;
-            margin-top: 12px;
-        }
-
-        .footer-inner {
+        .canvas-footer {
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 12px;
             flex-wrap: wrap;
-            font-size: 13.5px;
-            color: var(--dim);
-        }
-
-        .footer-links {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .footer-links a {
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--muted);
             font-size: 13px;
-            transition: color 0.15s ease, border-color 0.15s ease;
+            color: var(--ink-dim);
         }
 
-        .footer-links a:hover {
-            color: var(--text);
-            border-color: var(--border-strong);
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 900px) {
-            .hero-grid,
-            .about-grid {
+        /* ── Mobile / Tablet ── */
+        @media (max-width: 960px) {
+            .shell {
                 grid-template-columns: 1fr;
+                gap: 28px;
+                margin-top: 16px;
             }
-            .profile-card {
-                max-width: 400px;
+            .rail {
+                position: static;
             }
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 720px) {
-            .nav-toggle {
-                display: inline-grid;
-            }
-            .nav-links {
+            .rail-nav {
                 display: none;
-                position: absolute;
-                top: 64px;
-                inset-inline: 0;
-                background: var(--nav-bg);
-                border-bottom: 1px solid var(--border);
-                padding: 12px 16px 18px;
-                flex-direction: column;
-                align-items: stretch;
             }
-            .nav-links.open {
-                display: flex;
-            }
-            .projects-grid,
-            .edu-grid,
-            .contact-grid {
+            .pillars {
                 grid-template-columns: 1fr;
-            }
-            .hero {
-                padding: 36px 0 28px;
             }
         }
 
-        @media (max-width: 480px) {
-            .skills-grid {
+        @media (max-width: 640px) {
+            .metrics-strip,
+            .projects-wrap,
+            .edu-row,
+            .contact-panel {
                 grid-template-columns: 1fr;
             }
-            .exp-card {
-                grid-template-columns: 1fr;
+            .tl-head {
+                flex-wrap: wrap;
+            }
+            .tl-date {
+                width: 100%;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-            *, *::before, *::after {
-                transition: none !important;
-            }
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; }
         }
     </style>
 </head>
 
 <body>
-    <!-- Inline SVG Icon Sprite (فقط آیکون‌های استفاده‌شده) -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
         <symbol id="i-phone" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></symbol>
-        <symbol id="i-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
-        <symbol id="i-school" viewBox="0 0 640 512"><path d="M337.8 5.4C327-1.8 313-1.8 302.2 5.4L166.3 96 48 96C21.5 96 0 117.5 0 144L0 464c0 26.5 21.5 48 48 48l208 0 0-96c0-35.3 28.7-64 64-64s64 28.7 64 64l0 96 208 0c26.5 0 48-21.5 48-48l0-320c0-26.5-21.5-48-48-48L473.7 96 337.8 5.4zM96 192l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64c0-8.8 7.2-16 16-16zm400 16c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64zM96 320l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64c0-8.8 7.2-16 16-16zm400 16c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64zM232 176a88 88 0 1 1 176 0 88 88 0 1 1 -176 0z"/></symbol>
-        <symbol id="i-seo" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zm-312 8l0 64c0 13.3 10.7 24 24 24s24-10.7 24-24l0-64c0-13.3-10.7-24-24-24s-24 10.7-24 24zm80-96l0 160c0 13.3 10.7 24 24 24s24-10.7 24-24l0-160c0-13.3-10.7-24-24-24s-24 10.7-24 24zm80 64l0 96c0 13.3 10.7 24 24 24s24-10.7 24-24l0-96c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol>
-        <symbol id="i-mobile" viewBox="0 0 384 512"><path d="M16 64C16 28.7 44.7 0 80 0L304 0c35.3 0 64 28.7 64 64l0 384c0 35.3-28.7 64-64 64L80 512c-35.3 0-64-28.7-64-64L16 64zM224 448a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM304 64L80 64l0 320 224 0 0-320z"/></symbol>
         <symbol id="i-mail" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
-        <symbol id="i-ext" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3l0 82.7c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 32C35.8 32 0 67.8 0 112L0 432c0 44.2 35.8 80 80 80l320 0c44.2 0 80-35.8 80-80l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-320c0-8.8 7.2-16 16-16l112 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 32z"/></symbol>
-        <symbol id="i-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></symbol>
-        <symbol id="i-uni" viewBox="0 0 512 512"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol>
-        <symbol id="i-leaf" viewBox="0 0 512 512"><path d="M272 96c-78.6 0-145.1 51.5-167.7 122.5c33.6-17 71.5-26.5 111.7-26.5l88 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0-72 0c-16.6 0-32.7 1.9-48.3 5.4c-25.9 5.9-49.9 16.4-71.4 30.7C38.3 298.8 0 364.9 0 440l0 16c0 13.3 10.7 24 24 24s24-10.7 24-24l0-16c0-48.7 20.7-92.5 53.8-123.2C121.6 392.3 190.3 448 272 448l1 0c132.1-.7 239-130.9 239-291.4c0-42.6-7.5-83.1-21.1-119.6c-2.6-6.9-12.7-6.6-16.2-.1C455.9 72.1 418.7 96 376 96L272 96z"/></symbol>
         <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></symbol>
-        <symbol id="i-python" viewBox="0 0 448 512"><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"/></symbol>
-        <symbol id="i-wp" viewBox="0 0 512 512"><path d="M61.7 169.4l101.5 278C92.2 413 43.3 340.2 43.3 256c0-30.9 6.6-60.1 18.4-86.6zm337.9 75.9c0-26.3-9.4-44.5-17.5-58.7-10.8-17.5-20.9-32.4-20.9-49.9 0-19.6 14.8-37.8 35.7-37.8.9 0 1.8.1 2.8.2-37.9-34.7-88.3-55.9-143.7-55.9-74.3 0-139.7 38.1-177.8 95.9 5 .2 9.7.3 13.7.3 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l77.5 230.4L249.8 247l-33.1-90.8c-11.5-.7-22.3-2-22.3-2-11.5-.7-10.1-18.2 1.3-17.5 0 0 35.1 2.7 56 2.7 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l76.9 228.7 21.2-70.9c9-29.4 16-50.5 16-68.7zm-139.9 29.3l-63.8 185.5c19.1 5.6 39.2 8.7 60.1 8.7 24.8 0 48.5-4.3 70.6-12.1-.6-.9-1.1-1.9-1.5-2.9l-65.4-179.2zm183-120.7c.9 6.8 1.4 14 1.4 21.9 0 21.6-4 45.8-16.2 76.2l-65 187.9C426.2 403 468.7 334.5 468.7 256c0-37-9.4-71.8-26-102.1zM504 256c0 136.8-111.3 248-248 248C119.2 504 8 392.7 8 256 8 119.2 119.2 8 256 8c136.7 0 248 111.2 248 248z"/></symbol>
-        <symbol id="i-html5" viewBox="0 0 384 512"><path d="M0 32l34.9 395.8L191.5 480l157.6-52.2L384 32H0zm308.2 127.9H124.4l4.1 49.4h175.6l-13.6 148.4-97.9 27v.3h-1.1l-98.7-27.3-6-75.8h47.7L138 320l53.5 14.5 53.7-14.5 6-62.2H84.3L71.5 112.2h241.1l-4.4 47.7z"/></symbol>
-        <symbol id="i-git" viewBox="0 0 448 512"><path d="M439.55 236.05L244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></symbol>
-        <symbol id="i-eye" viewBox="0 0 576 512"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></symbol>
         <symbol id="i-telegram" viewBox="0 0 496 512"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></symbol>
+        <symbol id="i-uni" viewBox="0 0 512 512"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol>
+        <symbol id="i-school" viewBox="0 0 640 512"><path d="M337.8 5.4C327-1.8 313-1.8 302.2 5.4L166.3 96 48 96C21.5 96 0 117.5 0 144L0 464c0 26.5 21.5 48 48 48l208 0 0-96c0-35.3 28.7-64 64-64s64 28.7 64 64l0 96 208 0c26.5 0 48-21.5 48-48l0-320c0-26.5-21.5-48-48-48L473.7 96 337.8 5.4zM96 192l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64c0-8.8 7.2-16 16-16zm400 16c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64zM96 320l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64c0-8.8 7.2-16 16-16zm400 16c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64zM232 176a88 88 0 1 1 176 0 88 88 0 1 1 -176 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4v-2h14v2H5z"/></symbol>
     </svg>
 
-    <header class="site-header">
-        <div class="container nav-inner">
-            <a class="brand" href="#home">
-                <span class="brand-badge">&lt;/&gt;</span>
-                <span>MHKH<span style="color:var(--accent)">.</span></span>
-            </a>
+    <div class="shell">
+        <!-- ستون ثابت هویت (Sticky Rail) -->
+        <aside class="rail" aria-label="کارت معرفی">
+            <div class="rail-top">
+                <a class="brand" href="#intro">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span>MHKH.IR</span>
+                </a>
+                <button class="theme-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
+                    <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+            </div>
 
-            <nav class="nav-links" id="navLinks" aria-label="منوی اصلی">
-                <a href="#about">درباره من</a>
-                <a href="#skills">مهارت‌ها</a>
-                <a href="#projects">پروژه‌ها</a>
-                <a href="#experience">تجربه‌ها</a>
-                <a href="#contact">تماس</a>
+            <div class="avatar-frame">
+                <img src="assets/profile.webp" alt="محمد حسین خادمی" width="330" height="330" fetchpriority="high" decoding="async">
+                <div class="status-tag"><i aria-hidden="true"></i> آماده همکاری</div>
+            </div>
+
+            <h2 class="rail-name">محمد حسین خادمی</h2>
+            <p class="rail-role">دانشجوی مهندسی کامپیوتر • برنامه‌نویس</p>
+
+            <div class="rail-specs">
+                <div class="spec-item"><span>موقعیت</span><strong>همدان، ایران</strong></div>
+                <div class="spec-item"><span>ساعت محلی</span><strong id="clock">--:--</strong></div>
+                <div class="spec-item"><span>سابقه کدنویسی</span><strong>+۷ سال (از ۱۳۹۸)</strong></div>
+                <div class="spec-item"><span>سن</span><strong>۱۸ سال</strong></div>
+            </div>
+
+            <nav class="rail-nav" aria-label="دسترسی سریع بخش‌ها">
+                <a href="#intro" class="active"><span>معرفی و رویکرد</span><span class="num">01</span></a>
+                <a href="#projects"><span>پروژه‌های منتخب</span><span class="num">02</span></a>
+                <a href="#experience"><span>سوابق و تحصیلات</span><span class="num">03</span></a>
+                <a href="#stack"><span>مهارت‌های فنی</span><span class="num">04</span></a>
+                <a href="#contact"><span>ارتباط مستقیم</span><span class="num">05</span></a>
             </nav>
 
-            <div class="nav-actions">
-                <button class="icon-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
-                    <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-sun"/></svg>
-                </button>
-                <button class="icon-btn nav-toggle" id="navToggle" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="navLinks">
-                    <svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg>
-                </button>
+            <div class="rail-cta">
+                <a class="btn btn-accent" href="assets/resume.pdf" download>
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                    دانلود رزومه (PDF)
+                </a>
+                <a class="btn" href="#contact">شروع گفتگو و همکاری</a>
             </div>
-        </div>
-    </header>
 
-    <main id="home">
-        <!-- Hero -->
-        <div class="hero">
-            <div class="container hero-grid">
-                <div>
-                    <div class="status-pill">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        آماده همکاری و پروژه‌های جدید
+            <div class="rail-socials">
+                <a href="https://github.com/mhkhademi" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                </a>
+                <a href="https://t.me/mhkh128" target="_blank" rel="noopener" aria-label="Telegram">
+                    <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>
+                </a>
+                <a href="mailto:mhkhademi87@gmail.com" aria-label="Email">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                </a>
+                <a href="tel:+989375944801" aria-label="تلفن">
+                    <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- بوم اصلی محتوا -->
+        <main class="canvas">
+            <!-- 01. Intro -->
+            <section class="hero-block" id="intro">
+                <span class="eyebrow">01 / DEVELOPER DOSSIER</span>
+                <h1 class="hero-title">
+                    تبدیل ایده‌ها به <mark>کد تمیز</mark> و پروژه‌های واقعی.
+                </h1>
+                <p class="hero-desc">
+                    من محمد حسین خادمی هستم؛ دانشجوی مهندسی کامپیوتر در دانشگاه صنعتی همدان. از سال ۱۳۹۸ با برنامه‌نویسی
+                    همراهم و در مسیر ساخت پروژه‌های وب، پایتون، جنگو و وردپرس تجربه کسب کرده‌ام. این روزها تمرکزم روی
+                    طراحی وب سریع، عمیق‌تر شدن در وردپرس و یادگیری فلاتر است.
+                </p>
+
+                <div class="metrics-strip">
+                    <div class="metric">
+                        <b>+۷ سال</b>
+                        <span>تجربه مداوم کدنویسی</span>
                     </div>
-                    <h1>محمد حسین خادمی</h1>
-                    <p class="hero-lead">
-                        دانشجوی مهندسی کامپیوتر و برنامه‌نویس؛ تمرکز اصلی من روی توسعه وب با پایتون، جنگو و وردپرس،
-                        ساخت ابزارهای کاربردی و یادگیری فلاتر است.
-                    </p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary" href="#contact">
-                            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-                            تماس با من
-                        </a>
-                        <a class="btn" href="assets/resume.pdf" download>
-                            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-                            دانلود رزومه
-                        </a>
-                        <a class="btn" href="https://github.com/mhkhademi" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-                            گیت‌هاب
-                        </a>
-                        <a class="btn" href="https://seo.mhkhademi87.ir" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true"><use href="#i-seo"/></svg>
-                            جعبه‌ابزار سئو
-                        </a>
+                    <div class="metric">
+                        <b>۳ دوره</b>
+                        <span>کارآموزی در استودیو و آژانس</span>
+                    </div>
+                    <div class="metric">
+                        <b>همدان</b>
+                        <span>دانشگاه صنعتی • علامه حلی ۱</span>
                     </div>
                 </div>
+            </section>
 
-                <aside class="profile-card">
-                    <div class="profile-img-wrap">
-                        <img src="assets/profile.webp" alt="محمد حسین خادمی" width="370" height="370" fetchpriority="high" decoding="async">
-                    </div>
-                    <div class="profile-meta">
-                        <div class="meta-box">
-                            <span>تجربه کدنویسی</span>
-                            <strong>+۷ سال (از ۱۳۹۸)</strong>
-                        </div>
-                        <div class="meta-box">
-                            <span>موقعیت و ساعت</span>
-                            <strong>همدان — <span id="clock">--:--</span></strong>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <!-- About -->
-        <section id="about">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <div class="kicker">01 / ABOUT</div>
-                        <h2>درباره من</h2>
-                    </div>
-                    <p>مسیر من بیشتر درباره یادگیری، تجربه کردن و ساختن است تا فقط بلد بودن یک تکنولوژی.</p>
+            <!-- 02. Projects -->
+            <section id="projects" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>02</span> پروژه‌های منتخب</h2>
+                    <span class="sec-sub">نمونه‌کارهای متن‌باز و ابزارهای ساخته‌شده</span>
                 </div>
 
-                <div class="about-grid">
-                    <article class="card about-text">
+                <div class="filter-bar" role="tablist" aria-label="فیلتر پروژه‌ها">
+                    <button class="filter-btn active" data-filter="all">همه پروژه‌ها</button>
+                    <button class="filter-btn" data-filter="web">وب و فرانت‌اند</button>
+                    <button class="filter-btn" data-filter="python">پایتون و بینایی ماشین</button>
+                </div>
+
+                <div class="projects-wrap">
+                    <article class="proj featured" data-cat="web">
+                        <div class="proj-top">
+                            <h3>جعبه‌ابزار سئو</h3>
+                            <span class="proj-badge">FEATURED • PWA</span>
+                        </div>
                         <p>
-                            من محمد حسین خادمی هستم؛ دانشجوی مهندسی کامپیوتر در دانشگاه صنعتی همدان. حدود ۷ سال است که
-                            با برنامه‌نویسی سروکله می‌زنم و در این مسیر با حوزه‌های مختلفی از توسعه وب، پایتون، جنگو،
-                            وردپرس و ابزارهای توسعه آشنا شده‌ام. در حال حاضر بیشتر تمرکزم روی قوی‌تر کردن پایه‌های فنی،
-                            ساخت پروژه‌های واقعی، عمیق‌تر شدن در وردپرس و یادگیری فلاتر است.
+                            دایرکتوری فارسی و راست‌به‌چپ ابزارهای روزمره سئو، محتوا و تبلیغات؛ کاملاً بدون وابستگی خارجی،
+                            سریع، قابل استفاده به‌صورت آفلاین و قابل نصب روی موبایل و دسکتاپ.
                         </p>
-                        <div class="focus-tags">
-                            <span class="tag">توسعه وب و وردپرس</span>
-                            <span class="tag">پایتون و جنگو</span>
-                            <span class="tag">در حال یادگیری فلاتر</span>
-                            <span class="tag">همدان، ایران</span>
-                        </div>
-                    </article>
-
-                    <aside class="card">
-                        <div class="kicker" style="margin-bottom:14px">مشخصات خلاصه</div>
-                        <div class="facts-list">
-                            <div class="fact-row"><span>سن</span><strong>۱۸ سال</strong></div>
-                            <div class="fact-row"><span>دانشگاه</span><strong>صنعتی همدان (مهندسی کامپیوتر)</strong></div>
-                            <div class="fact-row"><span>دبیرستان</span><strong>علامه حلی ۱ همدان</strong></div>
-                            <div class="fact-row"><span>سابقه کدنویسی</span><strong>حدود ۷ سال</strong></div>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section id="skills" class="lazy-section">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <div class="kicker">02 / STACK</div>
-                        <h2>تکنولوژی‌ها و مهارت‌ها</h2>
-                    </div>
-                    <p>سطح‌ها بر اساس تجربه عملی من در پروژه‌های شخصی و کاری نوشته شده‌اند.</p>
-                </div>
-
-                <div class="skills-grid">
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-python"/></svg></div>
-                        <div><h3>Python</h3><span>پیشرفته</span></div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-wp"/></svg></div>
-                        <div><h3>WordPress</h3><span>پیشرفته</span></div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
-                        <div><h3>Django</h3><span>متوسط</span></div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-html5"/></svg></div>
-                        <div><h3>HTML &amp; CSS</h3><span>متوسط</span></div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg></div>
-                        <div><h3>Git</h3><span>متوسط</span></div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-seo"/></svg></div>
-                        <div><h3>SEO</h3><span>مقدماتی</span></div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
-                        <div><h3>OpenCV</h3><span>پروژه‌محور</span></div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg></div>
-                        <div><h3>Flutter</h3><span>در حال یادگیری</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="lazy-section">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <div class="kicker">03 / PROJECTS</div>
-                        <h2>پروژه‌های منتخب</h2>
-                    </div>
-                    <p>چند نمونه از پروژه‌هایی که ساخته‌ام؛ لیست کامل در گیت‌هاب من در دسترس است.</p>
-                </div>
-
-                <div class="projects-grid">
-                    <article class="project-card">
-                        <div class="project-head">
-                            <div class="project-title-wrap">
-                                <span class="project-num">01</span>
-                                <h3>جعبه‌ابزار سئو</h3>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">PWA</span>
                             </div>
-                        </div>
-                        <p>دایرکتوری فارسی و راست‌به‌چپ ابزارهای روزمره سئو، محتوا و تبلیغات؛ بدون وابستگی، آفلاین و قابل نصب به‌صورت اپ (PWA).</p>
-                        <div class="project-foot">
-                            <span class="project-stack">HTML · CSS · JS</span>
-                            <div class="project-links">
-                                <a href="https://seo.mhkhademi87.ir" target="_blank" rel="noopener">نسخه آنلاین ↗</a>
+                            <div class="proj-links">
+                                <a href="https://seo.mhkhademi87.ir" target="_blank" rel="noopener">اجرای آنلاین ↗</a>
                                 <a href="https://github.com/mhkhademi/seo-toolkit" target="_blank" rel="noopener">گیت‌هاب ↗</a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <div class="project-head">
-                            <div class="project-title-wrap">
-                                <span class="project-num">02</span>
-                                <h3>شبیه‌ساز جام جهانی ۲۰۲۶</h3>
-                            </div>
+                    <article class="proj" data-cat="python">
+                        <div class="proj-top">
+                            <h3>شبیه‌ساز جام جهانی ۲۰۲۶</h3>
+                            <span class="proj-badge">PYTHON</span>
                         </div>
-                        <p>پروژه‌ای با پایتون برای شبیه‌سازی و تحلیل بازی‌های جام جهانی ۲۰۲۶؛ شبیه‌سازی نتایج، گروه‌بندی تیم‌ها و پیش‌بینی مسیر حذفی.</p>
-                        <div class="project-foot">
-                            <span class="project-stack">Python</span>
-                            <div class="project-links">
-                                <a href="https://github.com/mhkhademi/worldcup-simulator" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-head">
-                            <div class="project-title-wrap">
-                                <span class="project-num">03</span>
-                                <h3>سامانه مدیریت مدرسه</h3>
-                            </div>
-                        </div>
-                        <p>رابط کاربری فرانت‌اند برای سامانه مدیریت مدرسه؛ شامل صفحه‌های ثبت‌نام، کارنامه و مدیریت اطلاعات دانش‌آموزان.</p>
-                        <div class="project-foot">
-                            <span class="project-stack">HTML · CSS</span>
-                            <div class="project-links">
-                                <a href="https://github.com/mhkhademi/School-Management-Front-end" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
+                        <p>شبیه‌سازی و تحلیل بازی‌های جام جهانی ۲۰۲۶؛ محاسبه نتایج، گروه‌بندی تیم‌ها و پیش‌بینی مسیر حذفی.</p>
+                        <div class="proj-foot">
+                            <div class="tags"><span class="tag">Python</span></div>
+                            <div class="proj-links">
+                                <a href="https://github.com/mhkhademi/worldcup-simulator" target="_blank" rel="noopener">مشاهده کد ↗</a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <div class="project-head">
-                            <div class="project-title-wrap">
-                                <span class="project-num">04</span>
-                                <h3>تشخیص چشم با OpenCV</h3>
+                    <article class="proj" data-cat="web">
+                        <div class="proj-top">
+                            <h3>سامانه مدیریت مدرسه</h3>
+                            <span class="proj-badge">FRONTEND</span>
+                        </div>
+                        <p>رابط کاربری فرانت‌اند برای مدیریت مدرسه؛ شامل صفحه‌های ثبت‌نام، کارنامه و مدیریت اطلاعات دانش‌آموزان.</p>
+                        <div class="proj-foot">
+                            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+                            <div class="proj-links">
+                                <a href="https://github.com/mhkhademi/School-Management-Front-end" target="_blank" rel="noopener">مشاهده کد ↗</a>
                             </div>
                         </div>
-                        <p>برنامه بینایی ماشین با پایتون و OpenCV که چشم انسان را در تصویر تشخیص می‌دهد و خروجی پردازش‌شده را ذخیره می‌کند.</p>
-                        <div class="project-foot">
-                            <span class="project-stack">Python · OpenCV</span>
-                            <div class="project-links">
-                                <a href="https://github.com/mhkhademi/Eye-Detection" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
+                    </article>
+
+                    <article class="proj" data-cat="python">
+                        <div class="proj-top">
+                            <h3>تشخیص چشم با OpenCV</h3>
+                            <span class="proj-badge">VISION</span>
+                        </div>
+                        <p>برنامه بینایی ماشین با پایتون و OpenCV که چشم انسان را در تصویر تشخیص می‌دهد و خروجی را ذخیره می‌کند.</p>
+                        <div class="proj-foot">
+                            <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span></div>
+                            <div class="proj-links">
+                                <a href="https://github.com/mhkhademi/Eye-Detection" target="_blank" rel="noopener">مشاهده کد ↗</a>
                             </div>
                         </div>
                     </article>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Experience & Education -->
-        <section id="experience" class="lazy-section">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <div class="kicker">04 / EXPERIENCE &amp; EDUCATION</div>
-                        <h2>تجربه کاری و تحصیلات</h2>
-                    </div>
-                    <p>تجربه‌های عملی در کنار تحصیل در رشته مهندسی کامپیوتر.</p>
+            <!-- 03. Experience & Education -->
+            <section id="experience" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>03</span> سوابق کاری و تحصیلات</h2>
+                    <span class="sec-sub">تجربه محیط کار واقعی در کنار دانشگاه</span>
                 </div>
 
-                <div class="exp-list">
-                    <article class="exp-card">
-                        <a class="exp-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="آژانس برندینگ مافوق">
-                            <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="40" height="40" loading="lazy" decoding="async">
-                        </a>
-                        <div>
-                            <div class="exp-top">
+                <div class="timeline">
+                    <article class="tl-item">
+                        <div class="tl-head">
+                            <a class="tl-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="آژانس برندینگ مافوق">
+                                <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="34" height="34" loading="lazy" decoding="async">
+                            </a>
+                            <div class="tl-meta">
                                 <h3>کارآموزی طراحی سایت</h3>
-                                <span class="exp-date">۲۶ شهریور ۱۴۰۵ — اکنون</span>
+                                <a class="tl-org" href="https://mafogh.com" target="_blank" rel="noopener">آژانس برندینگ مافوق</a>
                             </div>
-                            <a class="exp-org" href="https://mafogh.com" target="_blank" rel="noopener">آژانس برندینگ مافوق</a>
-                            <p>کارآموزی در زمینه طراحی و پیاده‌سازی سایت با WordPress و تجربه کار در فضای یک آژانس برندینگ.</p>
-                            <div class="focus-tags">
-                                <span class="tag">WordPress</span>
-                                <span class="tag">Web Design</span>
-                            </div>
+                            <span class="tl-date">۲۶ شهریور ۱۴۰۵ — اکنون</span>
                         </div>
+                        <p>طراحی و پیاده‌سازی وب‌سایت با WordPress و تجربه کار تیمی در فضای یک آژانس برندینگ.</p>
+                        <div class="tags"><span class="tag">WordPress</span><span class="tag">Web Design</span></div>
                     </article>
 
-                    <article class="exp-card">
-                        <a class="exp-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="آژانس برندینگ مافوق">
-                            <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="40" height="40" loading="lazy" decoding="async">
-                        </a>
-                        <div>
-                            <div class="exp-top">
+                    <article class="tl-item">
+                        <div class="tl-head">
+                            <a class="tl-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="آژانس برندینگ مافوق">
+                                <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="34" height="34" loading="lazy" decoding="async">
+                            </a>
+                            <div class="tl-meta">
                                 <h3>کارآموزی بازاریابی دیجیتال</h3>
-                                <span class="exp-date">۲۶ شهریور ۱۴۰۵ — اکنون</span>
+                                <a class="tl-org" href="https://mafogh.com" target="_blank" rel="noopener">آژانس برندینگ مافوق</a>
                             </div>
-                            <a class="exp-org" href="https://mafogh.com" target="_blank" rel="noopener">آژانس برندینگ مافوق</a>
-                            <p>آشنایی عملی با فرایندهای بازاریابی دیجیتال، تولید محتوا، سئو و حضور آنلاین برندها.</p>
-                            <div class="focus-tags">
-                                <span class="tag">Digital Marketing</span>
-                                <span class="tag">SEO</span>
-                            </div>
+                            <span class="tl-date">۲۶ شهریور ۱۴۰۵ — اکنون</span>
                         </div>
+                        <p>آشنایی عملی با فرایندهای بازاریابی دیجیتال، تولید محتوا، سئو و حضور آنلاین برندها.</p>
+                        <div class="tags"><span class="tag">Digital Marketing</span><span class="tag">SEO</span></div>
                     </article>
 
-                    <article class="exp-card">
-                        <a class="exp-logo" href="https://doondook.studio/" target="_blank" rel="noopener" aria-label="استودیو دوندوک">
-                            <img src="assets/doondook-logo.png" alt="لوگوی دوندوک" width="40" height="40" loading="lazy" decoding="async">
-                        </a>
-                        <div>
-                            <div class="exp-top">
+                    <article class="tl-item">
+                        <div class="tl-head">
+                            <a class="tl-logo" href="https://doondook.studio/" target="_blank" rel="noopener" aria-label="استودیو دوندوک">
+                                <img src="assets/doondook-logo.png" alt="لوگوی دوندوک" width="34" height="34" loading="lazy" decoding="async">
+                            </a>
+                            <div class="tl-meta">
                                 <h3>کارآموزی بازی‌سازی</h3>
-                                <span class="exp-date">۱۰ مرداد ۱۴۰۵ — ۱۰ شهریور ۱۴۰۵</span>
+                                <a class="tl-org" href="https://doondook.studio/" target="_blank" rel="noopener">DoonDookStudio</a>
                             </div>
-                            <a class="exp-org" href="https://doondook.studio/" target="_blank" rel="noopener">DoonDookStudio</a>
-                            <p>تجربه کارآموزی در حوزه بازی‌سازی با تمرکز روی موتور Construct و آشنایی نزدیک با فرایند تولید بازی.</p>
-                            <div class="focus-tags">
-                                <span class="tag">Construct</span>
-                                <span class="tag">Game Development</span>
-                            </div>
+                            <span class="tl-date">۱۰ مرداد ۱۴۰۵ — ۱۰ شهریور ۱۴۰۵</span>
                         </div>
+                        <p>کارآموزی بازی‌سازی با تمرکز روی موتور Construct و آشنایی نزدیک‌تر با فرایند تولید بازی.</p>
+                        <div class="tags"><span class="tag">Construct</span><span class="tag">Game Development</span></div>
                     </article>
                 </div>
 
-                <div class="edu-grid" id="education">
-                    <article class="edu-card">
-                        <div class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-uni"/></svg></div>
+                <div class="edu-row">
+                    <div class="edu-box">
+                        <div class="edu-ico"><svg class="icon" aria-hidden="true"><use href="#i-uni"/></svg></div>
                         <div>
                             <h3>دانشگاه صنعتی همدان</h3>
-                            <p>کارشناسی مهندسی کامپیوتر — دانشجوی فعلی</p>
+                            <p>مهندسی کامپیوتر — ترم ۳ (دانشجوی فعلی)</p>
                         </div>
-                    </article>
-                    <article class="edu-card">
-                        <div class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></div>
+                    </div>
+                    <div class="edu-box">
+                        <div class="edu-ico"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></div>
                         <div>
                             <h3>دبیرستان علامه حلی ۱ همدان</h3>
                             <p>رشته ریاضی و فیزیک — دیپلم</p>
                         </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="lazy-section">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <div class="kicker">05 / CONTACT</div>
-                        <h2>تماس با من</h2>
                     </div>
-                    <p>اگر ایده، پروژه یا پیشنهادی داری، از راه‌های زیر می‌توانیم در ارتباط باشیم.</p>
+                </div>
+            </section>
+
+            <!-- 04. Stack -->
+            <section id="stack" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>04</span> مهارت‌های فنی</h2>
+                    <span class="sec-sub">تقسیم‌بندی بر اساس حوزه و سطح تجربه فعلی</span>
                 </div>
 
-                <div class="contact-grid">
-                    <a class="contact-card" href="tel:+989375944801">
-                        <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
-                        <div class="contact-info">
-                            <span>شماره تماس</span>
-                            <strong dir="ltr">+98 937 594 4801</strong>
+                <div class="pillars">
+                    <div class="pillar">
+                        <h3>توسعه وب و بک‌اند</h3>
+                        <div class="stack-list">
+                            <div class="stack-row"><b>Python</b><span>پیشرفته</span></div>
+                            <div class="stack-row"><b>WordPress</b><span>پیشرفته</span></div>
+                            <div class="stack-row"><b>Django</b><span>متوسط</span></div>
+                            <div class="stack-row"><b>HTML &amp; CSS</b><span>متوسط</span></div>
                         </div>
-                        <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-ext"/></svg>
-                    </a>
+                    </div>
 
-                    <a class="contact-card" href="https://t.me/mhkh128" target="_blank" rel="noopener">
-                        <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></div>
-                        <div class="contact-info">
-                            <span>تلگرام</span>
-                            <strong dir="ltr">@mhkh128</strong>
+                    <div class="pillar">
+                        <h3>ابزار و بهینه‌سازی</h3>
+                        <div class="stack-list">
+                            <div class="stack-row"><b>Git</b><span>متوسط</span></div>
+                            <div class="stack-row"><b>SEO</b><span>مقدماتی</span></div>
+                            <div class="stack-row"><b>Linux</b><span>کاربردی</span></div>
                         </div>
-                        <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-ext"/></svg>
-                    </a>
+                    </div>
 
-                    <a class="contact-card" href="https://eitaa.com/mhkh128" target="_blank" rel="noopener">
-                        <div class="contact-icon"><img src="assets/eitaa-logo.svg" alt="ایتا" width="22" height="22" loading="lazy"></div>
-                        <div class="contact-info">
-                            <span>ایتا</span>
-                            <strong dir="ltr">@mhkh128</strong>
+                    <div class="pillar">
+                        <h3>مسیر رشد و تجربه</h3>
+                        <div class="stack-list">
+                            <div class="stack-row"><b>Flutter</b><span>در حال یادگیری</span></div>
+                            <div class="stack-row"><b>OpenCV</b><span>پروژه‌محور</span></div>
                         </div>
-                        <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-ext"/></svg>
-                    </a>
+                    </div>
+                </div>
+            </section>
 
-                    <a class="contact-card" href="mailto:mhkhademi87@gmail.com">
-                        <div class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
-                        <div class="contact-info">
+            <!-- 05. Contact -->
+            <section id="contact" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>05</span> ارتباط مستقیم</h2>
+                    <span class="sec-sub">برای همکاری، کارآموزی یا پروژه‌های وب</span>
+                </div>
+
+                <div class="contact-panel">
+                    <div class="c-card">
+                        <div class="c-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
+                        <div class="c-body">
+                            <span>تلفن تماس</span>
+                            <a href="tel:+989375944801" dir="ltr">+98 937 594 4801</a>
+                        </div>
+                        <button class="copy-btn" data-copy="+989375944801">کپی</button>
+                    </div>
+
+                    <div class="c-card">
+                        <div class="c-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
+                        <div class="c-body">
                             <span>ایمیل</span>
-                            <strong dir="ltr">mhkhademi87@gmail.com</strong>
+                            <a href="mailto:mhkhademi87@gmail.com" dir="ltr">mhkhademi87@gmail.com</a>
                         </div>
-                        <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-ext"/></svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
+                        <button class="copy-btn" data-copy="mhkhademi87@gmail.com">کپی</button>
+                    </div>
 
-    <footer>
-        <div class="container footer-inner">
-            <small>© <span id="year">2026</span> محمد حسین خادمی — مهندسی کامپیوتر و توسعه وب</small>
-            <div class="footer-links">
-                <a href="https://github.com/mhkhademi" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://t.me/mhkh128" target="_blank" rel="noopener">Telegram</a>
-                <a href="assets/resume.pdf" download>رزومه PDF</a>
-                <a href="#home">بالای صفحه ↑</a>
-            </div>
-        </div>
-    </footer>
+                    <div class="c-card">
+                        <div class="c-ico"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></div>
+                        <div class="c-body">
+                            <span>تلگرام</span>
+                            <a href="https://t.me/mhkh128" target="_blank" rel="noopener" dir="ltr">@mhkh128</a>
+                        </div>
+                    </div>
+
+                    <div class="c-card">
+                        <div class="c-ico"><img src="assets/eitaa-logo.svg" alt="ایتا" width="20" height="20" loading="lazy"></div>
+                        <div class="c-body">
+                            <span>ایتا</span>
+                            <a href="https://eitaa.com/mhkh128" target="_blank" rel="noopener" dir="ltr">@mhkh128</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="canvas-footer">
+                <span>© <span id="year">2026</span> محمد حسین خادمی</span>
+                <a href="#intro">بازگشت به بالا ↑</a>
+            </footer>
+        </main>
+    </div>
 
     <script>
         (function () {
-            // سال جاری فوتر
-            var yearEl = document.getElementById("year");
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-            // منوی موبایل
-            var navToggle = document.getElementById("navToggle");
-            var navLinks = document.getElementById("navLinks");
-            if (navToggle && navLinks) {
-                navToggle.addEventListener("click", function () {
-                    var open = navLinks.classList.toggle("open");
-                    navToggle.setAttribute("aria-expanded", open);
-                });
-                navLinks.querySelectorAll("a").forEach(function (a) {
-                    a.addEventListener("click", function () {
-                        navLinks.classList.remove("open");
-                        navToggle.setAttribute("aria-expanded", "false");
-                    });
-                });
-            }
+            // سال جاری
+            var y = document.getElementById("year");
+            if (y) y.textContent = new Date().getFullYear();
 
             // تغییر تم روشن و تاریک
             var root = document.documentElement;
-            var themeBtn = document.getElementById("themeToggle");
-            var themeIcon = document.getElementById("themeIcon");
-            var metaTheme = document.getElementById("metaTheme");
+            var btn = document.getElementById("themeToggle");
+            var icon = document.getElementById("themeIcon");
+            var meta = document.getElementById("metaTheme");
 
-            function syncThemeUI(theme) {
-                if (themeIcon) {
-                    themeIcon.innerHTML = theme === "light"
-                        ? '<use href="#i-moon"/>'
-                        : '<use href="#i-sun"/>';
-                }
-                if (metaTheme) {
-                    metaTheme.setAttribute("content", theme === "light" ? "#f7f6f2" : "#0a0b0e");
-                }
+            function applyTheme(t) {
+                if (icon) icon.innerHTML = t === "dark" ? '<use href="#i-sun"/>' : '<use href="#i-moon"/>';
+                if (meta) meta.setAttribute("content", t === "dark" ? "#111110" : "#f5f2eb");
             }
+            applyTheme(root.getAttribute("data-theme") || "light");
 
-            syncThemeUI(root.getAttribute("data-theme") || "dark");
-
-            if (themeBtn) {
-                themeBtn.addEventListener("click", function () {
-                    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+            if (btn) {
+                btn.addEventListener("click", function () {
+                    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
                     root.setAttribute("data-theme", next);
-                    syncThemeUI(next);
-                    try { localStorage.setItem("theme", next); } catch (e) {}
+                    applyTheme(next);
+                    try { localStorage.setItem("mhkh_theme", next); } catch (e) {}
                 });
             }
 
@@ -1412,25 +1342,57 @@
                     minute: "2-digit",
                     timeZone: "Asia/Tehran"
                 });
-                var updateClock = function () { clock.textContent = fmt.format(new Date()); };
-                updateClock();
-                setInterval(updateClock, 30000);
+                var tick = function () { clock.textContent = fmt.format(new Date()); };
+                tick();
+                setInterval(tick, 30000);
             }
 
-            // هایلایت بخش فعال در منو
-            var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+            // فیلتر پروژه‌ها
+            var filterBtns = document.querySelectorAll(".filter-btn");
+            var projects = document.querySelectorAll(".proj");
+            filterBtns.forEach(function (fb) {
+                fb.addEventListener("click", function () {
+                    var cat = fb.getAttribute("data-filter");
+                    filterBtns.forEach(function (b) { b.classList.remove("active"); });
+                    fb.classList.add("active");
+                    projects.forEach(function (p) {
+                        var match = cat === "all" || p.getAttribute("data-cat") === cat;
+                        p.classList.toggle("hidden", !match);
+                    });
+                });
+            });
+
+            // کپی سریع شماره و ایمیل
+            document.querySelectorAll(".copy-btn").forEach(function (cb) {
+                cb.addEventListener("click", function () {
+                    var val = cb.getAttribute("data-copy");
+                    if (navigator.clipboard && val) {
+                        navigator.clipboard.writeText(val).then(function () {
+                            cb.textContent = "کپی شد ✓";
+                            cb.classList.add("copied");
+                            setTimeout(function () {
+                                cb.textContent = "کپی";
+                                cb.classList.remove("copied");
+                            }, 1600);
+                        });
+                    }
+                });
+            });
+
+            // هایلایت منوی سایدبار با اسکرول
+            var navLinks = Array.prototype.slice.call(document.querySelectorAll(".rail-nav a"));
             var byId = {};
-            links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+            navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
             if ("IntersectionObserver" in window) {
                 var obs = new IntersectionObserver(function (entries) {
                     entries.forEach(function (entry) {
                         var link = byId[entry.target.id];
                         if (link && entry.isIntersecting) {
-                            links.forEach(function (a) { a.classList.remove("active"); });
+                            navLinks.forEach(function (a) { a.classList.remove("active"); });
                             link.classList.add("active");
                         }
                     });
-                }, { rootMargin: "-30% 0px -60% 0px" });
+                }, { rootMargin: "-25% 0px -65% 0px" });
                 document.querySelectorAll("main section[id]").forEach(function (s) { obs.observe(s); });
             }
         })();
