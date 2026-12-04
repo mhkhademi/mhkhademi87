@@ -146,6 +146,7 @@
             font-size: 16px;
             line-height: 1.8;
             -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
         }
 
         ::selection {
@@ -200,6 +201,7 @@
         .rail {
             position: sticky;
             top: 24px;
+            min-width: 0;
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 20px;
@@ -519,8 +521,7 @@
         }
 
         .lazy-sec {
-            content-visibility: auto;
-            contain-intrinsic-size: auto 380px;
+            min-width: 0;
         }
 
         /* ── Projects (Filterable Showcase) ── */
@@ -941,7 +942,7 @@
         /* ── Mobile / Tablet ── */
         @media (max-width: 960px) {
             .shell {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 28px;
                 margin-top: 16px;
             }
@@ -952,16 +953,22 @@
                 display: none;
             }
             .pillars {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
         @media (max-width: 640px) {
+            .shell {
+                width: calc(100% - 24px);
+            }
+            .rail {
+                padding: 16px;
+            }
             .metrics-strip,
             .projects-wrap,
             .edu-row,
             .contact-panel {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
             .tl-head {
                 flex-wrap: wrap;
@@ -1068,7 +1075,7 @@
 
                 <div class="metrics-strip">
                     <div class="metric">
-                        <b>۳۴ مخزن</b>
+                        <b>۳۴ پروژه</b>
                         <span>۳۰ عمومی و ۴ خصوصی در گیت‌هاب</span>
                     </div>
                     <div class="metric">
