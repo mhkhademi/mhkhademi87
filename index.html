@@ -54,8 +54,6 @@
         })();
     </script>
 
-    <link rel="preload" href="assets/fonts/Peyda/Peyda-Medium.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/Peyda/Peyda-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/profile.webp" as="image">
 
     <style>
@@ -588,7 +586,7 @@
 
         .proj-top {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 10px;
         }
@@ -601,6 +599,8 @@
             border-radius: 6px;
             background: var(--surface-2);
             color: var(--ink-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .proj.featured .proj-badge {
@@ -704,21 +704,18 @@
         }
 
         .tl-logo {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             border-radius: 10px;
-            background: #fff;
             border: 1px solid var(--line);
-            padding: 5px;
+            overflow: hidden;
             flex-shrink: 0;
-            display: grid;
-            place-items: center;
         }
 
         .tl-logo img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
         }
 
         .tl-meta {
@@ -1018,13 +1015,13 @@
             </div>
 
             <h2 class="rail-name">محمد حسین خادمی</h2>
-            <p class="rail-role">دانشجوی مهندسی کامپیوتر • برنامه‌نویس</p>
+            <p class="rail-role">توسعه‌دهنده پایتون، جنگو و وردپرس</p>
 
             <div class="rail-specs">
-                <div class="spec-item"><span>موقعیت</span><strong>همدان، ایران</strong></div>
+                <div class="spec-item"><span>موقعیت</span><strong>همدان (امکان دورکاری)</strong></div>
                 <div class="spec-item"><span>ساعت محلی</span><strong id="clock">--:--</strong></div>
                 <div class="spec-item"><span>سابقه کدنویسی</span><strong>+۷ سال (از ۱۳۹۸)</strong></div>
-                <div class="spec-item"><span>سن</span><strong>۱۸ سال</strong></div>
+                <div class="spec-item"><span>نوع همکاری</span><strong>پروژه‌ای و پاره‌وقت</strong></div>
             </div>
 
             <nav class="rail-nav" aria-label="دسترسی سریع بخش‌ها">
@@ -1065,7 +1062,7 @@
             <section class="hero-block" id="intro">
                 <span class="eyebrow">01 / DEVELOPER DOSSIER</span>
                 <h1 class="hero-title">
-                    از کنجکاوی کدنویسی تا <mark>ساخت ابزارهایی</mark> که واقعا کار می‌کنند.
+                    از کنجکاوی <mark>کدنویسی</mark> تا <mark>ساخت ابزار</mark>هایی که واقعا کار می‌کنند.
                 </h1>
                 <p class="hero-desc">
                     من محمد حسین خادمی‌ام؛ دانشجوی مهندسی کامپیوتر که از سال ۱۳۹۸ کدنویسی برایم راهی برای ساختن و حل مسئله بوده است.
@@ -1075,12 +1072,12 @@
 
                 <div class="metrics-strip">
                     <div class="metric">
-                        <b>۳۴ پروژه</b>
-                        <span>۳۰ عمومی و ۴ خصوصی در گیت‌هاب</span>
+                        <b>۳۵ پروژه</b>
+                        <span>۳۰ عمومی و ۵ خصوصی در گیت‌هاب</span>
                     </div>
                     <div class="metric">
-                        <b>۳ دوره</b>
-                        <span>کارآموزی در استودیو و آژانس</span>
+                        <b>۲ مجموعه</b>
+                        <span>همکاری با استودیو و آژانس برندینگ</span>
                     </div>
                     <div class="metric">
                         <b>۳ محصول آنلاین</b>
@@ -1126,24 +1123,6 @@
                         </div>
                     </article>
 
-                    <article class="proj" data-cat="open">
-                        <div class="proj-top">
-                            <h3>استودیوی تدوینگر ویدیوی مافوق</h3>
-                            <span class="proj-badge">WEB APP</span>
-                        </div>
-                        <p>استودیوی تحت‌وب تدوین و ساخت ویدیوهای ارائه‌محور، موشن‌گرافیک و محتوای شبکه‌های اجتماعی؛ توسعه‌داده‌شده برای آژانس برندینگ مافوق.</p>
-                        <div class="proj-foot">
-                            <div class="tags">
-                                <span class="tag">React</span>
-                                <span class="tag">TypeScript</span>
-                                <span class="tag">FFmpeg</span>
-                            </div>
-                            <div class="proj-links">
-                                <a href="https://github.com/mhkhademi/mafogh-video-editor" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
-                            </div>
-                        </div>
-                    </article>
-
                     <article class="proj" data-cat="private">
                         <div class="proj-top">
                             <h3>سامانه معامله آنلاین طلا و مسکوکات</h3>
@@ -1165,6 +1144,40 @@
 
                     <article class="proj" data-cat="private">
                         <div class="proj-top">
+                            <h3>میز مذاکره</h3>
+                            <span class="proj-badge">PRIVATE REPO</span>
+                        </div>
+                        <p>پلتفرم همفکری و مناظره زنده ایجنت‌های هوش مصنوعی برای تحقیق در منابع علمی و گوگل، گفتگوی چندجانبه به‌صورت لحظه‌ای و تولید محتوای حرفه‌ای بدون کلیشه‌های AI.</p>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Multi-Agent</span>
+                                <span class="tag">SSE</span>
+                            </div>
+                            <span class="sec-sub">مخزن خصوصی</span>
+                        </div>
+                    </article>
+
+                    <article class="proj" data-cat="open">
+                        <div class="proj-top">
+                            <h3>استودیوی تدوینگر ویدیوی مافوق</h3>
+                            <span class="proj-badge">WEB APP</span>
+                        </div>
+                        <p>استودیوی تحت‌وب تدوین و ساخت ویدیوهای ارائه‌محور، موشن‌گرافیک و محتوای شبکه‌های اجتماعی؛ توسعه‌داده‌شده برای آژانس برندینگ مافوق.</p>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">React</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">FFmpeg</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="https://github.com/mhkhademi/mafogh-video-editor" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj" data-cat="private">
+                        <div class="proj-top">
                             <h3>ربات انتشار خودکار مقاله در وردپرس</h3>
                             <span class="proj-badge">PRIVATE REPO</span>
                         </div>
@@ -1176,20 +1189,6 @@
                                 <span class="tag">WordPress</span>
                             </div>
                             <span class="sec-sub">مخزن خصوصی</span>
-                        </div>
-                    </article>
-
-                    <article class="proj" data-cat="open">
-                        <div class="proj-top">
-                            <h3>شبیه‌ساز جام جهانی ۲۰۲۶</h3>
-                            <span class="proj-badge">OPEN SOURCE</span>
-                        </div>
-                        <p>شبیه‌سازی و تحلیل بازی‌های جام جهانی ۲۰۲۶؛ محاسبه نتایج، گروه‌بندی تیم‌ها و پیش‌بینی مسیر حذفی.</p>
-                        <div class="proj-foot">
-                            <div class="tags"><span class="tag">Python</span></div>
-                            <div class="proj-links">
-                                <a href="https://github.com/mhkhademi/worldcup-simulator" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
-                            </div>
                         </div>
                     </article>
                 </div>
@@ -1206,37 +1205,22 @@
                     <article class="tl-item">
                         <div class="tl-head">
                             <a class="tl-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="آژانس برندینگ مافوق">
-                                <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="34" height="34" loading="lazy" decoding="async">
+                                <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="46" height="46" loading="lazy" decoding="async">
                             </a>
                             <div class="tl-meta">
-                                <h3>کارآموزی طراحی سایت</h3>
+                                <h3>طراحی سایت، ابزارهای وب و بازاریابی دیجیتال</h3>
                                 <a class="tl-org" href="https://mafogh.com" target="_blank" rel="noopener">آژانس برندینگ مافوق</a>
                             </div>
                             <span class="tl-date">۲۶ شهریور ۱۴۰۵ — اکنون</span>
                         </div>
-                        <p>طراحی و پیاده‌سازی وب‌سایت با WordPress و تجربه کار تیمی در فضای یک آژانس برندینگ.</p>
-                        <div class="tags"><span class="tag">WordPress</span><span class="tag">Web Design</span></div>
-                    </article>
-
-                    <article class="tl-item">
-                        <div class="tl-head">
-                            <a class="tl-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="آژانس برندینگ مافوق">
-                                <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="34" height="34" loading="lazy" decoding="async">
-                            </a>
-                            <div class="tl-meta">
-                                <h3>کارآموزی بازاریابی دیجیتال</h3>
-                                <a class="tl-org" href="https://mafogh.com" target="_blank" rel="noopener">آژانس برندینگ مافوق</a>
-                            </div>
-                            <span class="tl-date">۲۶ شهریور ۱۴۰۵ — اکنون</span>
-                        </div>
-                        <p>آشنایی عملی با فرایندهای بازاریابی دیجیتال، تولید محتوا، سئو و حضور آنلاین برندها.</p>
-                        <div class="tags"><span class="tag">Digital Marketing</span><span class="tag">SEO</span></div>
+                        <p>طراحی و پیاده‌سازی وب‌سایت با WordPress، اجرای زیرساخت فنی سئو و تولید محتوا، و ساخت ابزارهای اختصاصی آژانس از جمله استودیوی تحت‌وب تدوین ویدیو و ربات انتشار خودکار مقاله.</p>
+                        <div class="tags"><span class="tag">WordPress</span><span class="tag">Web Design</span><span class="tag">SEO</span><span class="tag">Automation</span></div>
                     </article>
 
                     <article class="tl-item">
                         <div class="tl-head">
                             <a class="tl-logo" href="https://doondook.studio/" target="_blank" rel="noopener" aria-label="استودیو دوندوک">
-                                <img src="assets/doondook-logo.png" alt="لوگوی دوندوک" width="34" height="34" loading="lazy" decoding="async">
+                                <img src="assets/doondook-logo.svg" alt="لوگوی دوندوک" width="46" height="46" loading="lazy" decoding="async">
                             </a>
                             <div class="tl-meta">
                                 <h3>کارآموزی بازی‌سازی</h3>
