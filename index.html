@@ -847,6 +847,37 @@
             color: var(--ink-muted);
         }
 
+        /* ── Services ── */
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .service-num {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .service-card h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .service-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--ink-muted);
+            line-height: 1.75;
+        }
+
         /* ── Contact & Quick Copy ── */
         .contact-panel {
             display: grid;
@@ -1042,7 +1073,8 @@
                 <a href="#projects"><span>پروژه‌های منتخب</span><span class="num">02</span></a>
                 <a href="#experience"><span>سوابق و تحصیلات</span><span class="num">03</span></a>
                 <a href="#stack"><span>مهارت‌های فنی</span><span class="num">04</span></a>
-                <a href="#contact"><span>ارتباط مستقیم</span><span class="num">05</span></a>
+                <a href="#services"><span>حوزه‌های همکاری</span><span class="num">05</span></a>
+                <a href="#contact"><span>ارتباط مستقیم</span><span class="num">06</span></a>
             </nav>
 
             <div class="rail-cta">
@@ -1302,10 +1334,38 @@
                 </div>
             </section>
 
-            <!-- 05. Contact -->
+            <!-- 05. Services -->
+            <section id="services" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>05</span> حوزه‌های همکاری</h2>
+                    <span class="sec-sub">کارهایی که می‌توانم برای تیم یا کسب‌وکار شما انجام دهم</span>
+                </div>
+
+                <div class="pillars">
+                    <article class="service-card">
+                        <span class="service-num">01</span>
+                        <h3>طراحی سایت و فروشگاه وردپرسی</h3>
+                        <p>راه‌اندازی سایت‌های شرکتی، برندینگ و فروشگاهی با سرعت لود بالا، طراحی تمیز و زیرساخت سئوشده.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-num">02</span>
+                        <h3>توسعه بک‌اند و سامانه اختصاصی</h3>
+                        <p>طراحی و ساخت پلتفرم‌ها، وب‌اپلیکیشن‌ها و پنل‌های امن و سریع؛ از معماری دیتابیس تا استقرار روی سرور.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-num">03</span>
+                        <h3>ربات تلگرام و اتوماسیون</h3>
+                        <p>خودکارسازی فرایندهای تکراری، اتصال سرویس‌ها (API) و ساخت ابزارهای هوشمند برای افزایش بهره‌وری.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 06. Contact -->
             <section id="contact" class="lazy-sec">
                 <div class="sec-head">
-                    <h2><span>05</span> ارتباط مستقیم</h2>
+                    <h2><span>06</span> ارتباط مستقیم</h2>
                     <span class="sec-sub">برای همکاری، استخدام یا اجرای پروژه‌های وب</span>
                 </div>
 
