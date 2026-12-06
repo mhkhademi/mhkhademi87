@@ -100,12 +100,12 @@
             --surface-2: #ede9df;
             --ink: #141413;
             --ink-muted: #52514c;
-            --ink-dim: #78766f;
+            --ink-dim: #65635d;
             --line: rgba(20, 20, 19, 0.12);
             --line-strong: rgba(20, 20, 19, 0.28);
-            --accent: #d9480f;
-            --accent-hover: #b83a09;
-            --accent-soft: rgba(217, 72, 15, 0.1);
+            --accent: #c23c09;
+            --accent-hover: #a63206;
+            --accent-soft: rgba(194, 60, 9, 0.1);
             --green: #15803d;
             --green-soft: rgba(21, 128, 61, 0.12);
             --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -117,7 +117,7 @@
             --surface-2: #22221f;
             --ink: #f3f0e8;
             --ink-muted: #b3b0a6;
-            --ink-dim: #7c7a72;
+            --ink-dim: #8e8c84;
             --line: rgba(243, 240, 232, 0.11);
             --line-strong: rgba(243, 240, 232, 0.28);
             --accent: #ff6b3d;
@@ -1093,10 +1093,10 @@
                     <span class="sec-sub">گزیده‌ای از پروژه‌های متن‌باز و اختصاصی</span>
                 </div>
 
-                <div class="filter-bar" role="tablist" aria-label="فیلتر پروژه‌ها">
-                    <button class="filter-btn active" data-filter="all">همه پروژه‌ها</button>
-                    <button class="filter-btn" data-filter="private">پروژه‌های اختصاصی</button>
-                    <button class="filter-btn" data-filter="open">متن‌باز (GitHub)</button>
+                <div class="filter-bar" role="group" aria-label="فیلتر پروژه‌ها">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">همه پروژه‌ها</button>
+                    <button class="filter-btn" data-filter="private" aria-pressed="false">پروژه‌های اختصاصی</button>
+                    <button class="filter-btn" data-filter="open" aria-pressed="false">متن‌باز (GitHub)</button>
                 </div>
 
                 <div class="projects-wrap">
@@ -1118,7 +1118,7 @@
                             </div>
                             <div class="proj-links">
                                 <a href="https://seo.mhkhademi87.ir" target="_blank" rel="noopener">اجرای آنلاین ↗</a>
-                                <a href="https://github.com/mhkhademi/seo-toolkit" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
+                                <a href="https://github.com/mhkhademi/seo-toolkit" target="_blank" rel="noopener" aria-label="مشاهده جعبه‌ابزار سئو در گیت‌هاب">مشاهده در گیت‌هاب ↗</a>
                             </div>
                         </div>
                     </article>
@@ -1171,7 +1171,7 @@
                                 <span class="tag">FFmpeg</span>
                             </div>
                             <div class="proj-links">
-                                <a href="https://github.com/mhkhademi/mafogh-video-editor" target="_blank" rel="noopener">مشاهده در گیت‌هاب ↗</a>
+                                <a href="https://github.com/mhkhademi/mafogh-video-editor" target="_blank" rel="noopener" aria-label="مشاهده استودیوی تدوینگر ویدیوی مافوق در گیت‌هاب">مشاهده در گیت‌هاب ↗</a>
                             </div>
                         </div>
                     </article>
@@ -1321,7 +1321,7 @@
                             <span>تلگرام</span>
                             <a href="https://t.me/mhkh128" target="_blank" rel="noopener" dir="ltr">@mhkh128</a>
                         </div>
-                        <a class="c-action" href="https://t.me/mhkh128" target="_blank" rel="noopener">پیام ↗</a>
+                        <a class="c-action" href="https://t.me/mhkh128" target="_blank" rel="noopener" aria-label="پیام در تلگرام">پیام ↗</a>
                     </div>
 
                     <div class="c-card">
@@ -1330,7 +1330,7 @@
                             <span>ایتا</span>
                             <a href="https://eitaa.com/mhkh128" target="_blank" rel="noopener" dir="ltr">@mhkh128</a>
                         </div>
-                        <a class="c-action" href="https://eitaa.com/mhkh128" target="_blank" rel="noopener">پیام ↗</a>
+                        <a class="c-action" href="https://eitaa.com/mhkh128" target="_blank" rel="noopener" aria-label="پیام در ایتا">پیام ↗</a>
                     </div>
                 </div>
             </section>
@@ -1388,8 +1388,12 @@
             filterBtns.forEach(function (fb) {
                 fb.addEventListener("click", function () {
                     var cat = fb.getAttribute("data-filter");
-                    filterBtns.forEach(function (b) { b.classList.remove("active"); });
+                    filterBtns.forEach(function (b) {
+                        b.classList.remove("active");
+                        b.setAttribute("aria-pressed", "false");
+                    });
                     fb.classList.add("active");
+                    fb.setAttribute("aria-pressed", "true");
                     projects.forEach(function (p) {
                         var match = cat === "all" || p.getAttribute("data-cat") === cat;
                         p.classList.toggle("hidden", !match);
