@@ -55,6 +55,19 @@
     </script>
 
     <link rel="preload" href="assets/profile.webp" as="image">
+    <script>
+        if (location.protocol !== "file:") {
+            ["Peyda-Regular.woff2", "Peyda-ExtraBold.woff2"].forEach(function (f) {
+                var l = document.createElement("link");
+                l.rel = "preload";
+                l.as = "font";
+                l.type = "font/woff2";
+                l.crossOrigin = "anonymous";
+                l.href = "assets/fonts/Peyda/" + f;
+                document.head.appendChild(l);
+            });
+        }
+    </script>
 
     <style>
         @font-face {
@@ -354,7 +367,7 @@
         }
 
         .rail-nav a.active span.num {
-            color: var(--accent);
+            color: var(--accent-hover);
             font-weight: 700;
         }
 
@@ -1205,7 +1218,7 @@
                     <article class="tl-item">
                         <div class="tl-head">
                             <a class="tl-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="آژانس برندینگ مافوق">
-                                <img src="assets/mafogh-logo.png" alt="لوگوی مافوق" width="46" height="46" loading="lazy" decoding="async">
+                                <img src="assets/mafogh-logo.webp" alt="لوگوی مافوق" width="46" height="46" loading="lazy" decoding="async">
                             </a>
                             <div class="tl-meta">
                                 <h3>طراحی سایت، ابزارهای وب و بازاریابی دیجیتال</h3>
