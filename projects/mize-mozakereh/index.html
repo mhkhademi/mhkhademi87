@@ -9,7 +9,267 @@
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <title>میز مذاکره — بررسی پروژه | محمد حسین خادمی</title>
 
-    </div>
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("mhkh_theme");
+                if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <style id="font-style">
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../assets/fonts/Peyda/Peyda-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../assets/fonts/Peyda/Peyda-Medium.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../assets/fonts/Peyda/Peyda-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 800; font-display: swap; src: url("../../assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2"); }
+    </style>
+    <style id="page-style">
+        :root, [data-theme="light"] {
+            --bg: #f5f2eb; --surface: #fbf9f5; --surface-2: #ede9df;
+            --ink: #141413; --ink-muted: #52514c; --ink-dim: #65635d;
+            --line: rgba(20, 20, 19, 0.12); --line-strong: rgba(20, 20, 19, 0.28);
+            --accent: #c23c09; --accent-hover: #a63206; --accent-soft: rgba(194, 60, 9, 0.1);
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        [data-theme="dark"] {
+            --bg: #111110; --surface: #191917; --surface-2: #22221f;
+            --ink: #f3f0e8; --ink-muted: #b3b0a6; --ink-dim: #8e8c84;
+            --line: rgba(243, 240, 232, 0.11); --line-strong: rgba(243, 240, 232, 0.28);
+            --accent: #ff6b3d; --accent-hover: #ff825c; --accent-soft: rgba(255, 107, 61, 0.14);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; background: var(--bg); color: var(--ink);
+            font-family: "Peyda", system-ui, -apple-system, Tahoma, sans-serif;
+            font-size: 16px; line-height: 1.85; -webkit-font-smoothing: antialiased; overflow-x: clip;
+        }
+        ::selection { background: var(--accent); color: #fff; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+        :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+        .icon { width: 1.05em; height: 1.05em; fill: currentColor; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+        .container { width: min(1040px, calc(100% - 32px)); margin-inline: auto; }
+
+        .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+        .topbar-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-muted); padding: 6px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); }
+        .back-link:hover { border-color: var(--line-strong); color: var(--ink); }
+        .topbar-right { display: flex; align-items: center; gap: 10px; }
+        .brand { font-family: var(--mono); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+        .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .theme-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; color: var(--ink-muted); }
+        .theme-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+        .case-hero { padding: 40px 0 32px; }
+        .eyebrow { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px; }
+        .case-hero h1 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.25; }
+        .case-lead { margin: 0 0 24px; font-size: 16.5px; color: var(--ink-muted); max-width: 68ch; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: transform 0.15s ease, border-color 0.15s ease; }
+        .btn:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+        .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+        .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .meta-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+        .meta-box span { display: block; font-size: 12px; color: var(--ink-dim); margin-bottom: 2px; }
+        .meta-box strong { font-size: 14.5px; font-weight: 800; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 44px; }
+        .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+        .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+        .shot figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-dim); text-align: center; }
+
+        .case-sections { display: grid; gap: 44px; padding-bottom: 56px; }
+        .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 20px; flex-wrap: wrap; }
+        .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; }
+        .sec-head h2 span { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+        .sec-sub { font-size: 13.5px; color: var(--ink-dim); }
+
+        .split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+        .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+        .card p { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+        .feat-num { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-muted); }
+
+        .cta-banner { background: linear-gradient(135deg, var(--surface) 60%, var(--accent-soft)); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .cta-banner h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+        .cta-banner p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+        footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13px; color: var(--ink-dim); }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        @media (max-width: 900px) { .meta-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            .container { width: calc(100% - 24px); }
+            .meta-grid, .split-2, .grid-3, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+            .case-hero { padding-top: 26px; }
+        }
+    </style>
+</head>
+
+<body id="top">
+<div id="app-root">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+    </svg>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="back-link" href="../../#projects">← بازگشت به پروژه‌ها</a>
+            <div class="topbar-right">
+                <a class="brand" href="../../">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span dir="ltr">mhkhademi87.ir</span>
+                </a>
+                <button class="theme-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک">
+                    <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="case-hero">
+            <span class="eyebrow">CASE STUDY • MULTI-AGENT AI PLATFORM</span>
+            <h1>میز مذاکره</h1>
+            <p class="case-lead">
+                اتاق فکر و تحریریه تعاملی مبتنی بر چند ایجنت هوش مصنوعی که به جای تولید متن‌های کلیشه‌ای تک‌مدله،
+                سر یک میز می‌نشینند، در منابع علمی معتبر و نتایج گوگل تحقیق می‌کنند، با هم مناظره می‌کنند و خروجی را دقیقاً هم‌سبک سایت شما آماده می‌کنند.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-accent" href="../../#contact">درخواست دمو و همکاری</a>
+                <a class="btn" href="../../#projects">بازگشت به لیست پروژه‌ها</a>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-box"><span>بک‌اند</span><strong>Python · FastAPI · SQLite</strong></div>
+                <div class="meta-box"><span>فرانت‌اند</span><strong>Next.js · React · TypeScript</strong></div>
+                <div class="meta-box"><span>منابع پژوهش</span><strong>Semantic Scholar · arXiv · PubMed</strong></div>
+                <div class="meta-box"><span>وضعیت کد</span><strong>مخزن خصوصی (Private)</strong></div>
+            </div>
+        </section>
+
+        <div class="gallery-grid" aria-label="تصاویر محیط میز مذاکره">
+            <figure class="shot">
+                <img src="../../assets/projects/mize-1.webp" alt="اتاق فکر و میز مذاکره زنده ایجنت‌ها" width="1024" height="464">
+                <figcaption>محیط جلسه مناظره زنده، کنترل بودجه (Eco / Pro)، انتخاب نوع خروجی و لیست ایجنت‌های حاضر</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../assets/projects/mize-2.webp" alt="مدیریت اعضای میز مذاکره و انتخاب مدل هوش مصنوعی" width="1024" height="462" loading="lazy">
+                <figcaption>مدیریت تیم تخصصی، تخصیص مدل هوش مصنوعی مجزا به هر نقش و تنظیم شخصیت هر ایجنت</figcaption>
+            </figure>
+        </div>
+
+        <div class="case-sections">
+            <section>
+                <div class="sec-head">
+                    <h2><span>01</span> مسئله و هدف پروژه</h2>
+                    <span class="sec-sub">چرا خروجی‌های تک‌مدله کافی نیستند؟</span>
+                </div>
+                <div class="split-2">
+                    <article class="card">
+                        <h3>محدودیت تولید محتوای معمولی با AI</h3>
+                        <p>
+                            متن‌هایی که با یک پرامپت ساده تولید می‌شوند معمولاً لحن کلیشه‌ای و ماشینی دارند،
+                            بدون استناد به منابع واقعی و تحلیل رقبا نوشته می‌شوند و با لحن اختصاصی سایت هماهنگ نیستند.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>شبیه‌سازی یک تحریریه واقعی</h3>
+                        <p>
+                            در «میز مذاکره» نقش‌های تخصصی (محقق علمی، منتقد، متخصص سئو و E-E-A-T، تحلیلگر مثال‌های بازار، سردبیر، نویسنده هم‌سبک و ویراستار ضدکلیشه)
+                            در حضور کاربر به‌صورت زنده بحث می‌کنند تا مقاله نهایی واقعی و دقیق باشد.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>02</span> امکانات و قابلیت‌های کلیدی</h2>
+                    <span class="sec-sub">مهندسی ایجنت‌ها، پژوهش و کنترل کیفیت</span>
+                </div>
+                <div class="grid-3">
+                    <article class="card">
+                        <span class="feat-num">01</span>
+                        <h3>پژوهش واقعی و ضد توهم</h3>
+                        <p>جستجوی همزمان در منابع علمی Semantic Scholar، arXiv و PubMed و بررسی نتایج واقعی رقبای گوگل قبل از شروع نگارش.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">02</span>
+                        <h3>مناظره زنده و مداخله کاربر</h3>
+                        <p>پخش لحظه‌ای گفتگوی ایجنت‌ها با SSE، امکان ورود مستقیم کاربر به بحث در هر لحظه، فیلتر مراحل و اسکرول هوشمند.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">03</span>
+                        <h3>هم‌سبک‌سازی با وردپرس</h3>
+                        <p>دریافت مقالات قبلی سایت از طریق WordPress REST API و استخراج DNA سبک نگارش و میانگین تعداد کلمات.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">04</span>
+                        <h3>یادگیری بلندمدت تیم</h3>
+                        <p>استخراج قوانین کلی از بازخوردهای کاربر در پایان هر جلسه برای بهبود خودکار کیفیت جلسات آینده.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">05</span>
+                        <h3>کنترل هزینه و بودجه (Eco / Pro)</h3>
+                        <p>امکان انتخاب حالت اقتصادی یا کیفیت حداکثری، شمارنده زنده توکن، سقف بودجه و تشخیص هوشمند نیاز به ویراستاری عمیق.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">06</span>
+                        <h3>ویراستاری هوشمند ضدکلیشه</h3>
+                        <p>پالایش نهایی متن برای حذف عبارت‌های تکراری و کلیشه‌ای هوش مصنوعی و تطبیق کامل با لحن انسانی و سئو.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>03</span> پشته تکنولوژی</h2>
+                    <span class="sec-sub">ابزارها و پروتکل‌های پروژه</span>
+                </div>
+                <div class="card">
+                    <h3>معماری جریان‌محور (Streaming) و اتصال به سرویس‌های بیرونی</h3>
+                    <p>
+                        بک‌اند با Python و FastAPI (همراه با Uvicorn، دیتابیس غیرهمگام SQLite و استریم رویدادها با SSE) و فرانت‌اند با Next.js (App Router)، React، TypeScript و Tailwind CSS پیاده‌سازی شده است.
+                    </p>
+                    <div class="stack-tags">
+                        <span class="tag">Python · FastAPI</span>
+                        <span class="tag">Next.js · TypeScript</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">SSE Streaming</span>
+                        <span class="tag">SQLite (aiosqlite)</span>
+                        <span class="tag">WordPress REST API</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-banner">
+                <div>
+                    <h3>علاقه‌مند به ساخت ابزارهای هوشمند و اتوماسیون با AI هستید؟</h3>
+                    <p>برای طراحی و پیاده‌سازی سامانه‌های مبتنی بر هوش مصنوعی متناسب با نیاز تیمتان پیام بدهید.</p>
+                </div>
+                <a class="btn btn-accent" href="../../#contact">گفتگو و همکاری ←</a>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>© <span id="year">2026</span> محمد حسین خادمی</span>
+            <a href="#top">بازگشت به بالا ↑</a>
+        </div>
+    </footer>
+</div>
     <script src="../../assets/app.js" defer></script>
 </body>
 
