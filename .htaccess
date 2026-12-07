@@ -11,6 +11,8 @@ ErrorDocument 404 /404.html
     ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/x-javascript "access plus 1 month"
     ExpiresByType application/pdf "access plus 1 week"
 </IfModule>
 
