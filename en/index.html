@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb" id="metaTheme">
+    <meta name="description" content="Personal website of Mohammad Hossein Khademi — Computer Engineering Student & Developer; Python, Django, WordPress, React, and DevOps">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <title>Mohammad Hossein Khademi — Software Developer &amp; Computer Engineering Student</title>
+
+    <link rel="canonical" href="https://mhkhademi87.ir/en/">
+    <link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/">
+    <link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/en/">
+    <link rel="alternate" hreflang="x-default" href="https://mhkhademi87.ir/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mohammad Hossein Khademi">
+    <meta property="og:title" content="Mohammad Hossein Khademi | Developer Portfolio">
+    <meta property="og:description" content="Computer Engineering Student &amp; Developer; Python, Django, WordPress, React, and DevOps">
+    <meta property="og:url" content="https://mhkhademi87.ir/en/">
+    <meta property="og:image" content="https://mhkhademi87.ir/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mohammad Hossein Khademi | Developer Portfolio">
+    <meta name="twitter:description" content="Computer Engineering Student &amp; Developer; Python, Django, WordPress, React, and DevOps">
+    <meta name="twitter:image" content="https://mhkhademi87.ir/assets/og-image.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohammad Hossein Khademi",
+        "alternateName": "محمد حسین خادمی",
+        "url": "https://mhkhademi87.ir/en/",
+        "jobTitle": "Computer Engineering Student & Software Developer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Hamedan", "addressCountry": "IR" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hamedan University of Technology" },
+        "sameAs": [
+            "https://github.com/mhkhademi",
+            "https://www.linkedin.com/in/mohammad-hossein-khademi-a63401227/",
+            "https://t.me/mhkh128"
+        ],
+        "knowsAbout": ["Python", "Django", "WordPress", "HTML", "CSS", "Git", "SEO", "React", "DevOps", "OpenCV"]
+    }
+    </script>
+
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("mhkh_theme");
+                if (t === "dark" || t === "light") {
+                    document.documentElement.setAttribute("data-theme", t);
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/profile.webp" as="image" fetchpriority="high">
+    <script>
+        if (location.protocol !== "file:") {
+            ["Inter-Regular.woff2", "Inter-ExtraBold.woff2"].forEach(function (f) {
+                var l = document.createElement("link");
+                l.rel = "preload";
+                l.as = "font";
+                l.type = "font/woff2";
+                l.crossOrigin = "anonymous";
+                l.href = "../assets/fonts/Inter/" + f;
+                document.head.appendChild(l);
+            });
+        }
+    </script>
+
+    <style id="font-style">
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url("../assets/fonts/Inter/Inter-Regular.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url("../assets/fonts/Inter/Inter-Medium.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url("../assets/fonts/Inter/Inter-SemiBold.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url("../assets/fonts/Inter/Inter-Bold.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 800;
+            font-display: swap;
+            src: url("../assets/fonts/Inter/Inter-ExtraBold.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url("../assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url("../assets/fonts/JetBrainsMono/JetBrainsMono-Medium.woff2") format("woff2");
+        }
+    </style>
+    <style id="page-style">
+        :root,
+        [data-theme="light"] {
+            --bg: #f5f2eb;
+            --surface: #fbf9f5;
+            --surface-2: #ede9df;
+            --ink: #141413;
+            --ink-muted: #52514c;
+            --ink-dim: #65635d;
+            --line: rgba(20, 20, 19, 0.12);
+            --line-strong: rgba(20, 20, 19, 0.28);
+            --accent: #c23c09;
+            --accent-hover: #a63206;
+            --accent-soft: rgba(194, 60, 9, 0.1);
+            --green: #15803d;
+            --green-soft: rgba(21, 128, 61, 0.12);
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg: #111110;
+            --surface: #191917;
+            --surface-2: #22221f;
+            --ink: #f3f0e8;
+            --ink-muted: #b3b0a6;
+            --ink-dim: #8e8c84;
+            --line: rgba(243, 240, 232, 0.11);
+            --line-strong: rgba(243, 240, 232, 0.28);
+            --accent: #ff6b3d;
+            --accent-hover: #ff825c;
+            --accent-soft: rgba(255, 107, 61, 0.14);
+            --green: #4ade80;
+            --green-soft: rgba(74, 222, 128, 0.14);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+        }
+
+        ::selection { background: var(--accent); color: #fff; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+        img { display: block; max-width: 100%; }
+
+        :is(a, button):focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+
+        .icon {
+            width: 1.05em;
+            height: 1.05em;
+            fill: currentColor;
+            display: inline-block;
+            vertical-align: -0.15em;
+            flex-shrink: 0;
+        }
+
+        /* ── Main Shell: Sticky Rail + Editorial Canvas ── */
+        .shell {
+            width: min(1240px, calc(100% - 32px));
+            margin: 28px auto 48px;
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 36px;
+            align-items: start;
+        }
+
+        /* ── Left Sticky Rail (Identity Dossier) ── */
+        .rail {
+            position: sticky;
+            top: 24px;
+            min-width: 0;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .rail-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .brand {
+            font-family: var(--mono);
+            font-weight: 700;
+            font-size: 14.5px;
+            letter-spacing: -0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .rail-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            height: 34px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            display: inline-grid;
+            place-items: center;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
+
+        .theme-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            display: inline-grid;
+            place-items: center;
+            color: var(--ink-muted);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
+
+        .avatar-frame {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            aspect-ratio: 1 / 1;
+            background: var(--surface-2);
+            margin-bottom: 16px;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-tag {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--green);
+        }
+
+        .status-tag i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .rail-name {
+            margin: 0 0 2px;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .rail-role {
+            margin: 0 0 14px;
+            font-size: 13.5px;
+            color: var(--ink-muted);
+        }
+
+        .rail-specs {
+            display: grid;
+            gap: 8px;
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spec-item span { color: var(--ink-dim); }
+        .spec-item strong { font-weight: 600; text-align: right; }
+
+        .rail-nav {
+            display: grid;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .rail-nav a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .rail-nav a span.num {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--ink-dim);
+        }
+
+        .rail-nav a:hover,
+        .rail-nav a.active {
+            background: var(--surface-2);
+            color: var(--ink);
+        }
+
+        .rail-nav a.active span.num {
+            color: var(--accent-hover);
+            font-weight: 700;
+        }
+
+        .rail-cta { display: grid; gap: 8px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+
+        .btn-accent {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: #fff;
+        }
+
+        .rail-socials {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .rail-socials a {
+            flex: 1;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            color: var(--ink-muted);
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .rail-socials a:hover {
+            color: var(--accent);
+            border-color: var(--line-strong);
+        }
+
+        /* ── Right Editorial Canvas ── */
+        .canvas {
+            display: grid;
+            gap: 52px;
+            min-width: 0;
+        }
+
+        .hero-block { padding-top: 8px; }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            margin: 0 0 18px;
+            font-size: clamp(32px, 4.3vw, 50px);
+            font-weight: 800;
+            line-height: 1.16;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-title mark { background: none; color: var(--accent); }
+
+        .hero-desc {
+            margin: 0 0 28px;
+            font-size: 16.5px;
+            color: var(--ink-muted);
+            max-width: 64ch;
+        }
+
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .metric {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .metric b {
+            display: block;
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .metric span { font-size: 13px; color: var(--ink-dim); }
+
+        /* Section Header */
+        .sec-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--ink);
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .sec-head h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sec-head h2 span {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--accent);
+        }
+
+        .sec-sub { font-size: 13.5px; color: var(--ink-dim); }
+        .lazy-sec { min-width: 0; }
+
+        /* ── Projects (Filterable Showcase) ── */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .filter-btn {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink-muted);
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+        .filter-btn.active {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--bg);
+        }
+
+        .projects-wrap {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .proj {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .proj:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+
+        .proj.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--surface) 65%, var(--accent-soft));
+            border-color: var(--line-strong);
+        }
+
+        .proj.hidden { display: none; }
+
+        .proj-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .proj-badge {
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--ink-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .proj.featured .proj-badge { background: var(--accent); color: #fff; }
+
+        .proj h3 { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.015em; }
+        .proj h3 a { transition: color 0.15s ease; }
+        .proj h3 a:hover { color: var(--accent); }
+        .proj p { margin: 0; font-size: 14px; color: var(--ink-muted); flex: 1; }
+
+        .proj-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        .tag {
+            font-size: 12px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            color: var(--ink-muted);
+        }
+
+        .proj-links {
+            display: inline-flex;
+            gap: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .proj-links a:hover { text-decoration: underline; }
+
+        /* ── Experience Timeline ── */
+        .timeline {
+            position: relative;
+            display: grid;
+            gap: 16px;
+            padding-left: 22px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: 5px;
+            width: 2px;
+            background: var(--line);
+        }
+
+        .tl-item {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            top: 24px;
+            left: -22px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2.5px solid var(--accent);
+        }
+
+        .tl-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .tl-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .tl-logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+        .tl-meta { flex: 1; min-width: 0; }
+        .tl-meta h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+        .tl-org { font-size: 13px; color: var(--accent); font-weight: 600; }
+        .tl-date { font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; }
+        .tl-item p { margin: 0 0 10px; font-size: 14px; color: var(--ink-muted); }
+
+        .edu-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .edu-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .edu-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .edu-box h3 { margin: 0; font-size: 15px; font-weight: 800; }
+        .edu-box p { margin: 2px 0 0; font-size: 13px; color: var(--ink-muted); }
+
+        /* ── Categorized Stack Pillars ── */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .pillar {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .pillar h3 {
+            margin: 0 0 14px;
+            font-size: 15px;
+            font-weight: 800;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .stack-list { display: grid; gap: 10px; }
+
+        .stack-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .stack-row b { font-weight: 700; }
+
+        .stack-row span {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            color: var(--ink-muted);
+        }
+
+        /* ── Services ── */
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .service-num {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .service-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
+        .service-card p { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.7; }
+
+        /* ── Contact & Quick Copy ── */
+        .contact-panel {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .c-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .c-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--surface-2);
+            display: grid;
+            place-items: center;
+            color: var(--accent);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .c-body { flex: 1; min-width: 0; }
+        .c-body span { display: block; font-size: 12px; color: var(--ink-dim); }
+        .c-body a { font-size: 14.5px; font-weight: 700; word-break: break-all; }
+
+        .copy-btn,
+        .c-action {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .copy-btn:hover,
+        .c-action:hover { border-color: var(--line-strong); color: var(--ink); }
+
+        .copy-btn.copied {
+            background: var(--green-soft);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* ── Footer ── */
+        .canvas-footer {
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--ink-dim);
+        }
+
+        /* ── Mobile / Tablet ── */
+        @media (max-width: 960px) {
+            .shell { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 16px; }
+            .rail { position: static; }
+            .rail-nav { display: none; }
+            .pillars { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .shell { width: calc(100% - 24px); }
+            .rail { padding: 16px; }
+            .metrics-strip, .projects-wrap, .edu-row, .contact-panel { grid-template-columns: minmax(0, 1fr); }
+            .tl-head { flex-wrap: wrap; }
+            .tl-date { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; }
+        }
+    </style>
+</head>
+
+<body id="top">
+<div id="app-root">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-phone" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol>
+        <symbol id="i-telegram" viewBox="0 0 496 512"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></symbol>
+        <symbol id="i-uni" viewBox="0 0 512 512"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol>
+        <symbol id="i-school" viewBox="0 0 640 512"><path d="M337.8 5.4C327-1.8 313-1.8 302.2 5.4L166.3 96 48 96C21.5 96 0 117.5 0 144L0 464c0 26.5 21.5 48 48 48l208 0 0-96c0-35.3 28.7-64 64-64s64 28.7 64 64l0 96 208 0c26.5 0 48-21.5 48-48l0-320c0-26.5-21.5-48-48-48L473.7 96 337.8 5.4zM96 192l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64c0-8.8 7.2-16 16-16zm400 16c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64zM96 320l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64c0-8.8 7.2-16 16-16zm400 16c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-64zM232 176a88 88 0 1 1 176 0 88 88 0 1 1 -176 0z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4v-2h14v2H5z"/></symbol>
+        <symbol id="i-eitaa" viewBox="0 0 24 24"><path d="M5.968 23.942a6.624 6.624 0 0 1-2.332-.83c-1.62-.929-2.829-2.593-3.217-4.426-.151-.717-.17-1.623-.15-7.207C.288 5.47.274 5.78.56 4.79c.142-.493.537-1.34.823-1.767C2.438 1.453 3.99.445 5.913.08c.384-.073.94-.08 6.056-.08 6.251 0 6.045-.009 7.066.314a6.807 6.807 0 0 1 4.314 4.184c.33.937.346 1.087.369 3.555l.02 2.23-.391.268c-.558.381-1.29 1.06-2.316 2.15-1.182 1.256-2.376 2.42-2.982 2.907-1.309 1.051-2.508 1.651-3.726 1.864-.634.11-1.682.067-2.302-.095-.553-.144-.517-.168-.726.464a6.355 6.355 0 0 0-.318 1.546l-.031.407-.146-.03c-1.215-.241-2.419-1.285-2.884-2.5a3.65 3.65 0 0 1-.26-1.219l-.016-.34-.309-.284c-.644-.59-1.063-1.312-1.195-2.061-.212-1.193.34-2.542 1.538-3.756 1.264-1.283 3.127-2.29 4.953-2.68.658-.14 1.818-.177 2.403-.075 1.138.198 2.067.773 2.645 1.639.182.271.195.31.177.555a.812.812 0 0 1-.183.493c-.465.651-1.848 1.348-3.336 1.68-2.625.585-4.294-.142-4.033-1.759.026-.163.04-.304.031-.313-.032-.032-.293.104-.575.3-.479.334-.903.984-1.05 1.607-.036.156-.05.406-.034.65.02.331.053.454.192.736.092.186.275.45.408.589l.24.251-.096.122a4.845 4.845 0 0 0-.677 1.217 3.635 3.635 0 0 0-.105 1.815c.103.461.421 1.095.739 1.468.242.285.797.764.886.764.024 0 .044-.048.044-.106.001-.23.184-.973.326-1.327.423-1.058 1.351-1.96 2.82-2.74.245-.13.952-.47 1.572-.757 1.36-.63 2.103-1.015 2.511-1.305 1.176-.833 1.903-2.065 2.14-3.625.086-.57.086-1.634 0-2.207-.368-2.438-2.195-4.096-4.818-4.37-2.925-.307-6.648 1.953-8.942 5.427-1.116 1.69-1.87 3.565-2.187 5.443-.123.728-.169 2.08-.093 2.75.193 1.704.822 3.078 1.903 4.156a6.531 6.531 0 0 0 1.87 1.313c2.368 1.13 4.99 1.155 7.295.071.996-.469 1.974-1.196 3.023-2.25 1.02-1.025 1.71-1.88 3.592-4.458 1.04-1.423 1.864-2.368 2.272-2.605l.15-.086-.019 3.091c-.018 2.993-.022 3.107-.123 3.561-.6 2.678-2.54 4.636-5.195 5.242l-.468.107-5.775.01c-4.734.008-5.85-.002-6.19-.056z"/></symbol>
+    </svg>
+
+    <div class="shell">
+        <!-- Sticky Rail -->
+        <aside class="rail" aria-label="Identity Card">
+            <div class="rail-top">
+                <a class="brand" href="#intro">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span>mhkhademi87.ir</span>
+                </a>
+                <div class="rail-controls">
+                    <a class="lang-btn" href="../" hreflang="fa" lang="fa" data-no-soft aria-label="Switch to Persian" title="نسخه فارسی">FA</a>
+                    <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+                        <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="avatar-frame">
+                <img src="../assets/profile.webp" alt="Mohammad Hossein Khademi" width="330" height="330" fetchpriority="high">
+                <div class="status-tag"><i aria-hidden="true"></i> Open to Work</div>
+            </div>
+
+            <h2 class="rail-name">Mohammad Hossein Khademi</h2>
+            <p class="rail-role">Python, Django &amp; WordPress Developer</p>
+
+            <div class="rail-specs">
+                <div class="spec-item"><span>Location</span><strong>Hamedan, IR (Remote)</strong></div>
+                <div class="spec-item"><span>Local Time</span><strong id="clock">--:--</strong></div>
+                <div class="spec-item"><span>Experience</span><strong>7+ yrs (since 2019)</strong></div>
+                <div class="spec-item"><span>Availability</span><strong>Freelance &amp; Part-Time</strong></div>
+            </div>
+
+            <nav class="rail-nav" aria-label="Quick section navigation">
+                <a href="#intro" class="active"><span>Overview &amp; Focus</span><span class="num">01</span></a>
+                <a href="#projects"><span>Selected Projects</span><span class="num">02</span></a>
+                <a href="#experience"><span>Experience &amp; Education</span><span class="num">03</span></a>
+                <a href="#stack"><span>Technical Stack</span><span class="num">04</span></a>
+                <a href="#services"><span>Services</span><span class="num">05</span></a>
+                <a href="#contact"><span>Direct Contact</span><span class="num">06</span></a>
+            </nav>
+
+            <div class="rail-cta">
+                <a class="btn btn-accent" href="../assets/resume-en.pdf" target="_blank" rel="noopener">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                    Download Resume (PDF)
+                </a>
+                <a class="btn" href="#contact">Get in Touch</a>
+            </div>
+
+            <div class="rail-socials">
+                <a href="https://github.com/mhkhademi" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/mohammad-hossein-khademi-a63401227/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                </a>
+                <a href="https://t.me/mhkh128" target="_blank" rel="noopener" aria-label="Telegram">
+                    <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>
+                </a>
+                <a href="mailto:mhkhademi87@gmail.com" aria-label="Email">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                </a>
+                <a href="tel:+989375944801" aria-label="Phone">
+                    <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Canvas -->
+        <main class="canvas">
+            <!-- 01. Intro -->
+            <section class="hero-block" id="intro">
+                <span class="eyebrow">01 / DEVELOPER DOSSIER</span>
+                <h1 class="hero-title">
+                    From <mark>coding</mark> curiosity to <mark>building tools</mark> that actually work.
+                </h1>
+                <p class="hero-desc">
+                    I'm Mohammad Hossein Khademi, a Computer Engineering student who has been writing code since 2019 as a way to build and solve real-world problems.
+                    From WordPress and front-end design to Python/Django back-end engineering, I care about end-to-end delivery — clean code, security, performance, and deployment — while actively deepening my skills in React and DevOps.
+                </p>
+
+                <div class="metrics-strip">
+                    <div class="metric">
+                        <b>35 Projects</b>
+                        <span>30 public &amp; 5 private repos on GitHub</span>
+                    </div>
+                    <div class="metric">
+                        <b>2 Teams</b>
+                        <span>Game studio &amp; branding agency experience</span>
+                    </div>
+                    <div class="metric">
+                        <b>3 Live Products</b>
+                        <span>Trading platform, SEO suite &amp; portfolio</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02. Projects -->
+            <section id="projects" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>02</span> Selected Projects</h2>
+                    <span class="sec-sub">Highlights from open-source and proprietary work</span>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter projects">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+                    <button class="filter-btn" data-filter="private" aria-pressed="false">Proprietary</button>
+                    <button class="filter-btn" data-filter="open" aria-pressed="false">Open Source (GitHub)</button>
+                </div>
+
+                <div class="projects-wrap">
+                    <article class="proj featured" data-cat="open">
+                        <div class="proj-top">
+                            <h3><a href="projects/seo-toolkit/">SEO Toolkit</a></h3>
+                            <span class="proj-badge">FEATURED • PWA</span>
+                        </div>
+                        <p>
+                            A Persian RTL directory of everyday SEO, content, and ad-copy utilities — built with zero external dependencies, offline-first PWA support, and instant client-side execution on mobile and desktop.
+                        </p>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">PWA</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="projects/seo-toolkit/" aria-label="View SEO Toolkit case study">Case Study →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj" data-cat="private">
+                        <div class="proj-top">
+                            <h3><a href="projects/esgold/">Online Gold &amp; Bullion Trading Platform</a></h3>
+                            <span class="proj-badge">PRIVATE REPO</span>
+                        </div>
+                        <p>A modern, real-time online gold and coin trading platform powered by Redis caching and multi-layered security; engineered end-to-end across front-end, back-end, hardening, and DevOps.</p>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Django</span>
+                                <span class="tag">Redis</span>
+                                <span class="tag">DevOps</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="projects/esgold/" aria-label="View Online Gold Trading Platform case study">Case Study →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj" data-cat="private">
+                        <div class="proj-top">
+                            <h3><a href="projects/mize-mozakereh/">Mize Mozakereh (AI Roundtable)</a></h3>
+                            <span class="proj-badge">PRIVATE REPO</span>
+                        </div>
+                        <p>A multi-agent AI brainstorming and live debate platform that searches academic papers and Google in real time, streams multi-perspective discussions via SSE, and produces natural, cliché-free writing.</p>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Multi-Agent</span>
+                                <span class="tag">SSE</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="projects/mize-mozakereh/" aria-label="View Mize Mozakereh case study">Case Study →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj" data-cat="open">
+                        <div class="proj-top">
+                            <h3><a href="projects/mafogh-video-editor/">Mafogh Video Editor Studio</a></h3>
+                            <span class="proj-badge">WEB APP</span>
+                        </div>
+                        <p>A browser-based studio for producing presentation videos, motion graphics, and social media reels; built in-house for Mafogh Branding Agency.</p>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">React</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">FFmpeg</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="projects/mafogh-video-editor/" aria-label="View Mafogh Video Editor Studio case study">Case Study →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="proj" data-cat="private">
+                        <div class="proj-top">
+                            <h3><a href="projects/mafogh-pub-bot/">WordPress Auto-Publisher Telegram Bot</a></h3>
+                            <span class="proj-badge">PRIVATE REPO</span>
+                        </div>
+                        <p>A serverless Telegram bot deployed on Vercel that converts plain text sent from mobile into clean, semantic HTML and publishes it directly as a WordPress draft.</p>
+                        <div class="proj-foot">
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Telegram Bot</span>
+                                <span class="tag">WordPress</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="projects/mafogh-pub-bot/" aria-label="View WordPress Auto-Publisher Bot case study">Case Study →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 03. Experience & Education -->
+            <section id="experience" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>03</span> Experience &amp; Education</h2>
+                    <span class="sec-sub">Hands-on industry work alongside university studies</span>
+                </div>
+
+                <div class="timeline">
+                    <article class="tl-item">
+                        <div class="tl-head">
+                            <a class="tl-logo" href="https://mafogh.com" target="_blank" rel="noopener" aria-label="Mafogh Branding Agency">
+                                <img src="../assets/mafogh-logo.webp" alt="Mafogh Logo" width="46" height="46" loading="lazy" decoding="async">
+                            </a>
+                            <div class="tl-meta">
+                                <h3>Web Design, Internal Tools &amp; Digital Marketing</h3>
+                                <a class="tl-org" href="https://mafogh.com" target="_blank" rel="noopener">Mafogh Branding Agency</a>
+                            </div>
+                            <span class="tl-date">Sep 2026 — Present</span>
+                        </div>
+                        <p>Building and maintaining WordPress websites, implementing technical SEO and content workflows, and developing custom internal tools including a web video editor studio and an automated article-publishing bot.</p>
+                        <div class="tags"><span class="tag">WordPress</span><span class="tag">Web Design</span><span class="tag">SEO</span><span class="tag">Automation</span></div>
+                    </article>
+
+                    <article class="tl-item">
+                        <div class="tl-head">
+                            <a class="tl-logo" href="https://doondook.studio/" target="_blank" rel="noopener" aria-label="DoonDookStudio">
+                                <img src="../assets/doondook-logo.svg" alt="DoonDookStudio Logo" width="46" height="46" loading="lazy" decoding="async">
+                            </a>
+                            <div class="tl-meta">
+                                <h3>Game Development Intern</h3>
+                                <a class="tl-org" href="https://doondook.studio/" target="_blank" rel="noopener">DoonDookStudio</a>
+                            </div>
+                            <span class="tl-date">Aug 2026 — Sep 2026</span>
+                        </div>
+                        <p>Completed a game development internship focused on the Construct engine and collaborative production pipelines.</p>
+                        <div class="tags"><span class="tag">Construct</span><span class="tag">Game Development</span></div>
+                    </article>
+                </div>
+
+                <div class="edu-row">
+                    <div class="edu-box">
+                        <div class="edu-ico"><svg class="icon" aria-hidden="true"><use href="#i-uni"/></svg></div>
+                        <div>
+                            <h3>Hamedan University of Technology</h3>
+                            <p>B.Sc. in Computer Engineering — Semester 3 (In Progress)</p>
+                        </div>
+                    </div>
+                    <div class="edu-box">
+                        <div class="edu-ico"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></div>
+                        <div>
+                            <h3>Allameh Helli 1 High School (NODET)</h3>
+                            <p>Mathematics &amp; Physics — High School Diploma</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04. Stack -->
+            <section id="stack" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>04</span> Technical Stack</h2>
+                    <span class="sec-sub">Organized by domain and current proficiency</span>
+                </div>
+
+                <div class="pillars">
+                    <div class="pillar">
+                        <h3>Web &amp; Back-End</h3>
+                        <div class="stack-list">
+                            <div class="stack-row"><b>Python</b><span>Advanced</span></div>
+                            <div class="stack-row"><b>WordPress</b><span>Advanced</span></div>
+                            <div class="stack-row"><b>Django</b><span>Intermediate</span></div>
+                            <div class="stack-row"><b>HTML &amp; CSS</b><span>Intermediate</span></div>
+                        </div>
+                    </div>
+
+                    <div class="pillar">
+                        <h3>Tools &amp; Optimization</h3>
+                        <div class="stack-list">
+                            <div class="stack-row"><b>Git</b><span>Intermediate</span></div>
+                            <div class="stack-row"><b>SEO</b><span>Foundational</span></div>
+                            <div class="stack-row"><b>Linux</b><span>Practical</span></div>
+                            <div class="stack-row"><b>OpenCV</b><span>Project-Based</span></div>
+                        </div>
+                    </div>
+
+                    <div class="pillar">
+                        <h3>Currently Exploring</h3>
+                        <div class="stack-list">
+                            <div class="stack-row"><b>React</b><span>Learning</span></div>
+                            <div class="stack-row"><b>DevOps</b><span>Learning</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 05. Services -->
+            <section id="services" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>05</span> Services</h2>
+                    <span class="sec-sub">How I can help your team or business</span>
+                </div>
+
+                <div class="pillars">
+                    <article class="service-card">
+                        <span class="service-num">01</span>
+                        <h3>WordPress Websites &amp; Stores</h3>
+                        <p>Fast, clean, SEO-ready corporate, branding, and e-commerce websites tailored for high performance and maintainability.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-num">02</span>
+                        <h3>Custom Back-End &amp; Web Apps</h3>
+                        <p>Designing and shipping secure, responsive platforms and dashboards — from database modeling to server deployment.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-num">03</span>
+                        <h3>Telegram Bots &amp; Automation</h3>
+                        <p>Eliminating repetitive workflows, integrating third-party APIs, and building smart productivity tools.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 06. Contact -->
+            <section id="contact" class="lazy-sec">
+                <div class="sec-head">
+                    <h2><span>06</span> Direct Contact</h2>
+                    <span class="sec-sub">Available for collaboration, hiring, or web projects</span>
+                </div>
+
+                <div class="contact-panel">
+                    <div class="c-card">
+                        <div class="c-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
+                        <div class="c-body">
+                            <span>Phone</span>
+                            <a href="tel:+989375944801">+98 937 594 4801</a>
+                        </div>
+                        <button class="copy-btn" data-copy="+989375944801">Copy</button>
+                    </div>
+
+                    <div class="c-card">
+                        <div class="c-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
+                        <div class="c-body">
+                            <span>Email</span>
+                            <a href="mailto:mhkhademi87@gmail.com">mhkhademi87@gmail.com</a>
+                        </div>
+                        <button class="copy-btn" data-copy="mhkhademi87@gmail.com">Copy</button>
+                    </div>
+
+                    <div class="c-card">
+                        <div class="c-ico"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></div>
+                        <div class="c-body">
+                            <span>Telegram</span>
+                            <a href="https://t.me/mhkh128" target="_blank" rel="noopener">@mhkh128</a>
+                        </div>
+                        <a class="c-action" href="https://t.me/mhkh128" target="_blank" rel="noopener" aria-label="Message on Telegram">Message ↗</a>
+                    </div>
+
+                    <div class="c-card">
+                        <div class="c-ico"><svg class="icon" aria-hidden="true"><use href="#i-eitaa"/></svg></div>
+                        <div class="c-body">
+                            <span>Eitaa</span>
+                            <a href="https://eitaa.com/mhkh128" target="_blank" rel="noopener">@mhkh128</a>
+                        </div>
+                        <a class="c-action" href="https://eitaa.com/mhkh128" target="_blank" rel="noopener" aria-label="Message on Eitaa">Message ↗</a>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="canvas-footer">
+                <span>© <span id="year">2026</span> Mohammad Hossein Khademi</span>
+                <a href="#top">Back to top ↑</a>
+            </footer>
+        </main>
+    </div>
+</div>
+    <script src="../assets/app.js" defer></script>
+</body>
+
+</html>

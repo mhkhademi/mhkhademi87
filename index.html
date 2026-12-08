@@ -10,6 +10,9 @@
     <title>محمد حسین خادمی — برنامه‌نویس و دانشجوی مهندسی کامپیوتر</title>
 
     <link rel="canonical" href="https://mhkhademi87.ir/">
+    <link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/">
+    <link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/en/">
+    <link rel="alternate" hreflang="x-default" href="https://mhkhademi87.ir/">
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
@@ -245,6 +248,32 @@
             height: 9px;
             border-radius: 50%;
             background: var(--accent);
+        }
+
+        .rail-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            height: 34px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            display: inline-grid;
+            place-items: center;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--line-strong);
+            color: var(--ink);
         }
 
         .theme-btn {
@@ -1062,9 +1091,12 @@
                     <span class="brand-dot" aria-hidden="true"></span>
                     <span dir="ltr">mhkhademi87.ir</span>
                 </a>
-                <button class="theme-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
-                    <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
-                </button>
+                <div class="rail-controls">
+                    <a class="lang-btn" href="en/" hreflang="en" lang="en" data-no-soft aria-label="Switch to English" title="English Version">EN</a>
+                    <button class="theme-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
+                        <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+                    </button>
+                </div>
             </div>
 
             <div class="avatar-frame">

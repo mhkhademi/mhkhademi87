@@ -32,6 +32,10 @@
         }
     }
 
+    function isEnglish() {
+        return document.documentElement.lang === "en";
+    }
+
     function initClock() {
         if (clockTimer) {
             clearInterval(clockTimer);
@@ -39,9 +43,10 @@
         }
         var clock = document.getElementById("clock");
         if (!clock) return;
-        var fmt = new Intl.DateTimeFormat("fa-IR", {
+        var fmt = new Intl.DateTimeFormat(isEnglish() ? "en-GB" : "fa-IR", {
             hour: "2-digit",
             minute: "2-digit",
+            hour12: false,
             timeZone: "Asia/Tehran"
         });
         var tick = function () { clock.textContent = fmt.format(new Date()); };
@@ -76,10 +81,11 @@
                 var val = cb.getAttribute("data-copy");
                 if (navigator.clipboard && val) {
                     navigator.clipboard.writeText(val).then(function () {
-                        cb.textContent = "کپی شد ✓";
+                        var en = isEnglish();
+                        cb.textContent = en ? "Copied ✓" : "کپی شد ✓";
                         cb.classList.add("copied");
                         setTimeout(function () {
-                            cb.textContent = "کپی";
+                            cb.textContent = en ? "Copy" : "کپی";
                             cb.classList.remove("copied");
                         }, 1600);
                     });
@@ -124,19 +130,20 @@
             ".shot img,.preview-card img{cursor:zoom-in}";
         document.head.appendChild(style);
 
+        var en = isEnglish();
         var wrap = document.createElement("div");
         wrap.className = "lb-backdrop";
         wrap.setAttribute("role", "dialog");
         wrap.setAttribute("aria-modal", "true");
-        wrap.setAttribute("aria-label", "بزرگ‌نمایی تصویر");
+        wrap.setAttribute("aria-label", en ? "Image zoom" : "بزرگ‌نمایی تصویر");
         wrap.innerHTML =
             '<div class="lb-box">' +
             '<img class="lb-img" src="" alt="">' +
             '<div class="lb-cap"></div>' +
             '<div class="lb-controls">' +
-            '<button type="button" class="lb-btn" data-lb="prev">→ قبلی</button>' +
-            '<button type="button" class="lb-btn" data-lb="close">بستن (Esc)</button>' +
-            '<button type="button" class="lb-btn" data-lb="next">بعدی ←</button>' +
+            '<button type="button" class="lb-btn" data-lb="prev">' + (en ? "← Prev" : "→ قبلی") + '</button>' +
+            '<button type="button" class="lb-btn" data-lb="close">' + (en ? "Close (Esc)" : "بستن (Esc)") + '</button>' +
+            '<button type="button" class="lb-btn" data-lb="next">' + (en ? "Next →" : "بعدی ←") + '</button>' +
             '</div>' +
             '</div>';
         document.body.appendChild(wrap);
@@ -181,9 +188,10 @@
         lb.onclick = function (e) { if (e.target === lb) close(); };
         document.onkeydown = function (e) {
             if (!lb.classList.contains("open")) return;
+            var en = isEnglish();
             if (e.key === "Escape") close();
-            else if (e.key === "ArrowLeft") show(idx + 1);
-            else if (e.key === "ArrowRight") show(idx - 1);
+            else if (e.key === "ArrowLeft") show(en ? idx - 1 : idx + 1);
+            else if (e.key === "ArrowRight") show(en ? idx + 1 : idx - 1);
         };
     }
 
@@ -216,7 +224,7 @@
             var currRoot = document.getElementById("app-root");
             var nextStyle = doc.getElementById("page-style");
             var currStyle = document.getElementById("page-style");
-            if (!nextRoot || !currRoot || !nextStyle || !currStyle) {
+            if (!nextRoot || !currRoot || !nextStyle || !currStyle || doc.documentElement.lang !== document.documentElement.lang) {
                 location.href = url;
                 return;
             }
@@ -237,10 +245,11 @@
 
     function isSoftNavLink(a) {
         if (!isHttp || !a || !a.href) return false;
-        if (a.target === "_blank" || a.hasAttribute("download")) return false;
+        if (a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-no-soft")) return false;
         var u = new URL(a.href, location.href);
         if (u.origin !== location.origin) return false;
         if (/\.pdf$/i.test(u.pathname)) return false;
+        if (/^\/en(\/|$)/.test(u.pathname) !== /^\/en(\/|$)/.test(location.pathname)) return false;
         if (u.pathname === location.pathname && u.hash) return false;
         return true;
     }

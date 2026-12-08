@@ -8,6 +8,10 @@
     <meta name="description" content="بررسی فنی و جزئیات پروژه استودیوی تدوینگر ویدیوی مافوق — توسعه داده‌شده با React، TypeScript، WebCodecs و FFmpeg توسط محمد حسین خادمی">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <title>استودیوی تدوینگر ویدیوی مافوق — بررسی پروژه | محمد حسین خادمی</title>
+    <link rel="canonical" href="https://mhkhademi87.ir/projects/mafogh-video-editor/">
+    <link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/projects/mafogh-video-editor/">
+    <link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/en/projects/mafogh-video-editor/">
+    <link rel="alternate" hreflang="x-default" href="https://mhkhademi87.ir/projects/mafogh-video-editor/">
 
     <script>
         (function () {
@@ -57,9 +61,11 @@
         .topbar-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-muted); padding: 6px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); }
         .back-link:hover { border-color: var(--line-strong); color: var(--ink); }
-        .topbar-right { display: flex; align-items: center; gap: 10px; }
+        .topbar-right { display: flex; align-items: center; gap: 8px; }
         .brand { font-family: var(--mono); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
         .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .lang-btn { height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+        .lang-btn:hover { border-color: var(--line-strong); color: var(--ink); }
         .theme-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; color: var(--ink-muted); }
         .theme-btn:hover { border-color: var(--line-strong); color: var(--ink); }
 
@@ -137,6 +143,7 @@
                     <span class="brand-dot" aria-hidden="true"></span>
                     <span dir="ltr">mhkhademi87.ir</span>
                 </a>
+                <a class="lang-btn" href="../../en/projects/mafogh-video-editor/" hreflang="en" lang="en" data-no-soft aria-label="Switch to English" title="English Version">EN</a>
                 <button class="theme-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک">
                     <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
                 </button>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Resume — Mohammad Hossein Khademi</title>
+    <style>
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 400;
+            src: url("../assets/fonts/Inter/Inter-Regular.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 600;
+            src: url("../assets/fonts/Inter/Inter-SemiBold.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 700;
+            src: url("../assets/fonts/Inter/Inter-Bold.woff2") format("woff2");
+        }
+        @font-face {
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 800;
+            src: url("../assets/fonts/Inter/Inter-ExtraBold.woff2") format("woff2");
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, sans-serif;
+            color: #141413;
+            background: #ffffff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 13mm 16mm;
+            line-height: 1.65;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            border-bottom: 2.5px solid #d9480f;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #141413;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .role {
+            color: #d9480f;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .sub-role {
+            color: #52514c;
+            font-size: 11.5px;
+            margin-top: 2px;
+        }
+
+        .contact {
+            text-align: right;
+            font-size: 10.5px;
+            color: #52514c;
+            line-height: 1.75;
+            flex-shrink: 0;
+        }
+
+        h2 {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #141413;
+            border-left: 4px solid #d9480f;
+            padding-left: 9px;
+            margin: 14px 0 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        p {
+            font-size: 11.5px;
+            color: #3a3935;
+        }
+
+        .item {
+            margin-bottom: 9px;
+        }
+
+        .item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .item b {
+            font-size: 12.5px;
+            color: #141413;
+        }
+
+        .item .org {
+            color: #d9480f;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .item .date {
+            color: #78766f;
+            font-size: 10.5px;
+            white-space: nowrap;
+        }
+
+        .item p {
+            font-size: 11.2px;
+            margin-top: 2px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .tag {
+            font-size: 10px;
+            background: #fdf2ee;
+            border: 1px solid #f4cbbd;
+            color: #b83a09;
+            padding: 1px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px 16px;
+            font-size: 11.5px;
+        }
+
+        .skills div span {
+            color: #78766f;
+            font-size: 10.8px;
+        }
+
+        ul {
+            padding-left: 18px;
+            font-size: 11.4px;
+            color: #3a3935;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="head">
+        <div>
+            <h1>Mohammad Hossein Khademi</h1>
+            <div class="role">Python, Django &amp; WordPress Developer</div>
+            <div class="sub-role">B.Sc. Computer Engineering Student — Hamedan University of Technology</div>
+        </div>
+        <div class="contact">
+            <div>mhkhademi87.ir/en/</div>
+            <div>mhkhademi87@gmail.com</div>
+            <div>+98 937 594 4801</div>
+            <div>t.me/mhkh128 · github.com/mhkhademi</div>
+            <div>linkedin.com/in/mohammad-hossein-khademi-a63401227</div>
+            <div>Hamedan, Iran (Remote Ready)</div>
+        </div>
+    </div>
+
+    <h2>Summary</h2>
+    <p>Web developer and Computer Engineering student with 7+ years of hands-on coding experience (since 2019). Proven track record shipping end-to-end web products — from front-end UI and WordPress sites to Python/Django back-ends, security hardening, performance tuning, and Linux deployment. Currently deepening expertise in React and DevOps while open to freelance and part-time remote roles.</p>
+
+    <h2>Technical Skills</h2>
+    <div class="skills">
+        <div><b>Python</b> — <span>Advanced</span></div>
+        <div><b>WordPress</b> — <span>Advanced</span></div>
+        <div><b>Django</b> — <span>Intermediate</span></div>
+        <div><b>HTML &amp; CSS</b> — <span>Intermediate</span></div>
+        <div><b>Git</b> — <span>Intermediate</span></div>
+        <div><b>Linux</b> — <span>Practical</span></div>
+        <div><b>SEO</b> — <span>Foundational</span></div>
+        <div><b>OpenCV</b> — <span>Project-Based</span></div>
+        <div><b>React &amp; DevOps</b> — <span>Learning</span></div>
+    </div>
+
+    <h2>Experience</h2>
+    <div class="item">
+        <div class="item-top">
+            <div><b>Web Design, Internal Tools &amp; Digital Marketing</b> — <span class="org">Mafogh Branding Agency</span></div>
+            <span class="date">Sep 2026 — Present</span>
+        </div>
+        <p>Designing and maintaining WordPress websites, implementing technical SEO and content workflows, and engineering bespoke internal tools including a browser video editor studio and an automated article-publishing bot.</p>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">Web Design</span><span class="tag">SEO</span><span class="tag">Automation</span></div>
+    </div>
+    <div class="item">
+        <div class="item-top">
+            <div><b>Game Development Intern</b> — <span class="org">DoonDookStudio</span></div>
+            <span class="date">Aug 2026 — Sep 2026</span>
+        </div>
+        <p>Completed a game development internship focused on the Construct engine and collaborative production workflows.</p>
+        <div class="tags"><span class="tag">Construct</span><span class="tag">Game Development</span></div>
+    </div>
+
+    <h2>Selected Projects</h2>
+    <ul>
+        <li><b>SEO Toolkit (seo.mhkhademi87.ir)</b> — Zero-dependency, offline-first Persian RTL PWA directory of 63 SEO and content utilities.</li>
+        <li><b>Online Gold &amp; Bullion Trading Platform (abolfazleskandari.ir)</b> — End-to-end Django &amp; Redis real-time trading system with Defense-in-Depth security, 190 automated tests, and Linux DevOps.</li>
+        <li><b>Mize Mozakereh (AI Roundtable)</b> — Multi-agent AI research and live debate platform built with Python, FastAPI, SSE streaming, and Next.js.</li>
+        <li><b>Mafogh Video Editor Studio</b> — Browser-based presentation and motion-graphics studio powered by React 19, TypeScript, WebCodecs, and FFmpeg.</li>
+        <li><b>WordPress Auto-Publisher Telegram Bot</b> — Serverless Python webhook on Vercel converting mobile text &amp; Word docs into semantic WordPress drafts.</li>
+    </ul>
+
+    <h2>Education</h2>
+    <div class="item">
+        <div class="item-top">
+            <div><b>B.Sc. in Computer Engineering</b> — <span class="org">Hamedan University of Technology</span></div>
+            <span class="date">Semester 3 (In Progress)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="item-top">
+            <div><b>Mathematics &amp; Physics Diploma</b> — <span class="org">Allameh Helli 1 High School (NODET), Hamedan</span></div>
+        </div>
+    </div>
+</body>
+
+</html>

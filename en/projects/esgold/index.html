@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb" id="metaTheme">
+    <meta name="description" content="Case study of the Eskandari Online Gold &amp; Bullion Trading Platform — engineered end-to-end with Django and Redis by Mohammad Hossein Khademi">
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+    <title>Online Gold &amp; Bullion Trading Platform — Case Study | Mohammad Hossein Khademi</title>
+
+    <link rel="canonical" href="https://mhkhademi87.ir/en/projects/esgold/">
+    <link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/projects/esgold/">
+    <link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/en/projects/esgold/">
+    <link rel="alternate" hreflang="x-default" href="https://mhkhademi87.ir/projects/esgold/">
+
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("mhkh_theme");
+                if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <style id="font-style">
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../assets/fonts/Inter/Inter-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../../assets/fonts/Inter/Inter-Medium.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../../assets/fonts/Inter/Inter-SemiBold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../../assets/fonts/Inter/Inter-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("../../../assets/fonts/Inter/Inter-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../../assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../../assets/fonts/JetBrainsMono/JetBrainsMono-Medium.woff2") format("woff2"); }
+    </style>
+    <style id="page-style">
+        :root, [data-theme="light"] {
+            --bg: #f5f2eb; --surface: #fbf9f5; --surface-2: #ede9df;
+            --ink: #141413; --ink-muted: #52514c; --ink-dim: #65635d;
+            --line: rgba(20, 20, 19, 0.12); --line-strong: rgba(20, 20, 19, 0.28);
+            --accent: #c23c09; --accent-hover: #a63206; --accent-soft: rgba(194, 60, 9, 0.1);
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        [data-theme="dark"] {
+            --bg: #111110; --surface: #191917; --surface-2: #22221f;
+            --ink: #f3f0e8; --ink-muted: #b3b0a6; --ink-dim: #8e8c84;
+            --line: rgba(243, 240, 232, 0.11); --line-strong: rgba(243, 240, 232, 0.28);
+            --accent: #ff6b3d; --accent-hover: #ff825c; --accent-soft: rgba(255, 107, 61, 0.14);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; background: var(--bg); color: var(--ink);
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip;
+        }
+        ::selection { background: var(--accent); color: #fff; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+        :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+        .icon { width: 1.05em; height: 1.05em; fill: currentColor; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+        .container { width: min(1040px, calc(100% - 32px)); margin-inline: auto; }
+
+        .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+        .topbar-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-muted); padding: 6px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); }
+        .back-link:hover { border-color: var(--line-strong); color: var(--ink); }
+        .topbar-right { display: flex; align-items: center; gap: 8px; }
+        .brand { font-family: var(--mono); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; margin-right: 4px; }
+        .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .lang-btn { height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+        .lang-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+        .theme-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; color: var(--ink-muted); }
+        .theme-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+        .case-hero { padding: 40px 0 32px; }
+        .eyebrow { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px; }
+        .case-hero h1 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; }
+        .case-lead { margin: 0 0 24px; font-size: 16.5px; color: var(--ink-muted); max-width: 68ch; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: transform 0.15s ease, border-color 0.15s ease; }
+        .btn:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+        .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+        .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .meta-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+        .meta-box span { display: block; font-size: 12px; color: var(--ink-dim); margin-bottom: 2px; }
+        .meta-box strong { font-size: 14.5px; font-weight: 700; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 44px; }
+        .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+        .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+        .shot figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-dim); text-align: center; }
+
+        .case-sections { display: grid; gap: 44px; padding-bottom: 56px; }
+        .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 20px; flex-wrap: wrap; }
+        .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 10px; }
+        .sec-head h2 span { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+        .sec-sub { font-size: 13.5px; color: var(--ink-dim); }
+
+        .split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+        .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+        .card p { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.7; }
+        .feat-num { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-muted); }
+
+        .cta-banner { background: linear-gradient(135deg, var(--surface) 60%, var(--accent-soft)); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .cta-banner h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+        .cta-banner p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+        .proj-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .pager-link { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s ease, transform 0.15s ease; }
+        .pager-link:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+        .pager-link span { font-size: 12px; color: var(--ink-dim); }
+        .pager-link strong { font-size: 15px; font-weight: 800; color: var(--ink); }
+        .pager-link.next { text-align: right; }
+
+        footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13px; color: var(--ink-dim); }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        @media (max-width: 900px) { .meta-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            .container { width: calc(100% - 24px); }
+            .meta-grid, .split-2, .grid-3, .gallery-grid, .proj-pager { grid-template-columns: minmax(0, 1fr); }
+            .pager-link.next { text-align: left; }
+            .case-hero { padding-top: 26px; }
+        }
+    </style>
+</head>
+
+<body id="top">
+<div id="app-root">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+    </svg>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="back-link" href="../../#projects">← Back to Projects</a>
+            <div class="topbar-right">
+                <a class="brand" href="../../">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span>mhkhademi87.ir</span>
+                </a>
+                <a class="lang-btn" href="../../../projects/esgold/" hreflang="fa" lang="fa" data-no-soft aria-label="Switch to Persian" title="نسخه فارسی">FA</a>
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+                    <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="case-hero">
+            <span class="eyebrow">CASE STUDY • FINTECH &amp; REAL-TIME PLATFORM</span>
+            <h1>Eskandari Online Gold &amp; Bullion Trading Platform</h1>
+            <p class="case-lead">
+                A modern, secure, real-time online trading platform for gold, melted bullion, and minted coins tailored for wholesalers and jewelers — designed and engineered end-to-end from UI and back-end architecture to multi-layer security, automated testing, and production DevOps.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-accent" href="https://abolfazleskandari.ir" target="_blank" rel="noopener">Visit Live Platform ↗</a>
+                <a class="btn" href="../../#contact">Request Similar Project</a>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-box"><span>Live Domain</span><strong>abolfazleskandari.ir</strong></div>
+                <div class="meta-box"><span>Role</span><strong>End-to-End Engineering</strong></div>
+                <div class="meta-box"><span>QA &amp; Automation</span><strong>190 Automated Tests + CI/CD</strong></div>
+                <div class="meta-box"><span>Codebase</span><strong>Private Repository</strong></div>
+            </div>
+        </section>
+
+        <div class="gallery-grid" aria-label="Platform screenshots">
+            <figure class="shot">
+                <img src="../../../assets/projects/esgold-1.webp" alt="Live gold and coin trading board" width="1024" height="466">
+                <figcaption>Live pricing board for gold, bullion, and coins with instant buy/sell execution</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../../assets/projects/esgold-2.webp" alt="Customer dashboard and asset wallet" width="1024" height="469" loading="lazy">
+                <figcaption>Customer portal, fiat/gold wallet balances, and ledger status</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../../assets/projects/esgold-3.webp" alt="Merchant management dashboard" width="1024" height="461" loading="lazy">
+                <figcaption>Admin dashboard: net liquidity balance, physical gold vault, and pending orders</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../../assets/projects/esgold-4.webp" alt="Webmaster monitoring and operations center" width="1024" height="463" loading="lazy">
+                <figcaption>Operations center: real-time Redis &amp; DB latency telemetry, security radar, and audit logs</figcaption>
+            </figure>
+        </div>
+
+        <div class="case-sections">
+            <section>
+                <div class="sec-head">
+                    <h2><span>01</span> Problem &amp; Goal</h2>
+                    <span class="sec-sub">Challenges of real-time gold trading</span>
+                </div>
+                <div class="split-2">
+                    <article class="card">
+                        <h3>Speed &amp; Certainty in Execution</h3>
+                        <p>
+                            In bullion and coin markets, prices shift second by second — any lag in rate updates or order placement introduces financial risk. Wholesalers needed a reliable 24/7 desk displaying guaranteed quotes with zero delay.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Security &amp; Stability First</h3>
+                        <p>
+                            A financial trading platform cannot tolerate vulnerabilities. The architecture was built around Defense in Depth, safe Redis caching, and comprehensive automated test coverage.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>02</span> Engineering Highlights</h2>
+                    <span class="sec-sub">From UI and back-end to security and DevOps</span>
+                </div>
+                <div class="grid-3">
+                    <article class="card">
+                        <span class="feat-num">01</span>
+                        <h3>24/7 Live Trading Desk</h3>
+                        <p>Real-time guaranteed quotes for gold, melted bullion, and minted coins with instant buy/sell order submission around the clock.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">02</span>
+                        <h3>Multi-Layer Security (52 Fixes)</h3>
+                        <p>Application and session hardening following Defense in Depth principles to prevent price tampering and unauthorized requests.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">03</span>
+                        <h3>Redis Safe Cache Layer</h3>
+                        <p>Minimizes database load and delivers sub-second live rate responses using a fault-tolerant Redis caching layer.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">04</span>
+                        <h3>190 Automated Tests &amp; CI/CD</h3>
+                        <p>Financial calculations and trade workflows verified continuously via 190 automated tests in a GitHub Actions CI pipeline.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">05</span>
+                        <h3>Bespoke Golden Light UI</h3>
+                        <p>Clean, high-legibility palette (<code>#FFFBF5</code> &amp; <code>#C9A227</code>) crafted for rapid decision-making on mobile and desktop.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">06</span>
+                        <h3>Full Production DevOps</h3>
+                        <p>End-to-end Linux server provisioning, web server tuning, SSL, performance optimization, and production uptime monitoring.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>03</span> Tech Stack</h2>
+                    <span class="sec-sub">Tools powering v2.7</span>
+                </div>
+                <div class="card">
+                    <h3>Modern Back-End &amp; Infrastructure</h3>
+                    <p>
+                        Built on Python 3.14 and Django 6.1 paired with Redis for safe caching, thorough automated testing, and dedicated server deployment.
+                    </p>
+                    <div class="stack-tags">
+                        <span class="tag">Python 3.14</span>
+                        <span class="tag">Django 6.1</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Defense in Depth</span>
+                        <span class="tag">GitHub Actions CI</span>
+                        <span class="tag">Linux &amp; DevOps</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-banner">
+                <div>
+                    <h3>Planning to launch a secure, custom web platform?</h3>
+                    <p>I can partner with your team from UI design through back-end engineering, security, and deployment.</p>
+                </div>
+                <a class="btn btn-accent" href="../../#contact">Get in Touch →</a>
+            </section>
+
+            <nav class="proj-pager" aria-label="Project navigation">
+                <a class="pager-link" href="../seo-toolkit/">
+                    <span>← Previous Project</span>
+                    <strong>SEO Toolkit</strong>
+                </a>
+                <a class="pager-link next" href="../mize-mozakereh/">
+                    <span>Next Project →</span>
+                    <strong>Mize Mozakereh (AI Roundtable)</strong>
+                </a>
+            </nav>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>© <span id="year">2026</span> Mohammad Hossein Khademi</span>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+</div>
+    <script src="../../../assets/app.js" defer></script>
+</body>
+
+</html>
