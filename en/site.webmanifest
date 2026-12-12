@@ -1,0 +1,23 @@
+{
+    "name": "Mohammad Hossein Khademi — Software Developer",
+    "short_name": "mhkhademi87",
+    "description": "Personal website of Mohammad Hossein Khademi — Python, Django, WordPress, React, and DevOps",
+    "lang": "en",
+    "dir": "ltr",
+    "start_url": "/en/",
+    "display": "standalone",
+    "background_color": "#f5f2eb",
+    "theme_color": "#f5f2eb",
+    "icons": [
+        {
+            "src": "/assets/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
