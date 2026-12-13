@@ -1023,11 +1023,18 @@
             color: var(--ink-dim);
         }
 
+        .mobile-jump {
+            display: none;
+        }
+
         /* ── Mobile / Tablet ── */
         @media (max-width: 960px) {
+            html {
+                scroll-padding-top: 72px;
+            }
             .shell {
                 grid-template-columns: minmax(0, 1fr);
-                gap: 28px;
+                gap: 20px;
                 margin-top: 16px;
             }
             .rail {
@@ -1035,6 +1042,50 @@
             }
             .rail-nav {
                 display: none;
+            }
+            .mobile-jump {
+                position: sticky;
+                top: 8px;
+                z-index: 30;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+                overflow-x: auto;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+            .mobile-jump::-webkit-scrollbar {
+                display: none;
+            }
+            .mobile-jump a {
+                flex-shrink: 0;
+                white-space: nowrap;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 12px;
+                border-radius: 10px;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--ink-muted);
+                transition: background-color 0.15s ease, color 0.15s ease;
+            }
+            .mobile-jump a span.num {
+                font-family: var(--mono);
+                font-size: 11px;
+                color: var(--ink-dim);
+            }
+            .mobile-jump a.active {
+                background: var(--ink);
+                color: var(--bg);
+            }
+            .mobile-jump a.active span.num {
+                color: var(--accent-hover);
             }
             .pillars {
                 grid-template-columns: minmax(0, 1fr);
@@ -1154,6 +1205,15 @@
 
         <!-- بوم اصلی محتوا -->
         <main class="canvas">
+            <nav class="mobile-jump" aria-label="دسترسی سریع بخش‌ها">
+                <a href="#intro" class="active"><span class="num">01</span>معرفی</a>
+                <a href="#projects"><span class="num">02</span>پروژه‌ها</a>
+                <a href="#experience"><span class="num">03</span>سوابق</a>
+                <a href="#stack"><span class="num">04</span>مهارت‌ها</a>
+                <a href="#services"><span class="num">05</span>همکاری</a>
+                <a href="#contact"><span class="num">06</span>تماس</a>
+            </nav>
+
             <!-- 01. Intro -->
             <section class="hero-block" id="intro">
                 <span class="eyebrow">01 / DEVELOPER DOSSIER</span>

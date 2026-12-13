@@ -99,16 +99,27 @@
             spyObserver.disconnect();
             spyObserver = null;
         }
-        var navLinks = Array.prototype.slice.call(document.querySelectorAll(".rail-nav a"));
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll(".rail-nav a, .mobile-jump a"));
         if (!navLinks.length || !("IntersectionObserver" in window)) return;
         var byId = {};
-        navLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+        navLinks.forEach(function (a) {
+            var id = a.getAttribute("href").slice(1);
+            if (!byId[id]) byId[id] = [];
+            byId[id].push(a);
+        });
         spyObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-                var link = byId[entry.target.id];
-                if (link && entry.isIntersecting) {
+                var links = byId[entry.target.id];
+                if (links && entry.isIntersecting) {
                     navLinks.forEach(function (a) { a.classList.remove("active"); });
-                    link.classList.add("active");
+                    links.forEach(function (a) {
+                        a.classList.add("active");
+                        if (a.parentElement && a.parentElement.classList.contains("mobile-jump")) {
+                            var bar = a.parentElement;
+                            var targetLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+                            bar.scrollTo({ left: targetLeft, behavior: "smooth" });
+                        }
+                    });
                 }
             });
         }, { rootMargin: "-25% 0px -65% 0px" });
