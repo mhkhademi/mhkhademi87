@@ -6,6 +6,7 @@
     var lightboxEl = null;
     var clockTimer = null;
     var spyObserver = null;
+    var spyScrollHandler = null;
 
     function syncThemeUI(theme) {
         var icon = document.getElementById("themeIcon");
@@ -99,31 +100,74 @@
             spyObserver.disconnect();
             spyObserver = null;
         }
+        if (spyScrollHandler) {
+            window.removeEventListener("scroll", spyScrollHandler);
+            spyScrollHandler = null;
+        }
         var navLinks = Array.prototype.slice.call(document.querySelectorAll(".rail-nav a, .mobile-jump a"));
-        if (!navLinks.length || !("IntersectionObserver" in window)) return;
+        var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+        if (!navLinks.length || !sections.length) return;
+
         var byId = {};
         navLinks.forEach(function (a) {
             var id = a.getAttribute("href").slice(1);
             if (!byId[id]) byId[id] = [];
             byId[id].push(a);
         });
-        spyObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                var links = byId[entry.target.id];
-                if (links && entry.isIntersecting) {
-                    navLinks.forEach(function (a) { a.classList.remove("active"); });
-                    links.forEach(function (a) {
-                        a.classList.add("active");
-                        if (a.parentElement && a.parentElement.classList.contains("mobile-jump")) {
-                            var bar = a.parentElement;
-                            var targetLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
-                            bar.scrollTo({ left: targetLeft, behavior: "smooth" });
-                        }
-                    });
+
+        var activeId = null;
+        var lockUntil = 0;
+
+        function setActive(id) {
+            if (!id || id === activeId || !byId[id]) return;
+            activeId = id;
+            navLinks.forEach(function (a) { a.classList.remove("active"); });
+            byId[id].forEach(function (a) {
+                a.classList.add("active");
+                if (a.parentElement && a.parentElement.classList.contains("mobile-jump")) {
+                    var bar = a.parentElement;
+                    var targetLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+                    bar.scrollTo({ left: targetLeft, behavior: "smooth" });
                 }
             });
-        }, { rootMargin: "-25% 0px -65% 0px" });
-        document.querySelectorAll("main section[id]").forEach(function (s) { spyObserver.observe(s); });
+        }
+
+        navLinks.forEach(function (a) {
+            a.addEventListener("click", function () {
+                var id = a.getAttribute("href").slice(1);
+                lockUntil = Date.now() + 750;
+                setActive(id);
+            });
+        });
+
+        function updateOnScroll() {
+            if (Date.now() < lockUntil) return;
+            var docEl = document.documentElement;
+            if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 40) {
+                setActive(sections[sections.length - 1].id);
+                return;
+            }
+            var current = sections[0].id;
+            for (var i = 0; i < sections.length; i++) {
+                if (sections[i].getBoundingClientRect().top <= 140) {
+                    current = sections[i].id;
+                }
+            }
+            setActive(current);
+        }
+
+        var ticking = false;
+        spyScrollHandler = function () {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(function () {
+                    ticking = false;
+                    updateOnScroll();
+                });
+            }
+        };
+        window.addEventListener("scroll", spyScrollHandler, { passive: true });
+        updateOnScroll();
     }
 
     function ensureLightbox() {
