@@ -116,7 +116,8 @@
         });
 
         var activeId = null;
-        var lockUntil = 0;
+        var lockedTarget = null;
+        var lockExpires = 0;
 
         function setActive(id) {
             if (!id || id === activeId || !byId[id]) return;
@@ -132,25 +133,41 @@
             });
         }
 
+        function clearLock() {
+            lockedTarget = null;
+            lockExpires = 0;
+        }
+
         navLinks.forEach(function (a) {
             a.addEventListener("click", function () {
                 var id = a.getAttribute("href").slice(1);
-                lockUntil = Date.now() + 750;
+                lockedTarget = id;
+                lockExpires = Date.now() + 2000;
                 setActive(id);
             });
         });
 
+        window.addEventListener("touchstart", clearLock, { passive: true });
+        window.addEventListener("wheel", clearLock, { passive: true });
+
         function updateOnScroll() {
-            if (Date.now() < lockUntil) return;
             var docEl = document.documentElement;
-            if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 40) {
-                setActive(sections[sections.length - 1].id);
-                return;
-            }
+            var atBottom = window.innerHeight + window.scrollY >= docEl.scrollHeight - 40;
             var current = sections[0].id;
-            for (var i = 0; i < sections.length; i++) {
-                if (sections[i].getBoundingClientRect().top <= 140) {
-                    current = sections[i].id;
+            if (atBottom) {
+                current = sections[sections.length - 1].id;
+            } else {
+                for (var i = 0; i < sections.length; i++) {
+                    if (sections[i].getBoundingClientRect().top <= 140) {
+                        current = sections[i].id;
+                    }
+                }
+            }
+            if (lockedTarget) {
+                if (current === lockedTarget || atBottom || Date.now() >= lockExpires) {
+                    clearLock();
+                } else {
+                    return;
                 }
             }
             setActive(current);
