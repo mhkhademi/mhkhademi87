@@ -15,6 +15,11 @@
                 var t = localStorage.getItem("mhkh_theme");
                 if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
             } catch (e) {}
+            if (/^\/en(\/|$)/.test(location.pathname)) {
+                document.documentElement.lang = "en";
+                document.documentElement.dir = "ltr";
+                document.title = "Page Not Found (404) | Mohammad Hossein Khademi";
+            }
         })();
     </script>
 
@@ -22,6 +27,9 @@
         @font-face { font-family: "Peyda"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/Peyda/Peyda-Regular.woff2") format("woff2"); }
         @font-face { font-family: "Peyda"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/Peyda/Peyda-Bold.woff2") format("woff2"); }
         @font-face { font-family: "Peyda"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/Inter/Inter-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/Inter/Inter-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/Inter/Inter-ExtraBold.woff2") format("woff2"); }
 
         :root, [data-theme="light"] {
             --bg: #f5f2eb; --surface: #fbf9f5; --ink: #141413; --ink-muted: #52514c;
@@ -41,6 +49,9 @@
             font-family: "Peyda", system-ui, -apple-system, Tahoma, sans-serif;
             display: grid; place-items: center; padding: 24px;
             -webkit-font-smoothing: antialiased;
+        }
+        html[lang="en"] body {
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
         a { color: inherit; text-decoration: none; }
 
@@ -77,13 +88,25 @@
 <body>
     <main class="box">
         <div class="code" dir="ltr">404</div>
-        <h1>این صفحه پیدا نشد</h1>
-        <p>احتمالاً آدرس را اشتباه وارد کرده‌اید یا این صفحه جابه‌جا شده است. می‌توانید به صفحه اصلی برگردید یا مستقیم پروژه‌ها را ببینید.</p>
+        <h1 id="errTitle">این صفحه پیدا نشد</h1>
+        <p id="errDesc">احتمالاً آدرس را اشتباه وارد کرده‌اید یا این صفحه جابه‌جا شده است. می‌توانید به صفحه اصلی برگردید یا مستقیم پروژه‌ها را ببینید.</p>
         <div class="actions">
-            <a class="btn btn-accent" href="/">بازگشت به صفحه اصلی</a>
-            <a class="btn" href="/#projects">مشاهده پروژه‌ها</a>
+            <a class="btn btn-accent" id="homeBtn" href="/">بازگشت به صفحه اصلی</a>
+            <a class="btn" id="projBtn" href="/#projects">مشاهده پروژه‌ها</a>
         </div>
     </main>
+    <script>
+        if (document.documentElement.lang === "en") {
+            document.getElementById("errTitle").textContent = "Page Not Found";
+            document.getElementById("errDesc").textContent = "The link may be mistyped or the page has been moved. You can head back to the home page or browse selected projects.";
+            var homeBtn = document.getElementById("homeBtn");
+            homeBtn.textContent = "Back to Home";
+            homeBtn.href = "/en/";
+            var projBtn = document.getElementById("projBtn");
+            projBtn.textContent = "View Projects";
+            projBtn.href = "/en/#projects";
+        }
+    </script>
 </body>
 
 </html>
