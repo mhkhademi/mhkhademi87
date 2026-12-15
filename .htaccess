@@ -1,6 +1,7 @@
 RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.mhkhademi87\.ir$ [NC]
+RewriteRule ^(.*)$ https://mhkhademi87.ir/$1 [L,R=301]
 
 ErrorDocument 404 /404.html
 
