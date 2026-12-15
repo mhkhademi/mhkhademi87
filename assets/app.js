@@ -117,7 +117,9 @@
 
         var activeId = null;
         var lockedTarget = null;
+        var lockedTargetY = 0;
         var lockExpires = 0;
+        var lastId = sections[sections.length - 1].id;
 
         function setActive(id) {
             if (!id || id === activeId || !byId[id]) return;
@@ -127,47 +129,62 @@
                 a.classList.add("active");
                 if (a.parentElement && a.parentElement.classList.contains("mobile-jump")) {
                     var bar = a.parentElement;
-                    var targetLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
-                    bar.scrollTo({ left: targetLeft, behavior: "smooth" });
+                    var ar = a.getBoundingClientRect();
+                    var br = bar.getBoundingClientRect();
+                    var delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+                    if (Math.abs(delta) > 8) {
+                        bar.scrollBy({ left: delta, behavior: "smooth" });
+                    }
                 }
             });
         }
 
         function clearLock() {
             lockedTarget = null;
+            lockedTargetY = 0;
             lockExpires = 0;
         }
 
         navLinks.forEach(function (a) {
-            a.addEventListener("click", function () {
+            a.addEventListener("click", function (e) {
                 var id = a.getAttribute("href").slice(1);
+                var target = document.getElementById(id);
+                if (!target) return;
+                e.preventDefault();
+                var offset = window.innerWidth <= 960 ? 72 : 24;
+                var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                var y = Math.min(maxScroll, Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset));
                 lockedTarget = id;
+                lockedTargetY = y;
                 lockExpires = Date.now() + 2000;
                 setActive(id);
+                window.scrollTo({ top: y, behavior: "smooth" });
+                try { history.replaceState(null, "", "#" + id); } catch (err) {}
             });
         });
 
-        window.addEventListener("touchstart", clearLock, { passive: true });
+        window.addEventListener("touchmove", clearLock, { passive: true });
         window.addEventListener("wheel", clearLock, { passive: true });
 
         function updateOnScroll() {
             var docEl = document.documentElement;
             var atBottom = window.innerHeight + window.scrollY >= docEl.scrollHeight - 40;
+            if (lockedTarget) {
+                var arrived = Math.abs(window.scrollY - lockedTargetY) <= 24 || (lockedTarget === lastId && atBottom);
+                if (arrived || Date.now() >= lockExpires) {
+                    clearLock();
+                } else {
+                    return;
+                }
+            }
             var current = sections[0].id;
             if (atBottom) {
-                current = sections[sections.length - 1].id;
+                current = lastId;
             } else {
                 for (var i = 0; i < sections.length; i++) {
                     if (sections[i].getBoundingClientRect().top <= 140) {
                         current = sections[i].id;
                     }
-                }
-            }
-            if (lockedTarget) {
-                if (current === lockedTarget || atBottom || Date.now() >= lockExpires) {
-                    clearLock();
-                } else {
-                    return;
                 }
             }
             setActive(current);
