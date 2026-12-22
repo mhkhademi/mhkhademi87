@@ -284,7 +284,19 @@
         };
     }
 
+    // Keep the bottom controls reachable when the sticky sidebar is taller than the viewport.
+    var railObserver = typeof ResizeObserver === "function" && new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) {
+            entry.target.style.setProperty("--rail-height", entry.target.offsetHeight + "px");
+        });
+    });
+
     function initPage() {
+        if (railObserver) {
+            railObserver.disconnect();
+            var rail = document.querySelector(".rail");
+            if (rail) railObserver.observe(rail);
+        }
         var y = document.getElementById("year");
         if (y) y.textContent = new Date().getFullYear();
         initTheme();
@@ -319,6 +331,15 @@
             }
             if (push) history.pushState(null, "", url);
             document.title = doc.title;
+            // Keep page-specific metadata in sync on soft navigation and back/forward.
+            var pageMeta = [
+                'meta[name="description"]', 'meta[property^="og:"]', 'meta[name^="twitter:"]',
+                'link[rel="canonical"]', 'link[rel="alternate"][hreflang]', 'script[type="application/ld+json"]'
+            ].join(',');
+            document.head.querySelectorAll(pageMeta).forEach(function (node) { node.remove(); });
+            doc.head.querySelectorAll(pageMeta).forEach(function (node) {
+                document.head.appendChild(document.importNode(node, true));
+            });
             currStyle.textContent = nextStyle.textContent;
             currRoot.innerHTML = nextRoot.innerHTML;
             initPage();

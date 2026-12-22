@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f2eb" id="metaTheme">
-    <meta name="description" content="وب‌سایت شخصی محمد حسین خادمی — دانشجوی مهندسی کامپیوتر و برنامه‌نویس؛ پایتون، جنگو، وردپرس، React و DevOps">
+    <meta name="description" content="نمونه‌کارهای محمد حسین خادمی، برنامه‌نویس پایتون، جنگو و وردپرس و دانشجوی مهندسی کامپیوتر در همدان. پروژه‌ها و سوابق کاری را ببینید و رزومه را دانلود کنید.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
@@ -40,7 +40,7 @@
         "url": "https://mhkhademi87.ir/",
         "jobTitle": "Computer Engineering Student",
         "address": { "@type": "PostalAddress", "addressLocality": "Hamedan", "addressCountry": "IR" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hamedan University of Technology" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Hamedan University of Technology" },
         "sameAs": [
             "https://github.com/mhkhademi",
             "https://www.linkedin.com/in/mohammad-hossein-khademi-a63401227/",
@@ -1028,7 +1028,16 @@
         }
 
         /* ── Mobile / Tablet ── */
+        @media (min-width: 961px) {
+            .rail { top: min(24px, 100vh - var(--rail-height, 100vh) - 16px); }
+        }
+
         @media (max-width: 960px) {
+            .avatar-frame {
+                width: min(100%, 210px);
+                margin-inline: auto;
+            }
+            .rail-name, .rail-role { text-align: center; }
             html {
                 scroll-padding-top: 72px;
             }
@@ -1096,6 +1105,8 @@
         }
 
         @media (max-width: 640px) {
+            .avatar-frame { max-width: 160px; }
+            .status-tag { bottom: 5px; inset-inline-start: 5px; }
             .shell {
                 width: calc(100% - 24px);
             }
@@ -1532,7 +1543,7 @@
         </main>
     </div>
 </div>
-    <script src="assets/app.js?v=4" defer></script>
+    <script src="assets/app.js?v=7" defer></script>
 </body>
 
 </html>
