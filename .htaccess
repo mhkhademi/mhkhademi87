@@ -1,4 +1,9 @@
 RewriteEngine On
+
+# Only redirect explicit index.html requests, never Apache's DirectoryIndex lookup.
+RewriteCond %{THE_REQUEST} \s/+[^\s?]*index\.html[?\s]
+RewriteRule ^((?:en/)?(?:projects/[a-z0-9-]+/)?)index\.html$ https://mhkhademi87.ir/$1 [R=301,L]
+
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.mhkhademi87\.ir$ [NC]
 RewriteRule ^(.*)$ https://mhkhademi87.ir/$1 [L,R=301]
