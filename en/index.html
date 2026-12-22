@@ -154,6 +154,7 @@
             font-display: swap;
             src: url("../assets/fonts/JetBrainsMono/JetBrainsMono-Medium.woff2") format("woff2");
         }
+
     </style>
     <style id="page-style">
         :root,
@@ -965,6 +966,55 @@
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; }
         }
+        .rail { padding: 16px; }
+        .rail-top { margin-bottom: 12px; }
+        .avatar-frame { width: 154px; margin: 0 auto 12px; }
+        .rail { text-align: center; }
+        .rail-role { margin-bottom: 12px; }
+        .rail-nav { margin: 14px 0; gap: 2px; }
+        .rail-nav a { padding-block: 6px; }
+        .rail-socials { margin-top: 12px; }
+        .hero-block { padding: 12px 0 0; }
+        .hero-block .eyebrow { font-family: inherit; letter-spacing: normal; font-size: 14px; text-transform: none; }
+        .hero-title { font-size: clamp(36px,4.4vw,62px); line-height: 1.25; margin: 12px 0; letter-spacing: normal; }
+        .specialty { color: var(--accent); font-size: clamp(20px,2.1vw,30px); font-weight: 700; margin: 0 0 14px; }
+        .hero-desc { max-width: 58ch; margin-bottom: 20px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+        .hero-actions .btn { width: auto; padding-inline: 20px; min-height: 46px; }
+        .proj { min-width: 0; }
+        .preview { display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+        .preview img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+        .proj-top { flex-wrap: wrap; }
+        .proj p { font-size: 15px; }
+        @media (min-width: 761px) {
+            .proj.featured:not(.hidden) { display: grid; grid-template-columns: 44% 1fr; align-items: center; }
+            .featured .preview { grid-row: 1 / 4; }
+            .featured .preview img { aspect-ratio: 1.5; }
+        }
+        @media (max-width: 960px) {
+            .rail { display: grid; grid-template-columns: 120px minmax(0,1fr); align-items: center; gap: 8px 18px; text-align: start; }
+            .rail-top { grid-column: 1/-1; margin: 0; }
+            .avatar-frame { grid-row: 2/4; width: 100%; margin: 0; }
+            .status-tag { white-space: nowrap; inset-inline: 3px; bottom: 4px; justify-content: center; font-size: 11px; padding: 3px; }
+            .rail-name, .rail-role { display: none; }
+            .rail-socials { margin: 0; padding: 0; border: none; gap: 6px; }
+            .rail-socials a { width: 100%; height: 36px; }
+            .hero-block { padding-top: 0; }
+            .canvas { gap: 28px; }
+        }
+        @media (max-width: 640px) {
+            .status-tag { display: none; }
+            .rail { grid-template-columns: 100px minmax(0,1fr); gap: 10px; padding: 12px; }
+            .rail-socials a:nth-child(n+4) { display: none; }
+            .rail-socials { grid-template-columns: repeat(3,1fr); }
+            .rail-cta .btn { font-size: 13px; padding-inline: 4px; }
+            .hero-title { font-size: 34px; }
+            .hero-desc { font-size: 16px; }
+            .hero-actions .btn { padding-inline: 12px; font-size: 14px; flex: 1; }
+            .metrics-strip { display: none; }
+            .hero-actions { margin: 0; }
+            .proj { padding: 14px; }
+        }
     </style>
 </head>
 
@@ -1005,15 +1055,8 @@
                 <div class="status-tag"><i aria-hidden="true"></i> Open to Work</div>
             </div>
 
-            <h2 class="rail-name">Mohammad Hossein Khademi</h2>
+            <p class="rail-name">Mohammad Hossein Khademi</p>
             <p class="rail-role">Python, Django &amp; WordPress Developer</p>
-
-            <div class="rail-specs">
-                <div class="spec-item"><span>Location</span><strong>Hamedan, IR (Remote)</strong></div>
-                <div class="spec-item"><span>Local Time</span><strong id="clock">--:--</strong></div>
-                <div class="spec-item"><span>Experience</span><strong>7+ yrs (since 2019)</strong></div>
-                <div class="spec-item"><span>Availability</span><strong>Freelance &amp; Part-Time</strong></div>
-            </div>
 
             <nav class="rail-nav" aria-label="Quick section navigation">
                 <a href="#intro" class="active"><span>Overview &amp; Focus</span><span class="num">01</span></a>
@@ -1025,10 +1068,6 @@
             </nav>
 
             <div class="rail-cta">
-                <a class="btn btn-accent" href="../assets/resume-en.pdf" target="_blank" rel="noopener">
-                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-                    Download Resume (PDF)
-                </a>
                 <a class="btn" href="#contact">Get in Touch</a>
             </div>
 
@@ -1064,18 +1103,21 @@
 
             <!-- 01. Intro -->
             <section class="hero-block" id="intro">
-                <span class="eyebrow">01 / DEVELOPER DOSSIER</span>
-                <h1 class="hero-title">
-                    From <mark>coding</mark> curiosity to <mark>building tools</mark> that actually work.
-                </h1>
-                <p class="hero-desc">
-                    I'm Mohammad Hossein Khademi, a Computer Engineering student who has been writing code since 2019 as a way to build and solve real-world problems.
-                    From WordPress and front-end design to Python/Django back-end engineering, I care about end-to-end delivery — clean code, security, performance, and deployment — while actively deepening my skills in React and DevOps.
-                </p>
+                <span class="eyebrow">Hamedan, Iran · Remote &amp; part-time</span>
+                <h1 class="hero-title">Mohammad Hossein Khademi</h1>
+                <p class="specialty">Python &amp; Django Developer</p>
+                <p class="hero-desc">I build web applications and automate publishing workflows, from a gold trading platform to a Telegram bot that turns messages into WordPress drafts. I’ve been coding since 2019 and study computer engineering.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-accent" href="#projects">View projects</a>
+                    <a class="btn" href="../assets/resume-en.pdf" target="_blank" rel="noopener">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                    Download Resume (PDF)
+                </a>
+                </div>
 
                 <div class="metrics-strip">
                     <div class="metric">
-                        <b>35 Projects</b>
+                        <b>35 repositories</b>
                         <span>30 public &amp; 5 private repos on GitHub</span>
                     </div>
                     <div class="metric">
@@ -1104,6 +1146,9 @@
 
                 <div class="projects-wrap">
                     <article class="proj featured" data-cat="open">
+                        <a class="preview" href="projects/seo-toolkit/" tabindex="-1" aria-hidden="true">
+                            <img src="../assets/projects/seo-1.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/seo-toolkit/">SEO Toolkit</a></h3>
                             <span class="proj-badge">FEATURED • PWA</span>
@@ -1125,6 +1170,9 @@
                     </article>
 
                     <article class="proj" data-cat="private">
+                        <a class="preview" href="projects/esgold/" tabindex="-1" aria-hidden="true">
+                            <img src="../assets/projects/esgold-1.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/esgold/">Online Gold &amp; Bullion Trading Platform</a></h3>
                             <span class="proj-badge">PRIVATE REPO</span>
@@ -1144,6 +1192,9 @@
                     </article>
 
                     <article class="proj" data-cat="private">
+                        <a class="preview" href="projects/mize-mozakereh/" tabindex="-1" aria-hidden="true">
+                            <img src="../assets/projects/mize-1.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/mize-mozakereh/">Mize Mozakereh (AI Roundtable)</a></h3>
                             <span class="proj-badge">PRIVATE REPO</span>
@@ -1162,6 +1213,9 @@
                     </article>
 
                     <article class="proj" data-cat="open">
+                        <a class="preview" href="projects/mafogh-video-editor/" tabindex="-1" aria-hidden="true">
+                            <img src="../assets/projects/mafogh-video-editor.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/mafogh-video-editor/">Mafogh Video Editor Studio</a></h3>
                             <span class="proj-badge">WEB APP</span>
@@ -1180,6 +1234,9 @@
                     </article>
 
                     <article class="proj" data-cat="private">
+                        <a class="preview" href="projects/mafogh-pub-bot/" tabindex="-1" aria-hidden="true">
+                            <img src="../assets/projects/mafogh-pub-bot.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/mafogh-pub-bot/">WordPress Auto-Publisher Telegram Bot</a></h3>
                             <span class="proj-badge">PRIVATE REPO</span>

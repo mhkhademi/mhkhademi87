@@ -139,6 +139,7 @@
             font-display: swap;
             src: url("assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2");
         }
+
     </style>
     <style id="page-style">
 
@@ -1147,6 +1148,55 @@
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; }
         }
+        .rail { padding: 16px; }
+        .rail-top { margin-bottom: 12px; }
+        .avatar-frame { width: 154px; margin: 0 auto 12px; }
+        .rail { text-align: center; }
+        .rail-role { margin-bottom: 12px; }
+        .rail-nav { margin: 14px 0; gap: 2px; }
+        .rail-nav a { padding-block: 6px; }
+        .rail-socials { margin-top: 12px; }
+        .hero-block { padding: 12px 0 0; }
+        .hero-block .eyebrow { font-family: inherit; letter-spacing: normal; font-size: 14px; text-transform: none; }
+        .hero-title { font-size: clamp(36px,4.4vw,62px); line-height: 1.25; margin: 12px 0; letter-spacing: normal; }
+        .specialty { color: var(--accent); font-size: clamp(20px,2.1vw,30px); font-weight: 700; margin: 0 0 14px; }
+        .hero-desc { max-width: 58ch; margin-bottom: 20px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+        .hero-actions .btn { width: auto; padding-inline: 20px; min-height: 46px; }
+        .proj { min-width: 0; }
+        .preview { display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+        .preview img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+        .proj-top { flex-wrap: wrap; }
+        .proj p { font-size: 15px; }
+        @media (min-width: 761px) {
+            .proj.featured:not(.hidden) { display: grid; grid-template-columns: 44% 1fr; align-items: center; }
+            .featured .preview { grid-row: 1 / 4; }
+            .featured .preview img { aspect-ratio: 1.5; }
+        }
+        @media (max-width: 960px) {
+            .rail { display: grid; grid-template-columns: 120px minmax(0,1fr); align-items: center; gap: 8px 18px; text-align: start; }
+            .rail-top { grid-column: 1/-1; margin: 0; }
+            .avatar-frame { grid-row: 2/4; width: 100%; margin: 0; }
+            .status-tag { white-space: nowrap; inset-inline: 3px; bottom: 4px; justify-content: center; font-size: 11px; padding: 3px; }
+            .rail-name, .rail-role { display: none; }
+            .rail-socials { margin: 0; padding: 0; border: none; gap: 6px; }
+            .rail-socials a { width: 100%; height: 36px; }
+            .hero-block { padding-top: 0; }
+            .canvas { gap: 28px; }
+        }
+        @media (max-width: 640px) {
+            .status-tag { display: none; }
+            .rail { grid-template-columns: 100px minmax(0,1fr); gap: 10px; padding: 12px; }
+            .rail-socials a:nth-child(n+4) { display: none; }
+            .rail-socials { grid-template-columns: repeat(3,1fr); }
+            .rail-cta .btn { font-size: 13px; padding-inline: 4px; }
+            .hero-title { font-size: 34px; }
+            .hero-desc { font-size: 16px; }
+            .hero-actions .btn { padding-inline: 12px; font-size: 14px; flex: 1; }
+            .metrics-strip { display: none; }
+            .hero-actions { margin: 0; }
+            .proj { padding: 14px; }
+        }
     </style>
 </head>
 
@@ -1187,15 +1237,8 @@
                 <div class="status-tag"><i aria-hidden="true"></i> آماده همکاری</div>
             </div>
 
-            <h2 class="rail-name">محمد حسین خادمی</h2>
+            <p class="rail-name">محمد حسین خادمی</p>
             <p class="rail-role">توسعه‌دهنده پایتون، جنگو و وردپرس</p>
-
-            <div class="rail-specs">
-                <div class="spec-item"><span>موقعیت</span><strong>همدان (امکان دورکاری)</strong></div>
-                <div class="spec-item"><span>ساعت محلی</span><strong id="clock">--:--</strong></div>
-                <div class="spec-item"><span>سابقه کدنویسی</span><strong>+۷ سال (از ۱۳۹۸)</strong></div>
-                <div class="spec-item"><span>نوع همکاری</span><strong>پروژه‌ای و پاره‌وقت</strong></div>
-            </div>
 
             <nav class="rail-nav" aria-label="دسترسی سریع بخش‌ها">
                 <a href="#intro" class="active"><span>معرفی و رویکرد</span><span class="num">01</span></a>
@@ -1207,10 +1250,6 @@
             </nav>
 
             <div class="rail-cta">
-                <a class="btn btn-accent" href="assets/resume.pdf" target="_blank" rel="noopener">
-                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-                    دانلود رزومه (PDF)
-                </a>
                 <a class="btn" href="#contact">شروع گفتگو و همکاری</a>
             </div>
 
@@ -1246,19 +1285,21 @@
 
             <!-- 01. Intro -->
             <section class="hero-block" id="intro">
-                <span class="eyebrow">01 / DEVELOPER DOSSIER</span>
-                <h1 class="hero-title">
-                    از کنجکاوی <mark>کدنویسی</mark> تا <mark>ساخت ابزار</mark>هایی که واقعا کار می‌کنند.
-                </h1>
-                <p class="hero-desc">
-                    من محمد حسین خادمی‌ام؛ دانشجوی مهندسی کامپیوتر که از سال ۱۳۹۸ کدنویسی برایم راهی برای ساختن و حل مسئله بوده است.
-                    از طراحی وب و وردپرس تا توسعه بک‌اند با پایتون و جنگو، به اجرای صفر تا صد محصول — از کد تمیز تا امنیت، سرعت و استقرار — اهمیت می‌دهم
-                    و این روزها در کنار پروژه‌های واقعی، در حال یادگیری عمیق‌تر React و DevOps هستم.
-                </p>
+                <span class="eyebrow">همدان · همکاری پروژه‌ای و پاره‌وقت · امکان دورکاری</span>
+                <h1 class="hero-title">محمدحسین خادمی</h1>
+                <p class="specialty">توسعه‌دهنده پایتون و جنگو</p>
+                <p class="hero-desc">از سامانه معاملات طلا تا رباتی که پیام تلگرام را به پیش‌نویس وردپرس تبدیل می‌کند، برای کسب‌وکارها نرم‌افزار تحت وب می‌سازم. از سال ۱۳۹۸ برنامه‌نویسی می‌کنم و دانشجوی مهندسی کامپیوترم.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-accent" href="#projects">مشاهده پروژه‌ها</a>
+                    <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                    دانلود رزومه (PDF)
+                </a>
+                </div>
 
                 <div class="metrics-strip">
                     <div class="metric">
-                        <b>۳۵ پروژه</b>
+                        <b>۳۵ مخزن</b>
                         <span>۳۰ عمومی و ۵ خصوصی در گیت‌هاب</span>
                     </div>
                     <div class="metric">
@@ -1287,6 +1328,9 @@
 
                 <div class="projects-wrap">
                     <article class="proj featured" data-cat="open">
+                        <a class="preview" href="projects/seo-toolkit/" tabindex="-1" aria-hidden="true">
+                            <img src="assets/projects/seo-1.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/seo-toolkit/">جعبه‌ابزار سئو</a></h3>
                             <span class="proj-badge">FEATURED • PWA</span>
@@ -1309,6 +1353,9 @@
                     </article>
 
                     <article class="proj" data-cat="private">
+                        <a class="preview" href="projects/esgold/" tabindex="-1" aria-hidden="true">
+                            <img src="assets/projects/esgold-1.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/esgold/">سامانه معامله آنلاین طلا و مسکوکات</a></h3>
                             <span class="proj-badge">PRIVATE REPO</span>
@@ -1328,6 +1375,9 @@
                     </article>
 
                     <article class="proj" data-cat="private">
+                        <a class="preview" href="projects/mize-mozakereh/" tabindex="-1" aria-hidden="true">
+                            <img src="assets/projects/mize-1.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/mize-mozakereh/">میز مذاکره</a></h3>
                             <span class="proj-badge">PRIVATE REPO</span>
@@ -1346,6 +1396,9 @@
                     </article>
 
                     <article class="proj" data-cat="open">
+                        <a class="preview" href="projects/mafogh-video-editor/" tabindex="-1" aria-hidden="true">
+                            <img src="assets/projects/mafogh-video-editor.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/mafogh-video-editor/">استودیوی تدوینگر ویدیوی مافوق</a></h3>
                             <span class="proj-badge">WEB APP</span>
@@ -1364,6 +1417,9 @@
                     </article>
 
                     <article class="proj" data-cat="private">
+                        <a class="preview" href="projects/mafogh-pub-bot/" tabindex="-1" aria-hidden="true">
+                            <img src="assets/projects/mafogh-pub-bot.webp" alt="" loading="lazy" decoding="async">
+                        </a>
                         <div class="proj-top">
                             <h3><a href="projects/mafogh-pub-bot/">ربات انتشار خودکار مقاله در وردپرس</a></h3>
                             <span class="proj-badge">PRIVATE REPO</span>
