@@ -319,12 +319,23 @@
             }
             if (push) history.pushState(null, "", url);
             document.title = doc.title;
+            // Keep the head identical to a direct visit, including project-specific previews.
+            var metadata = 'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[hreflang], script[type="application/ld+json"]';
+            document.head.querySelectorAll(metadata).forEach(function (node) { node.remove(); });
+            doc.head.querySelectorAll(metadata).forEach(function (node) {
+                document.head.appendChild(document.importNode(node, true));
+            });
             currStyle.textContent = nextStyle.textContent;
             currRoot.innerHTML = nextRoot.innerHTML;
             initPage();
 
             var hash = url.indexOf("#") !== -1 ? url.slice(url.indexOf("#") + 1) : "";
             var target = hash ? document.getElementById(hash) : null;
+            var focusTarget = target || currRoot.querySelector("h1");
+            if (focusTarget) {
+                focusTarget.setAttribute("tabindex", "-1");
+                focusTarget.focus({ preventScroll: true });
+            }
             if (target) target.scrollIntoView();
             else window.scrollTo(0, 0);
         }).catch(function () {
