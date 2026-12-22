@@ -6,8 +6,8 @@
     "dir": "ltr",
     "start_url": "/en/",
     "display": "standalone",
-    "background_color": "#f4f5fa",
-    "theme_color": "#f4f5fa",
+    "background_color": "#f5f2eb",
+    "theme_color": "#f5f2eb",
     "icons": [
         {
             "src": "/assets/icon-192.png",

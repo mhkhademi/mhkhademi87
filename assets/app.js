@@ -4,6 +4,7 @@
     var pageCache = new Map();
     var isHttp = location.protocol === "http:" || location.protocol === "https:";
     var lightboxEl = null;
+    var clockTimer = null;
     var spyObserver = null;
     var spyScrollHandler = null;
 
@@ -14,7 +15,7 @@
             icon.innerHTML = theme === "dark" ? '<use href="#i-sun"/>' : '<use href="#i-moon"/>';
         }
         if (meta) {
-            meta.setAttribute("content", theme === "dark" ? "#10111b" : "#f4f5fa");
+            meta.setAttribute("content", theme === "dark" ? "#111110" : "#f5f2eb");
         }
     }
 
@@ -34,6 +35,24 @@
 
     function isEnglish() {
         return document.documentElement.lang === "en";
+    }
+
+    function initClock() {
+        if (clockTimer) {
+            clearInterval(clockTimer);
+            clockTimer = null;
+        }
+        var clock = document.getElementById("clock");
+        if (!clock) return;
+        var fmt = new Intl.DateTimeFormat(isEnglish() ? "en-GB" : "fa-IR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+            timeZone: "Asia/Tehran"
+        });
+        var tick = function () { clock.textContent = fmt.format(new Date()); };
+        tick();
+        clockTimer = setInterval(tick, 30000);
     }
 
     function initFilters() {
@@ -85,7 +104,7 @@
             window.removeEventListener("scroll", spyScrollHandler);
             spyScrollHandler = null;
         }
-        var navLinks = Array.prototype.slice.call(document.querySelectorAll(".rail-nav a"));
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll(".rail-nav a, .mobile-jump a"));
         var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
         if (!navLinks.length || !sections.length) return;
 
@@ -108,7 +127,7 @@
             navLinks.forEach(function (a) { a.classList.remove("active"); });
             byId[id].forEach(function (a) {
                 a.classList.add("active");
-                if (a.parentElement && a.parentElement.scrollWidth > a.parentElement.clientWidth) {
+                if (a.parentElement && a.parentElement.classList.contains("mobile-jump")) {
                     var bar = a.parentElement;
                     var ar = a.getBoundingClientRect();
                     var br = bar.getBoundingClientRect();
@@ -132,14 +151,14 @@
                 var target = document.getElementById(id);
                 if (!target) return;
                 e.preventDefault();
-                var offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+                var offset = window.innerWidth <= 960 ? 72 : 24;
                 var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
                 var y = Math.min(maxScroll, Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset));
                 lockedTarget = id;
                 lockedTargetY = y;
                 lockExpires = Date.now() + 2000;
                 setActive(id);
-                window.scrollTo({ top: y, behavior: "auto" });
+                window.scrollTo({ top: y, behavior: "smooth" });
                 try { history.replaceState(null, "", "#" + id); } catch (err) {}
             });
         });
@@ -269,6 +288,7 @@
         var y = document.getElementById("year");
         if (y) y.textContent = new Date().getFullYear();
         initTheme();
+        initClock();
         initFilters();
         initCopy();
         initScrollSpy();
@@ -299,26 +319,12 @@
             }
             if (push) history.pushState(null, "", url);
             document.title = doc.title;
-            // Keep the head identical to a direct visit, including project-specific previews.
-            var metadata = 'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[hreflang], script[type="application/ld+json"]';
-            document.head.querySelectorAll(metadata).forEach(function (node) { node.remove(); });
-            doc.head.querySelectorAll(metadata).forEach(function (node) {
-                document.head.appendChild(document.importNode(node, true));
-            });
-            var fontStyle = document.getElementById("font-style");
-            var nextFonts = doc.getElementById("font-style");
-            if (fontStyle && nextFonts) fontStyle.textContent = nextFonts.textContent;
             currStyle.textContent = nextStyle.textContent;
             currRoot.innerHTML = nextRoot.innerHTML;
             initPage();
 
             var hash = url.indexOf("#") !== -1 ? url.slice(url.indexOf("#") + 1) : "";
             var target = hash ? document.getElementById(hash) : null;
-            var focusTarget = target || currRoot.querySelector("h1");
-            if (focusTarget) {
-                focusTarget.setAttribute("tabindex", "-1");
-                focusTarget.focus({ preventScroll: true });
-            }
             if (target) target.scrollIntoView();
             else window.scrollTo(0, 0);
         }).catch(function () {
