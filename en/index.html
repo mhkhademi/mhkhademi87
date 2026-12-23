@@ -804,13 +804,6 @@
             gap: 8px;
         }
 
-        .service-num {
-            font-family: var(--mono);
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
         .service-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
         .service-card p { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.7; }
 
@@ -953,7 +946,7 @@
             *, *::before, *::after { transition: none !important; }
         }
     </style>
-    <link rel="stylesheet" href="../assets/profile.css?v=11">
+    <link rel="stylesheet" href="../assets/profile.css?v=12">
 </head>
 
 <body id="top">
@@ -1290,19 +1283,16 @@
 
                 <div class="pillars">
                     <article class="service-card">
-                        <span class="service-num">01</span>
                         <h3>WordPress Websites &amp; Stores</h3>
                         <p>Fast, clean, SEO-ready corporate, branding, and e-commerce websites tailored for high performance and maintainability.</p>
                     </article>
 
                     <article class="service-card">
-                        <span class="service-num">02</span>
                         <h3>Custom Back-End &amp; Web Apps</h3>
                         <p>Designing and shipping secure, responsive platforms and dashboards — from database modeling to server deployment.</p>
                     </article>
 
                     <article class="service-card">
-                        <span class="service-num">03</span>
                         <h3>Telegram Bots &amp; Automation</h3>
                         <p>Eliminating repetitive workflows, integrating third-party APIs, and building smart productivity tools.</p>
                     </article>
@@ -1323,7 +1313,7 @@
                             <span>Phone</span>
                             <a href="tel:+989375944801">+98 937 594 4801</a>
                         </div>
-                        <button class="copy-btn" data-copy="+989375944801">Copy</button>
+                        <button type="button" class="copy-btn" data-copy="+989375944801">Copy</button>
                     </div>
 
                     <div class="c-card">
@@ -1332,7 +1322,7 @@
                             <span>Email</span>
                             <a href="mailto:mhkhademi87@gmail.com">mhkhademi87@gmail.com</a>
                         </div>
-                        <button class="copy-btn" data-copy="mhkhademi87@gmail.com">Copy</button>
+                        <button type="button" class="copy-btn" data-copy="mhkhademi87@gmail.com">Copy</button>
                     </div>
 
                     <div class="c-card">
@@ -1353,6 +1343,7 @@
                         <a class="c-action" href="https://eitaa.com/mhkh128" target="_blank" rel="noopener" aria-label="Message on Eitaa">Message ↗</a>
                     </div>
                 </div>
+                <p id="copy-status" class="copy-status" role="status"></p>
             </section>
 
             <footer class="canvas-footer">
@@ -1362,7 +1353,7 @@
         </main>
     </div>
 </div>
-    <script src="../assets/app.js?v=10" defer></script>
+    <script src="../assets/app.js?v=11" defer></script>
 </body>
 
 </html>

@@ -77,20 +77,31 @@
     }
 
     function initCopy() {
+        var status = document.getElementById("copy-status");
+        if (!status) return;
+        var en = isEnglish();
         document.querySelectorAll(".copy-btn").forEach(function (cb) {
-            cb.onclick = function () {
-                var val = cb.getAttribute("data-copy");
-                if (navigator.clipboard && val) {
-                    navigator.clipboard.writeText(val).then(function () {
-                        var en = isEnglish();
-                        cb.textContent = en ? "Copied ✓" : "کپی شد ✓";
-                        cb.classList.add("copied");
-                        setTimeout(function () {
-                            cb.textContent = en ? "Copy" : "کپی";
-                            cb.classList.remove("copied");
-                        }, 1600);
-                    });
+            var label = cb.textContent;
+            var resetTimer;
+            cb.onclick = async function () {
+                clearTimeout(resetTimer);
+                var value = cb.getAttribute("data-copy");
+                try {
+                    await navigator.clipboard.writeText(value);
+                    cb.textContent = en ? "Copied ✓" : "کپی شد ✓";
+                    cb.classList.add("copied");
+                    status.textContent = en ? "Copied to clipboard." : "در حافظهٔ دستگاه کپی شد.";
+                } catch (error) {
+                    cb.textContent = label;
+                    cb.classList.remove("copied");
+                    status.textContent = en
+                        ? "Could not copy. Select the contact detail and copy it manually."
+                        : "کپی انجام نشد. شماره یا آدرس را انتخاب و دستی کپی کنید.";
                 }
+                resetTimer = setTimeout(function () {
+                    cb.textContent = label;
+                    cb.classList.remove("copied");
+                }, 1600);
             };
         });
     }
@@ -161,7 +172,10 @@
                 lockedTargetY = y;
                 lockExpires = Date.now() + 2000;
                 setActive(id);
-                window.scrollTo({ top: y, behavior: "smooth" });
+                window.scrollTo({
+                    top: y,
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+                });
                 try { history.replaceState(null, "", "#" + id); } catch (err) {}
             });
         });
@@ -356,11 +370,6 @@
     }
 
     if (isHttp) {
-        document.addEventListener("pointerenter", function (e) {
-            var a = e.target && e.target.closest ? e.target.closest("a") : null;
-            if (isSoftNavLink(a)) fetchPage(a.href);
-        }, true);
-
         document.addEventListener("click", function (e) {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             var a = e.target && e.target.closest ? e.target.closest("a") : null;
