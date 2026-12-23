@@ -76,6 +76,80 @@
 .stack-row b { direction: ltr; }
 .stack-row span { margin-inline-start: auto; }
 
+/* Selected projects */
+.filter-bar {
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+.filter-bar .filter-btn {
+    flex: 1 0 auto;
+    min-height: 40px;
+    padding: 5px clamp(8px, 2vw, 18px);
+    border-radius: 12px;
+}
+.filter-btn:not(.active) { border-color: transparent; }
+.filter-btn:not(.active):hover { background: var(--surface-2); }
+
+.projects-wrap { gap: 16px; }
+.projects-wrap .proj {
+    min-width: 0;
+    padding: clamp(16px, 1.65vw, 24px);
+    gap: 14px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.proj-top {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.proj-top h3 { line-height: 1.65; }
+.proj-top .proj-badge { font-family: inherit; font-size: 12px; }
+.proj.featured {
+    border-inline-start: 3px solid var(--accent);
+    background: linear-gradient(120deg, var(--accent-soft), transparent 55%), var(--surface);
+}
+[dir="rtl"] .proj.featured {
+    background: linear-gradient(240deg, var(--accent-soft), transparent 55%), var(--surface);
+}
+.proj.featured h3 { font-size: 1.25rem; }
+.proj.featured .proj-badge { background: var(--accent-soft); color: var(--accent); }
+.proj p { line-height: 1.95; }
+.proj-foot { padding-top: 14px; gap: 14px; }
+.proj:not(.featured) .proj-foot { flex-direction: column; align-items: stretch; }
+.proj .tag { direction: ltr; padding: 2px 8px; line-height: 1.7; }
+.proj-links { flex-wrap: wrap; gap: 8px; align-items: center; }
+.proj-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    min-height: 40px;
+    background: var(--accent-soft);
+}
+.proj-links a[target="_blank"] {
+    direction: ltr;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+.proj-links a:hover { text-decoration: none; }
+@media (hover: hover) {
+    .proj:hover, .proj:focus-within {
+        border-color: var(--line-strong);
+        box-shadow: 0 6px 18px rgb(0 0 0 / 6%);
+    }
+    .proj.featured:hover { border-inline-start-color: var(--accent); }
+    .proj-links a:first-child:hover { background: var(--accent); color: var(--surface); }
+    .proj-links a[target="_blank"]:hover { border-color: var(--ink-muted); color: var(--ink); }
+}
+
 .rail-socials a, .tl-logo, .tl-org, .proj-links a {
     transition: color .18s, background-color .18s, border-color .18s, transform .18s;
 }
@@ -89,7 +163,7 @@
         background: var(--accent-soft);
     }
     .tl-logo:hover { border-color: var(--accent); }
-    .tl-org:hover, .proj-links a:hover {
+    .tl-org:hover {
         text-decoration: underline;
         text-underline-offset: 4px;
     }
