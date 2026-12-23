@@ -104,16 +104,15 @@
 .edu-box h3 { line-height: 1.5; }
 .edu-box p { line-height: 1.6; }
 .c-card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 8px 10px;
-    padding: 12px;
+    gap: clamp(8px, 1.2vw, 14px);
+    padding: 12px clamp(10px, 1.2vw, 16px);
 }
 .c-body a {
     text-align: start;
     white-space: normal;
     overflow: visible;
     overflow-wrap: anywhere;
+    word-break: normal;
 }
 [dir="rtl"] .c-body a { text-align: right; }
 .c-card :is(.copy-btn, .c-action) {
@@ -121,8 +120,9 @@
     align-items: center;
     justify-content: center;
     min-height: 36px;
+    padding-inline: 8px;
+    white-space: nowrap;
 }
-.copy-btn { min-inline-size: 7em; }
 .copy-status {
     margin-block: 8px 0;
     font-size: 13px;
@@ -130,10 +130,6 @@
 }
 .copy-status:empty { margin: 0; }
 .c-card:hover .c-ico { color: var(--on-accent); }
-@media (max-width: 440px) {
-    .c-card { grid-template-columns: auto minmax(0, 1fr); }
-    .c-card :is(.copy-btn, .c-action) { grid-column: 2; justify-self: start; }
-}
 
 /* Project pages share the same controls and focus states. */
 .case-hero h1, .pager-link strong { overflow-wrap: anywhere; }
