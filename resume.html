@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="preload" href="assets/fonts/Peyda/Peyda-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Peyda/Peyda-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="description" content="رزومه محمد حسین خادمی شامل سوابق کاری، مهارت‌های فنی، پروژه‌های نرم‌افزاری و تحصیلات.">
     <link rel="canonical" href="https://mhkhademi87.ir/resume.html">
     <link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/resume.html">
@@ -10,29 +12,42 @@
     <link rel="alternate" hreflang="x-default" href="https://mhkhademi87.ir/resume.html">
     <title>رزومه — محمد حسین خادمی</title>
     <style>
+        @font-face { font-family: "Peyda Fallback"; src: local("Tahoma"); font-weight: 400 500; ascent-override: 90%; descent-override: 50%; line-gap-override: 0%; }
+        @font-face { font-family: "Peyda Fallback"; src: local("Tahoma Bold"); font-weight: 600 900; ascent-override: 90%; descent-override: 50%; line-gap-override: 0%; }
         @font-face {
             font-family: "Peyda";
             font-style: normal;
             font-weight: 400;
+            font-display: optional;
             src: url("assets/fonts/Peyda/Peyda-Regular.woff2") format("woff2");
         }
         @font-face {
             font-family: "Peyda";
             font-style: normal;
             font-weight: 600;
+            font-display: optional;
             src: url("assets/fonts/Peyda/Peyda-SemiBold.woff2") format("woff2");
         }
         @font-face {
             font-family: "Peyda";
             font-style: normal;
             font-weight: 700;
+            font-display: optional;
             src: url("assets/fonts/Peyda/Peyda-Bold.woff2") format("woff2");
         }
         @font-face {
             font-family: "Peyda";
             font-style: normal;
             font-weight: 800;
+            font-display: optional;
             src: url("assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2");
+        }
+
+        @media print {
+            @font-face { font-family: "Peyda"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/Peyda/Peyda-Regular.woff2") format("woff2"); }
+            @font-face { font-family: "Peyda"; font-style: normal; font-weight: 600; font-display: block; src: url("assets/fonts/Peyda/Peyda-SemiBold.woff2") format("woff2"); }
+            @font-face { font-family: "Peyda"; font-style: normal; font-weight: 700; font-display: block; src: url("assets/fonts/Peyda/Peyda-Bold.woff2") format("woff2"); }
+            @font-face { font-family: "Peyda"; font-style: normal; font-weight: 800; font-display: block; src: url("assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2"); }
         }
 
         @page {
@@ -47,7 +62,7 @@
         }
 
         body {
-            font-family: "Peyda", Tahoma, sans-serif;
+            font-family: "Peyda", "Peyda Fallback", Tahoma, sans-serif;
             color: #141413;
             background: #ffffff;
             width: 210mm;

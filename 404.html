@@ -20,16 +20,31 @@
                 document.documentElement.dir = "ltr";
                 document.title = "Page Not Found (404) | Mohammad Hossein Khademi";
             }
+            // The same error page serves both language paths.
+            var family = document.documentElement.lang === "en" ? "Inter" : "Peyda";
+            ["Regular", "ExtraBold"].forEach(function (weight) {
+                var link = document.createElement("link");
+                link.rel = "preload";
+                link.as = "font";
+                link.type = "font/woff2";
+                link.crossOrigin = "anonymous";
+                link.href = "/assets/fonts/" + family + "/" + family + "-" + weight + ".woff2";
+                document.head.appendChild(link);
+            });
         })();
     </script>
 
     <style>
-        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/Peyda/Peyda-Regular.woff2") format("woff2"); }
-        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/Peyda/Peyda-Bold.woff2") format("woff2"); }
-        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2"); }
-        @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/Inter/Inter-Regular.woff2") format("woff2"); }
-        @font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/Inter/Inter-Bold.woff2") format("woff2"); }
-        @font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/Inter/Inter-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda Fallback"; src: local("Tahoma"); font-weight: 400 500; ascent-override: 90%; descent-override: 50%; line-gap-override: 0%; }
+        @font-face { font-family: "Peyda Fallback"; src: local("Tahoma Bold"); font-weight: 600 900; ascent-override: 90%; descent-override: 50%; line-gap-override: 0%; }
+        @font-face { font-family: "Inter Fallback"; src: local("Arial"); font-weight: 400 500; ascent-override: 96.88%; descent-override: 24.12%; line-gap-override: 0%; }
+        @font-face { font-family: "Inter Fallback"; src: local("Arial Bold"); font-weight: 600 900; ascent-override: 96.88%; descent-override: 24.12%; line-gap-override: 0%; }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 400; font-display: optional; src: url("/assets/fonts/Peyda/Peyda-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 700; font-display: optional; src: url("/assets/fonts/Peyda/Peyda-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 800; font-display: optional; src: url("/assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: optional; src: url("/assets/fonts/Inter/Inter-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: optional; src: url("/assets/fonts/Inter/Inter-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: optional; src: url("/assets/fonts/Inter/Inter-ExtraBold.woff2") format("woff2"); }
 
         :root, [data-theme="light"] {
             --bg: #f5f2eb; --surface: #fbf9f5; --ink: #141413; --ink-muted: #52514c;
@@ -46,12 +61,12 @@
         *, *::before, *::after { box-sizing: border-box; }
         body {
             margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
-            font-family: "Peyda", system-ui, -apple-system, Tahoma, sans-serif;
+            font-family: "Peyda", "Peyda Fallback", system-ui, -apple-system, Tahoma, sans-serif;
             display: grid; place-items: center; padding: 24px;
             -webkit-font-smoothing: antialiased;
         }
         html[lang="en"] body {
-            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: "Inter", "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
         a { color: inherit; text-decoration: none; }
 
