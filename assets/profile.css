@@ -1,11 +1,29 @@
-.rail-cta .btn {
+:root {
+    --control-radius: 10px;
+    --control-speed: .18s;
+}
+
+.btn, .back-link, .lang-btn, .theme-btn, .copy-btn, .c-action, .rail-socials a {
+    border-radius: var(--control-radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    transition: background-color var(--control-speed), border-color var(--control-speed), color var(--control-speed), box-shadow var(--control-speed), transform var(--control-speed);
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    color: var(--ink);
     min-height: 44px;
     gap: 10px;
     font-weight: 700;
-    transition: background-color .18s, border-color .18s, color .18s, box-shadow .18s, transform .18s;
 }
-
-.rail-cta .btn:not(.btn-accent) {
+.btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:not(.btn-accent) {
     background: transparent;
     border-color: var(--line-strong);
 }
@@ -15,7 +33,7 @@
     line-height: 1;
 }
 
-[data-theme="dark"] .rail-cta .btn-accent { color: #191917; }
+[data-theme="dark"] .btn-accent { color: #191917; }
 
 :is(a, button):focus-visible {
     outline: 2px solid var(--accent);
@@ -76,25 +94,56 @@
 .stack-row b { direction: ltr; }
 .stack-row span { margin-inline-start: auto; }
 
-/* Selected projects */
-.filter-bar {
-    width: fit-content;
-    max-width: 100%;
-    padding: 4px;
-    gap: 4px;
+/* Section navigation and project filters */
+.rail-nav, .mobile-jump, .filter-bar {
+    padding: 6px;
+    gap: 3px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 4%);
 }
-.filter-bar .filter-btn {
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 18px;
+}
+:where(.rail-nav, .mobile-jump) a, .filter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex: 1 0 auto;
+    gap: 6px;
     min-height: 40px;
-    padding: 5px clamp(8px, 2vw, 18px);
-    border-radius: 12px;
+    padding: 9px 4px;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color var(--control-speed), color var(--control-speed);
 }
-.filter-btn:not(.active) { border-color: transparent; }
-.filter-btn:not(.active):hover { background: var(--surface-2); }
+.mobile-jump a { padding-block: 4px; }
+.filter-btn { padding: 5px clamp(8px, 2vw, 18px); }
+:is(.rail-nav, .mobile-jump, .filter-bar) .active {
+    background: var(--surface-2);
+    color: var(--ink);
+}
+:is(.rail-nav, .mobile-jump) a.active span.num {
+    color: var(--accent-hover);
+    font-weight: 700;
+}
+@media (hover: hover) {
+    :is(.rail-nav, .mobile-jump, .filter-bar) :is(a, button):hover {
+        background: var(--surface-2);
+        color: var(--ink);
+    }
+}
 
+/* Selected projects */
 .projects-wrap { gap: 16px; }
 .projects-wrap .proj {
     min-width: 0;
@@ -129,7 +178,7 @@
     justify-content: center;
     gap: 6px;
     padding: 4px 10px;
-    border-radius: 10px;
+    border-radius: var(--control-radius);
     min-height: 36px;
     background: var(--accent-soft);
 }
@@ -150,10 +199,11 @@
     transition: color .18s, background-color .18s, border-color .18s;
 }
 @media (hover: hover) {
-    .rail-cta .btn:not(.btn-accent):hover, .rail-socials a:hover {
+    .btn:not(.btn-accent):hover, .rail-socials a:hover,
+    :is(.theme-btn, .lang-btn, .back-link, .copy-btn:not(.copied), .c-action):hover {
         color: var(--accent);
         border-color: var(--accent);
-        background: var(--accent-soft);
+        background: var(--accent-soft, var(--surface));
     }
     .tl-logo:hover { border-color: var(--accent); }
     .tl-org:hover {
@@ -162,9 +212,9 @@
     }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .rail-cta .btn-accent:hover { box-shadow: 0 5px 14px var(--accent-soft); }
+    .btn-accent:hover { box-shadow: 0 5px 14px var(--accent-soft); }
     .rail-socials a:hover, .tl-logo:hover { transform: translateY(-2px); }
-    .rail-cta .btn:active { transform: translateY(1px); }
+    .btn:active { transform: translateY(1px); }
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
     .btn:hover, .proj:hover, .c-card:hover { transform: none; }
