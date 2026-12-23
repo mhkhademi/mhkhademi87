@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://mhkhademi87.ir/</loc>
         <lastmod>2026-12-22</lastmod>
@@ -38,6 +38,8 @@
     </url>
     <url>
         <loc>https://mhkhademi87.ir/assets/resume.pdf</loc>
+        <xhtml:link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/assets/resume.pdf"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/assets/resume-en.pdf"/>
         <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -80,6 +82,8 @@
     </url>
     <url>
         <loc>https://mhkhademi87.ir/assets/resume-en.pdf</loc>
+        <xhtml:link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/assets/resume.pdf"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/assets/resume-en.pdf"/>
         <lastmod>2026-12-08</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
