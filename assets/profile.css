@@ -1,0 +1,104 @@
+.rail-cta .btn {
+    min-height: 44px;
+    gap: 10px;
+    font-weight: 700;
+    transition: background-color .18s, border-color .18s, color .18s, box-shadow .18s, transform .18s;
+}
+
+.rail-cta .btn:not(.btn-accent) {
+    background: transparent;
+    border-color: var(--line-strong);
+}
+
+.rail-cta .btn span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+[data-theme="dark"] .rail-cta .btn-accent { color: #191917; }
+
+:is(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Keep the date next to the title only when the card has room. */
+.tl-item { container-type: inline-size; }
+.tl-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    margin-bottom: 14px;
+}
+.tl-date {
+    width: fit-content;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: normal;
+}
+.tl-item p { margin-bottom: 14px; }
+.tl-item:first-child::before { background: var(--accent); }
+.tl-item::before { inset-inline-start: -23px; }
+
+@container (max-width: 610px) {
+    .tl-head { grid-template-columns: auto minmax(0, 1fr); }
+    .tl-date { grid-column: 2; }
+}
+@container (max-width: 360px) {
+    .tl-date { grid-column: 1 / -1; }
+}
+
+.pillar h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.pillar h3::before {
+    content: "";
+    flex: none;
+    width: 3px;
+    height: 1em;
+    border-radius: 2px;
+    background: var(--accent);
+}
+.stack-list { gap: 0; }
+.stack-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-block: 10px;
+}
+.stack-row + .stack-row { border-top: 1px solid var(--line); }
+.stack-row:last-child { padding-bottom: 0; }
+.stack-row b { direction: ltr; }
+.stack-row span { margin-inline-start: auto; }
+
+.rail-socials a, .tl-logo, .tl-org, .proj-links a {
+    transition: color .18s, background-color .18s, border-color .18s, transform .18s;
+}
+.filter-btn, .copy-btn {
+    transition: color .18s, background-color .18s, border-color .18s;
+}
+@media (hover: hover) {
+    .rail-cta .btn:not(.btn-accent):hover, .rail-socials a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: var(--accent-soft);
+    }
+    .tl-logo:hover { border-color: var(--accent); }
+    .tl-org:hover, .proj-links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rail-cta .btn-accent:hover { box-shadow: 0 5px 14px var(--accent-soft); }
+    .rail-socials a:hover, .tl-logo:hover { transform: translateY(-2px); }
+    .rail-cta .btn:active { transform: translateY(1px); }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .btn:hover, .proj:hover, .c-card:hover { transform: none; }
+}
