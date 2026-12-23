@@ -986,11 +986,17 @@
             .shell { margin-top: var(--rail-inset); }
             .canvas { padding-bottom: 48px; }
             .rail {
-                max-height: calc(100vh - 2 * var(--rail-inset));
+                height: calc(100vh - 2 * var(--rail-inset));
+                height: calc(100dvh - 2 * var(--rail-inset));
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
                 overflow-y: auto;
                 scrollbar-width: thin;
             }
+            .rail > * { flex-shrink: 0; }
             .avatar-frame {
+                width: 100%;
                 max-width: clamp(144px, 100vh - 530px, 100%);
                 margin-inline: auto;
             }
