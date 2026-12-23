@@ -183,6 +183,9 @@
     .mobile-jump::-webkit-scrollbar { display: none; }
     .mobile-jump a { padding: 4px 12px; white-space: nowrap; }
 }
+@media (min-width: 961px) and (max-height: 640px) {
+    .rail .avatar-frame { max-width: clamp(88px, 100dvh - 500px, 138px); }
+}
 .filter-btn { padding: 5px clamp(8px, 2vw, 18px); }
 :is(.rail-nav, .mobile-jump, .filter-bar) .active {
     background: var(--surface-2);
