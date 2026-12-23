@@ -151,7 +151,7 @@
                 var target = document.getElementById(id);
                 if (!target) return;
                 e.preventDefault();
-                var offset = window.innerWidth <= 960 ? 72 : 24;
+                var offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
                 var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
                 var y = Math.min(maxScroll, Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset));
                 lockedTarget = id;
