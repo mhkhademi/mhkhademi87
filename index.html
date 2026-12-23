@@ -575,25 +575,30 @@
 
         /* Hero Block */
         .hero-block {
-            padding-top: 8px;
+            container-type: inline-size;
         }
 
         .eyebrow {
-            display: inline-block;
+            display: block;
+            direction: ltr;
+            text-align: right;
+            line-height: 1.5;
             font-family: var(--mono);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.06em;
             color: var(--accent);
-            margin-bottom: 12px;
+            margin-bottom: clamp(8px, 1.5cqi, 14px);
         }
 
         .hero-title {
-            margin: 0 0 18px;
+            margin: 0 0 clamp(12px, 2cqi, 18px);
+            text-wrap: balance;
             font-size: clamp(32px, 4.4vw, 52px);
+            font-size: clamp(29px, 6.2cqi, 50px);
             font-weight: 800;
-            line-height: 1.24;
-            letter-spacing: -0.02em;
+            line-height: 1.38;
+            letter-spacing: normal;
         }
 
         .hero-title mark {
@@ -602,10 +607,12 @@
         }
 
         .hero-desc {
-            margin: 0 0 28px;
-            font-size: 17px;
+            margin: 0 0 clamp(20px, 3.5cqi, 30px);
+            font-size: clamp(16px, 2.2cqi, 18px);
+            line-height: 1.95;
+            text-wrap: pretty;
             color: var(--ink-muted);
-            max-width: 62ch;
+            max-width: 38em;
         }
 
         .metrics-strip {
