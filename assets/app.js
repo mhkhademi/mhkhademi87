@@ -127,15 +127,6 @@
             navLinks.forEach(function (a) { a.classList.remove("active"); });
             byId[id].forEach(function (a) {
                 a.classList.add("active");
-                if (a.parentElement && a.parentElement.classList.contains("mobile-jump")) {
-                    var bar = a.parentElement;
-                    var ar = a.getBoundingClientRect();
-                    var br = bar.getBoundingClientRect();
-                    var delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
-                    if (Math.abs(delta) > 8) {
-                        bar.scrollBy({ left: delta, behavior: "smooth" });
-                    }
-                }
             });
         }
 
@@ -284,19 +275,7 @@
         };
     }
 
-    // Keep the bottom controls reachable when the sticky sidebar is taller than the viewport.
-    var railObserver = typeof ResizeObserver === "function" && new ResizeObserver(function (entries) {
-        entries.forEach(function (entry) {
-            entry.target.style.setProperty("--rail-height", entry.target.offsetHeight + "px");
-        });
-    });
-
     function initPage() {
-        if (railObserver) {
-            railObserver.disconnect();
-            var rail = document.querySelector(".rail");
-            if (rail) railObserver.observe(rail);
-        }
         var y = document.getElementById("year");
         if (y) y.textContent = new Date().getFullYear();
         initTheme();
