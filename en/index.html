@@ -559,19 +559,6 @@
 
         .hero-block { container-type: inline-size; }
 
-        .eyebrow {
-            display: block;
-            direction: ltr;
-            text-align: left;
-            line-height: 1.5;
-            font-family: var(--mono);
-            font-size: 12px;
-            font-weight: 500;
-            letter-spacing: 0.06em;
-            color: var(--accent);
-            margin-bottom: clamp(8px, 1.5cqi, 14px);
-        }
-
         .hero-title {
             margin: 0 0 clamp(12px, 2cqi, 18px);
             text-wrap: balance;
@@ -1198,10 +1185,12 @@
 
             <!-- 01. Intro -->
             <section class="hero-block" id="intro">
-                <span class="eyebrow">01 / DEVELOPER DOSSIER</span>
-                <h2 class="hero-title">
+                <div class="sec-head">
+                    <h2><span>01</span> Overview</h2>
+                </div>
+                <p class="hero-title">
                     From <mark>coding</mark> curiosity to <mark>building tools</mark> that actually work.
-                </h2>
+                </p>
                 <p class="hero-desc">
                     I'm Mohammad Hossein Khademi, a Computer Engineering student who has been writing code since 2019 as a way to build and solve real-world problems.
                     From WordPress and front-end design to Python/Django back-end engineering, I care about end-to-end delivery — clean code, security, performance, and deployment — while actively deepening my skills in React and DevOps.

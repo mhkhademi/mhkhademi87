@@ -578,19 +578,6 @@
             container-type: inline-size;
         }
 
-        .eyebrow {
-            display: block;
-            direction: ltr;
-            text-align: right;
-            line-height: 1.5;
-            font-family: var(--mono);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            color: var(--accent);
-            margin-bottom: clamp(8px, 1.5cqi, 14px);
-        }
-
         .hero-title {
             margin: 0 0 clamp(12px, 2cqi, 18px);
             text-wrap: balance;
@@ -1381,10 +1368,12 @@
 
             <!-- 01. Intro -->
             <section class="hero-block" id="intro">
-                <span class="eyebrow">01 / DEVELOPER DOSSIER</span>
-                <h2 class="hero-title">
+                <div class="sec-head">
+                    <h2><span>01</span> معرفی و رویکرد</h2>
+                </div>
+                <p class="hero-title">
                     از کنجکاوی <mark>کدنویسی</mark> تا <mark>ساخت ابزار</mark>هایی که واقعا کار می‌کنند.
-                </h2>
+                </p>
                 <p class="hero-desc">
                     من محمدحسین خادمی‌ام؛ دانشجوی مهندسی کامپیوتر که از سال ۱۳۹۸ کدنویسی برایم راهی برای ساختن و حل مسئله بوده است.
                     از طراحی وب و وردپرس تا توسعه بک‌اند با پایتون و جنگو، به اجرای صفر تا صد محصول — از کد تمیز تا امنیت، سرعت و استقرار — اهمیت می‌دهم
