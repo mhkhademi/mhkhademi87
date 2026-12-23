@@ -133,12 +133,6 @@
     min-height: 40px;
     background: var(--accent-soft);
 }
-.proj-links a[target="_blank"] {
-    direction: ltr;
-    color: var(--ink-muted);
-    background: var(--surface);
-    border: 1px solid var(--line);
-}
 .proj-links a:hover { text-decoration: none; }
 @media (hover: hover) {
     .proj:hover, .proj:focus-within {
@@ -146,8 +140,7 @@
         box-shadow: 0 6px 18px rgb(0 0 0 / 6%);
     }
     .proj.featured:hover { border-inline-start-color: var(--accent); }
-    .proj-links a:first-child:hover { background: var(--accent); color: var(--surface); }
-    .proj-links a[target="_blank"]:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .proj-links a:hover { background: var(--accent); color: var(--surface); }
 }
 
 .rail-socials a, .tl-logo, .tl-org, .proj-links a {
