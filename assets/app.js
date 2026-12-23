@@ -124,9 +124,21 @@
         function setActive(id) {
             if (!id || id === activeId || !byId[id]) return;
             activeId = id;
-            navLinks.forEach(function (a) { a.classList.remove("active"); });
+            navLinks.forEach(function (a) {
+                a.classList.remove("active");
+                a.removeAttribute("aria-current");
+            });
             byId[id].forEach(function (a) {
                 a.classList.add("active");
+                a.setAttribute("aria-current", "location");
+                var menu = a.parentElement;
+                if (!menu.classList.contains("mobile-jump") || !menu.clientWidth || menu.scrollWidth <= menu.clientWidth) return;
+                var item = a.getBoundingClientRect();
+                var bar = menu.getBoundingClientRect();
+                menu.scrollBy({
+                    left: item.left + item.width / 2 - bar.left - bar.width / 2,
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+                });
             });
         }
 
