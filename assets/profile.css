@@ -225,7 +225,7 @@
     background: linear-gradient(240deg, var(--accent-soft), transparent 55%), var(--surface);
 }
 .proj.featured h3 { font-size: 1.25rem; }
-.proj.featured .proj-badge { background: var(--accent-soft); color: var(--accent); }
+.proj.featured .proj-badge { background: var(--accent-soft); color: var(--accent-hover); }
 .proj p { line-height: 1.85; }
 .proj-foot { padding-top: 10px; gap: 8px; flex-wrap: nowrap; }
 .proj-foot .tags { gap: 4px; min-width: 0; }
@@ -240,6 +240,7 @@
     border-radius: var(--control-radius);
     min-height: 36px;
     background: var(--accent-soft);
+    color: var(--accent-hover);
 }
 .proj-links a:hover { text-decoration: none; }
 @media (hover: hover) {
