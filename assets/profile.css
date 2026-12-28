@@ -228,6 +228,30 @@
 
 /* Selected projects */
 .projects-wrap { gap: 16px; }
+.projects-more {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+.proj.proj-cta {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-style: dashed;
+    border-color: var(--line-strong);
+    background: transparent;
+}
+.proj.proj-cta h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+.proj.proj-cta p {
+    margin: 0;
+    max-width: 32ch;
+}
+.proj.proj-cta .btn {
+    margin-top: 6px;
+}
 .projects-wrap .proj {
     min-width: 0;
     padding: clamp(14px, 1.25vw, 18px);
