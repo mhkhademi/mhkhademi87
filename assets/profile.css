@@ -273,6 +273,64 @@
 [dir="rtl"] .proj.featured {
     background: linear-gradient(240deg, var(--accent-soft), transparent 55%), var(--surface);
 }
+.featured-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 18px;
+    align-items: center;
+}
+.featured-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+.proj-thumb {
+    display: block;
+    border-radius: 11px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    aspect-ratio: 1024 / 650;
+}
+.proj-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.proj-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+.proj-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-2);
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+.proj-metric::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+}
+@media (max-width: 720px) {
+    .featured-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+    .proj-thumb { order: -1; }
+}
 .proj.featured h3 { font-size: 1.25rem; }
 .proj.featured .proj-badge { background: var(--accent-soft); color: var(--accent-hover); }
 .proj p { line-height: 1.85; }

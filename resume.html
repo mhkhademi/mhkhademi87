@@ -67,10 +67,15 @@
             background: #ffffff;
             width: 210mm;
             min-height: 297mm;
-            padding: 13mm 16mm;
-            line-height: 1.85;
+            padding: 12mm 16mm;
+            line-height: 1.78;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
+        }
+
+        a {
+            color: #c23c09;
+            text-decoration: none;
         }
 
         .head {
@@ -79,12 +84,12 @@
             align-items: flex-start;
             gap: 20px;
             border-bottom: 2.5px solid #d9480f;
-            padding-bottom: 12px;
-            margin-bottom: 16px;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         h1 {
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 800;
             color: #141413;
             line-height: 1.3;
@@ -93,41 +98,51 @@
         .role {
             color: #d9480f;
             font-weight: 700;
-            font-size: 13.5px;
-            margin-top: 3px;
+            font-size: 13px;
+            margin-top: 2px;
         }
 
         .sub-role {
             color: #52514c;
-            font-size: 11.5px;
+            font-size: 11px;
             margin-top: 2px;
         }
 
         .contact {
             text-align: left;
             direction: ltr;
-            font-size: 11px;
+            font-size: 10.6px;
             color: #52514c;
-            line-height: 1.9;
+            line-height: 1.85;
+            flex-shrink: 0;
+        }
+
+        .contact a {
+            color: #52514c;
+        }
+
+        .contact a.site-link {
+            color: #c23c09;
+            font-weight: 700;
         }
 
         h2 {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             color: #141413;
             border-right: 4px solid #d9480f;
             padding-right: 9px;
-            margin: 15px 0 8px;
+            margin: 13px 0 7px;
         }
 
         p {
-            font-size: 12px;
+            font-size: 11.6px;
             color: #3a3935;
             text-align: justify;
         }
 
         .item {
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
 
         .item-top {
@@ -138,24 +153,24 @@
         }
 
         .item b {
-            font-size: 13px;
+            font-size: 12.6px;
             color: #141413;
         }
 
         .item .org {
             color: #d9480f;
-            font-size: 11.5px;
+            font-size: 11.2px;
             font-weight: 700;
         }
 
         .item .date {
             color: #78766f;
-            font-size: 11px;
+            font-size: 10.8px;
             white-space: nowrap;
         }
 
         .item p {
-            font-size: 11.5px;
+            font-size: 11.2px;
             margin-top: 2px;
         }
 
@@ -163,11 +178,11 @@
             display: flex;
             flex-wrap: wrap;
             gap: 5px;
-            margin-top: 5px;
+            margin-top: 4px;
         }
 
         .tag {
-            font-size: 10.5px;
+            font-size: 10px;
             background: #fdf2ee;
             border: 1px solid #f4cbbd;
             color: #b83a09;
@@ -178,23 +193,40 @@
         .skills {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px 18px;
-            font-size: 12px;
+            gap: 5px 18px;
+            font-size: 11.5px;
         }
 
         .skills div span {
             color: #78766f;
-            font-size: 11px;
+            font-size: 10.6px;
         }
 
         ul {
             padding-right: 18px;
-            font-size: 12px;
+            font-size: 11.3px;
             color: #3a3935;
         }
 
         li {
-            margin-bottom: 4px;
+            margin-bottom: 4.5px;
+        }
+
+        .proj-url {
+            font-size: 10.3px;
+            font-weight: 600;
+            color: #c23c09;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+
+        .resume-foot {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px solid #e6e2d8;
+            font-size: 10.5px;
+            color: #78766f;
+            text-align: center;
         }
     </style>
 </head>
@@ -207,28 +239,28 @@
             <div class="sub-role">دانشجوی مهندسی کامپیوتر - دانشگاه صنعتی همدان</div>
         </div>
         <div class="contact">
-            <div>mhkhademi87.ir</div>
-            <div>mhkhademi87@gmail.com</div>
-            <div>+98 937 594 4801</div>
-            <div>t.me/mhkh128 - github.com/mhkhademi</div>
-            <div>linkedin.com/in/mohammad-hossein-khademi-a63401227</div>
+            <div><a class="site-link" href="https://mhkhademi87.ir/">mhkhademi87.ir</a></div>
+            <div><a href="mailto:mhkhademi87@gmail.com">mhkhademi87@gmail.com</a></div>
+            <div><a href="tel:+989375944801">+98 937 594 4801</a></div>
+            <div><a href="https://t.me/mhkh128">t.me/mhkh128</a> - <a href="https://github.com/mhkhademi">github.com/mhkhademi</a></div>
+            <div><a href="https://www.linkedin.com/in/mohammad-hossein-khademi-a63401227">linkedin.com/in/mohammad-hossein-khademi-a63401227</a></div>
             <div>Hamedan, Iran (Remote Ready)</div>
         </div>
     </div>
 
     <h2>درباره من</h2>
-    <p>توسعه‌دهنده وب و دانشجوی مهندسی کامپیوتر با بیش از ۷ سال سابقه کدنویسی (از ۱۳۹۸). تجربه طراحی و پیاده‌سازی صفر تا صد محصولات وب - از فرانت‌اند و وردپرس تا بک‌اند با پایتون و جنگو، امنیت، بهینه‌سازی سرعت و استقرار. در حال حاضر در کنار پروژه‌های واقعی، در حال یادگیری عمیق‌تر React و DevOps هستم و آماده همکاری پروژه‌ای و پاره‌وقت به صورت دورکاری یا حضوری در همدان.</p>
+    <p>توسعه‌دهنده وب و دانشجوی مهندسی کامپیوتر با بیش از ۷ سال سابقه کدنویسی (از ۱۳۹۸). تمرکز اصلی من روی طراحی سایت با وردپرس و توسعه بک‌اند با پایتون و جنگو است و پروژه‌ها را به‌صورت کامل، از پیاده‌سازی رابط کاربری و منطق سرور تا امنیت، بهینه‌سازی سرعت و استقرار، پیش می‌برم. در کنار اجرای پروژه‌ها، در حال تکمیل دانش خود در React و DevOps نیز هستم.</p>
 
     <h2>مهارت‌های فنی</h2>
     <div class="skills">
         <div><b>Python</b> - <span>پیشرفته</span></div>
         <div><b>WordPress</b> - <span>پیشرفته</span></div>
         <div><b>Django</b> - <span>متوسط</span></div>
-        <div><b>HTML &amp; CSS</b> - <span>متوسط</span></div>
-        <div><b>Git</b> - <span>متوسط</span></div>
-        <div><b>Linux</b> - <span>کاربردی</span></div>
+        <div><b>PostgreSQL &amp; Redis</b> - <span>کاربردی</span></div>
+        <div><b>HTML, CSS &amp; HTMX</b> - <span>متوسط</span></div>
+        <div><b>Git &amp; Docker</b> - <span>کاربردی</span></div>
+        <div><b>Linux &amp; Nginx</b> - <span>کاربردی</span></div>
         <div><b>SEO</b> - <span>مقدماتی</span></div>
-        <div><b>OpenCV</b> - <span>پروژه‌محور</span></div>
         <div><b>React &amp; DevOps</b> - <span>در حال یادگیری</span></div>
     </div>
 
@@ -252,11 +284,12 @@
 
     <h2>پروژه‌های منتخب</h2>
     <ul>
-        <li><b>جعبه‌ابزار سئو (seo.mhkhademi87.ir)</b> - دایرکتوری فارسی و آفلاین (PWA) ابزارهای سئو و محتوا بدون وابستگی خارجی.</li>
-        <li><b>سامانه معامله آنلاین طلا و مسکوکات (abolfazleskandari.ir)</b> - اجرای صفر تا صد با Django و Redis همراه با معماری امنیتی چندلایه و DevOps.</li>
-        <li><b>میز مذاکره</b> - پلتفرم همفکری و مناظره زنده چند-ایجنته هوش مصنوعی برای پژوهش علمی و تولید محتوا با پایتون و SSE.</li>
-        <li><b>استودیوی تدوینگر ویدیوی مافوق</b> - وب‌اپلیکیشن تدوین و موشن‌گرافیک با React، TypeScript و FFmpeg.</li>
-        <li><b>ربات انتشار خودکار مقاله در وردپرس</b> - ربات تلگرام سرورلس با پایتون برای تبدیل متن به HTML استاندارد و ثبت در وردپرس.</li>
+        <li><b>ماسورین</b> (<a class="proj-url" href="https://masoorin.ir">masoorin.ir</a>) - پلتفرم ابری B2B SaaS برای مدیریت مزون و خیاطی با Django 5.2، PostgreSQL، HTMX، پورتال مشتری «کوک‌نما»، پیامک خودکار و استقرار روی Docker.</li>
+        <li><b>سامانه معامله آنلاین طلا و مسکوکات</b> (<a class="proj-url" href="https://abolfazleskandari.ir">abolfazleskandari.ir</a>) - اجرای صفر تا صد با Django و Redis؛ ۵۲ اصلاح امنیتی، ۱۹۰ تست خودکار و CI/CD.</li>
+        <li><b>میز مذاکره</b> (<a class="proj-url" href="https://mhkhademi87.ir/projects/mize-mozakereh/">کیس‌استادی</a>) - پلتفرم همفکری و مناظره زنده چند-ایجنته هوش مصنوعی با Python، FastAPI، SSE و Next.js.</li>
+        <li><b>جعبه‌ابزار سئو</b> (<a class="proj-url" href="https://seo.mhkhademi87.ir">seo.mhkhademi87.ir</a>) - دایرکتوری فارسی و آفلاین (PWA) شامل ۶۳ ابزار سئو و محتوا بدون وابستگی خارجی.</li>
+        <li><b>استودیوی تدوینگر ویدیوی مافوق</b> (<a class="proj-url" href="https://mhkhademi87.ir/projects/mafogh-video-editor/">کیس‌استادی</a>) - وب‌اپ تدوین و موشن‌گرافیک (1080p @ 60fps) با React 19، TypeScript و FFmpeg.</li>
+        <li><b>ربات انتشار خودکار مقاله در وردپرس</b> (<a class="proj-url" href="https://mhkhademi87.ir/projects/mafogh-pub-bot/">کیس‌استادی</a>) - ربات تلگرام سرورلس روی Vercel برای تبدیل متن به HTML استاندارد و ثبت پیش‌نویس وردپرس.</li>
     </ul>
 
     <h2>تحصیلات</h2>
@@ -270,6 +303,10 @@
         <div class="item-top">
             <div><b>دیپلم ریاضی و فیزیک</b> - <span class="org">دبیرستان علامه حلی ۱ همدان</span></div>
         </div>
+    </div>
+
+    <div class="resume-foot">
+        بررسی جزئیات فنی و تصاویر پروژه‌ها در وب‌سایت: <a href="https://mhkhademi87.ir/projects/">mhkhademi87.ir/projects/</a>
     </div>
 </body>
 
