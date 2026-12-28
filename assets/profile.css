@@ -157,11 +157,11 @@
 
 /* Project pages share the same controls and focus states. */
 .case-hero h1, .pager-link strong { overflow-wrap: anywhere; }
-.pager-link { min-width: 0; }
-.pager-link.next { text-align: end; }
+.pager-link { min-width: 0; align-items: flex-start; }
+.pager-link.next { align-items: flex-end; text-align: end; }
 @media (max-width: 440px) {
     .proj-pager { grid-template-columns: minmax(0, 1fr); }
-    .proj-pager .pager-link.next { grid-column: auto; text-align: start; }
+    .proj-pager .pager-link.next { grid-column: auto; align-items: flex-start; text-align: start; }
 }
 
 /* Section navigation and project filters */
