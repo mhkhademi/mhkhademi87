@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="preload" href="../../../assets/fonts/Inter/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../assets/fonts/Inter/Inter-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb" id="metaTheme">
+    <meta name="description" content="Masoorin (masoorin.ir) case study — a B2B SaaS platform for bespoke tailors and fashion boutiques built with Django 5.2, PostgreSQL 16, HTMX, and Docker.">
+    <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <title>Masoorin — B2B SaaS for Bespoke Tailors &amp; Boutiques | Mohammad Hossein Khademi</title>
+
+    <link rel="canonical" href="https://mhkhademi87.ir/en/projects/masoorin/">
+    <link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/projects/masoorin/">
+    <link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/en/projects/masoorin/">
+    <link rel="alternate" hreflang="x-default" href="https://mhkhademi87.ir/projects/masoorin/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mohammad Hossein Khademi">
+    <meta property="og:title" content="Masoorin — B2B SaaS for Bespoke Tailors &amp; Boutiques | Mohammad Hossein Khademi">
+    <meta property="og:description" content="Engineering case study of Masoorin (masoorin.ir): digital customer measurements, fitting calendar, SMS tracking portal, Django 5.2, PostgreSQL 16, HTMX, and Docker.">
+    <meta property="og:url" content="https://mhkhademi87.ir/en/projects/masoorin/">
+    <meta property="og:image" content="https://mhkhademi87.ir/assets/projects/og-masoorin.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Masoorin B2B SaaS platform preview">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fa_IR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Masoorin — B2B SaaS for Bespoke Tailors &amp; Boutiques | Mohammad Hossein Khademi">
+    <meta name="twitter:description" content="Cloud B2B SaaS for bespoke tailors built with Django 5.2, PostgreSQL 16, HTMX, and Docker Compose.">
+    <meta name="twitter:image" content="https://mhkhademi87.ir/assets/projects/og-masoorin.jpg">
+    <meta name="twitter:image:alt" content="Masoorin B2B SaaS platform preview">
+
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("mhkh_theme");
+                if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <style id="font-style">
+        @font-face { font-family: "Inter Fallback"; src: local("Arial"); font-weight: 400 500; ascent-override: 96.88%; descent-override: 24.12%; line-gap-override: 0%; }
+        @font-face { font-family: "Inter Fallback"; src: local("Arial Bold"); font-weight: 600 900; ascent-override: 96.88%; descent-override: 24.12%; line-gap-override: 0%; }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: optional; src: url("../../../assets/fonts/Inter/Inter-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: optional; src: url("../../../assets/fonts/Inter/Inter-Medium.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: optional; src: url("../../../assets/fonts/Inter/Inter-SemiBold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: optional; src: url("../../../assets/fonts/Inter/Inter-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: optional; src: url("../../../assets/fonts/Inter/Inter-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: optional; src: url("../../../assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: optional; src: url("../../../assets/fonts/JetBrainsMono/JetBrainsMono-Medium.woff2") format("woff2"); }
+    </style>
+    <style id="page-style">
+        :root, [data-theme="light"] {
+            --bg: #f5f2eb; --surface: #fbf9f5; --surface-2: #ede9df;
+            --ink: #141413; --ink-muted: #52514c; --ink-dim: #65635d;
+            --line: rgba(20, 20, 19, 0.12); --line-strong: rgba(20, 20, 19, 0.28);
+            --accent: #c23c09; --accent-hover: #a63206; --accent-soft: rgba(194, 60, 9, 0.1);
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        [data-theme="dark"] {
+            --bg: #111110; --surface: #191917; --surface-2: #22221f;
+            --ink: #f3f0e8; --ink-muted: #b3b0a6; --ink-dim: #8e8c84;
+            --line: rgba(243, 240, 232, 0.11); --line-strong: rgba(243, 240, 232, 0.28);
+            --accent: #ff6b3d; --accent-hover: #ff825c; --accent-soft: rgba(255, 107, 61, 0.14);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; background: var(--bg); color: var(--ink);
+            font-family: "Inter", "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip;
+        }
+        ::selection { background: var(--accent); color: #fff; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+        :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+        .icon { width: 1.05em; height: 1.05em; fill: currentColor; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+        .container { width: min(1040px, calc(100% - 32px)); margin-inline: auto; }
+
+        .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+        .topbar-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-muted); padding: 6px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+        .back-link:hover { border-color: var(--line-strong); color: var(--ink); }
+        .topbar-right { display: flex; align-items: center; gap: 8px; }
+        .brand { font-family: var(--mono); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; margin-right: 4px; }
+        .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .lang-btn { height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+        .lang-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+        .theme-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; color: var(--ink-muted); }
+        .theme-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+        .case-hero { padding: 40px 0 32px; }
+        .eyebrow { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px; }
+        .case-hero h1 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; }
+        .case-lead { margin: 0 0 24px; font-size: 16.5px; color: var(--ink-muted); max-width: 68ch; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+
+        .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .meta-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+        .meta-box span { display: block; font-size: 12px; color: var(--ink-dim); margin-bottom: 2px; }
+        .meta-box strong { font-size: 14.5px; font-weight: 700; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 44px; }
+        .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+        .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+        .shot figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-dim); text-align: center; }
+
+        .case-sections { display: grid; gap: 44px; padding-bottom: 56px; }
+        .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 20px; flex-wrap: wrap; }
+        .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 10px; }
+        .sec-head h2 span { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+        .sec-sub { font-size: 13.5px; color: var(--ink-dim); }
+
+        .split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+        .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+        .card p { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.7; }
+        .feat-num { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-muted); }
+
+        .cta-banner { background: linear-gradient(135deg, var(--surface) 60%, var(--accent-soft)); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .cta-banner h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+        .cta-banner p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+        .proj-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .pager-link { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s ease, transform 0.15s ease; }
+        .pager-link:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+        .pager-link span { font-size: 12px; color: var(--ink-dim); }
+        .pager-link strong { font-size: 15px; font-weight: 800; color: var(--ink); }
+        .pager-link.next { text-align: right; }
+
+        footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13px; color: var(--ink-dim); }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        @media (max-width: 900px) { .meta-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            .container { width: calc(100% - 24px); }
+            .meta-grid, .split-2, .grid-3, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+            .proj-pager { gap: 10px; }
+            .pager-link { padding: 12px 14px; }
+            .pager-link strong { font-size: 13.5px; }
+            .back-link { font-size: 13px; padding: 5px 10px; }
+            .case-hero { padding-top: 26px; }
+        }
+        @media (max-width: 480px) { .brand { display: none; } }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://mhkhademi87.ir/en/projects/masoorin/#webpage",
+          "url": "https://mhkhademi87.ir/en/projects/masoorin/",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://mhkhademi87.ir/#website"
+          },
+          "name": "Masoorin — B2B SaaS for Bespoke Tailors & Boutiques",
+          "author": {
+            "@type": "Person",
+            "@id": "https://mhkhademi87.ir/#person",
+            "name": "Mohammad Hossein Khademi",
+            "url": "https://mhkhademi87.ir/en/"
+          },
+          "image": "https://mhkhademi87.ir/assets/projects/og-masoorin.jpg",
+          "description": "Engineering case study of Masoorin (masoorin.ir): digital customer measurements, fitting calendar, SMS tracking portal, Django 5.2, PostgreSQL 16, HTMX, and Docker.",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Mohammad Hossein Khademi",
+                "item": "https://mhkhademi87.ir/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Masoorin — B2B SaaS for Bespoke Tailors & Boutiques"
+              }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../../assets/profile.css?v=12">
+</head>
+
+<body id="top">
+<div id="app-root">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+    </svg>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="back-link" href="../../#projects">← Back to Projects</a>
+            <div class="topbar-right">
+                <a class="brand" href="../../">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span>mhkhademi87.ir</span>
+                </a>
+                <a class="lang-btn" href="../../../projects/masoorin/" hreflang="fa" lang="fa" data-no-soft aria-label="Switch to Persian" title="نسخه فارسی">FA</a>
+                <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+                    <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="case-hero">
+            <span class="eyebrow">FEATURED CASE STUDY • B2B SAAS PLATFORM</span>
+            <h1>Masoorin — B2B SaaS for Bespoke Tailors &amp; Boutiques</h1>
+            <p class="case-lead">
+                A cloud-based, mobile-first management platform for fashion boutiques and bespoke tailors — built end-to-end from brand identity and UI to the Django 5.2 back-end, PostgreSQL database, customer order tracking portal ("Kooknama"), and Docker/Nginx deployment.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-accent" href="https://masoorin.ir" target="_blank" rel="noopener">Visit Live Site ↗</a>
+                <a class="btn" href="../../#contact">Request Similar Project</a>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-box"><span>Live Domain</span><strong>masoorin.ir</strong></div>
+                <div class="meta-box"><span>Product Type</span><strong>Subscription B2B SaaS</strong></div>
+                <div class="meta-box"><span>Role</span><strong>End-to-End Engineering</strong></div>
+                <div class="meta-box"><span>Infrastructure</span><strong>Docker · PostgreSQL · Nginx</strong></div>
+            </div>
+        </section>
+
+        <div class="gallery-grid" aria-label="Masoorin screenshots">
+            <figure class="shot">
+                <img src="../../../assets/projects/masoorin-1.webp" alt="Masoorin landing page and live order mockup" width="1024" height="650">
+                <figcaption>Landing page featuring a live order card preview and simulated SMS notification</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../../assets/projects/masoorin-2.webp" alt="Mobile tailor dashboard and Kooknama customer tracking portal" width="1024" height="650" loading="lazy">
+                <figcaption>Tailor mobile dashboard alongside the customer tracking portal ("Kooknama")</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../../assets/projects/masoorin-3.webp" alt="Core modules: measurements, fitting calendar, and SMS alerts" width="1024" height="650" loading="lazy">
+                <figcaption>Core modules: digital measurements, fitting calendar, and automated SMS reminders</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../../assets/projects/masoorin-4.webp" alt="Three-tier monthly and annual pricing plans" width="1024" height="650" loading="lazy">
+                <figcaption>Three-tier subscription plans (Starter, Pro, Special) with monthly/annual billing toggle</figcaption>
+            </figure>
+        </div>
+
+        <div class="case-sections">
+            <section>
+                <div class="sec-head">
+                    <h2><span>01</span> Problem &amp; Goal</h2>
+                    <span class="sec-sub">Daily operational challenges in bespoke tailoring</span>
+                </div>
+                <div class="split-2">
+                    <article class="card">
+                        <h3>Paper Notebooks &amp; Repetitive Calls</h3>
+                        <p>
+                            Most boutiques still track customer measurements, pattern notes, and fitting dates in paper notebooks or scattered WhatsApp chats — leading to lost history, missed fittings, and constant status-check phone calls.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Simple, Mobile-First, Zero Bloat</h3>
+                        <p>
+                            Masoorin was built as a focused, Persian-first web app so tailors can manage orders, measurements, deposits, and customer updates straight from their phone without installing an app or learning complex accounting software.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>02</span> Features &amp; Engineering Highlights</h2>
+                    <span class="sec-sub">Product design, back-end, and production infrastructure</span>
+                </div>
+                <div class="grid-3">
+                    <article class="card">
+                        <span class="feat-num">01</span>
+                        <h3>Digital Customer &amp; Measurement Files</h3>
+                        <p>Fast search by name or phone number, detailed body measurements (chest, waist, hip, shoulder, sleeve, length), pattern notes, and model/fabric photo attachments.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">02</span>
+                        <h3>"Kooknama" Tracking Portal &amp; SMS</h3>
+                        <p>Branded SMS alerts with a unique tracking link (<code>masoorin.ir/track/...</code>) letting customers follow tailoring progress and fitting times with zero app install.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">03</span>
+                        <h3>Fitting Calendar, Deposits &amp; Teams</h3>
+                        <p>Order pipeline from intake to delivery, deposit and balance tracking, weekly fitting schedule, and multi-user access for active ateliers.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">04</span>
+                        <h3>Zero-Node.js Front-End Architecture</h3>
+                        <p>Built with Django Templates, Vanilla CSS3, HTMX, and Alpine.js plus self-hosted <code>IRANSansXFaNum</code> WOFF2 fonts for fast loading on mobile networks.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">05</span>
+                        <h3>Brand Identity, Dark Mode &amp; SEO</h3>
+                        <p>Bespoke burgundy-and-gold palette (<code>#8B263E</code>), light/dark themes, comparison and guide pages, and full JSON-LD graphs (<code>SoftwareApplication</code> &amp; <code>FAQPage</code>).</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">06</span>
+                        <h3>Containerized Production &amp; Security</h3>
+                        <p>Deployed via Docker Compose with isolated PostgreSQL 16 and Gunicorn containers (<code>mem_limit</code> &amp; <code>no-new-privileges</code>), Nginx, gzip, HSTS, and hardened headers.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>03</span> Tech Stack</h2>
+                    <span class="sec-sub">Tools &amp; deployment architecture</span>
+                </div>
+                <div class="card">
+                    <h3>Django 5.2 Back-End + Lightweight HTMX Interactivity</h3>
+                    <p>
+                        Choosing Django 5.2, PostgreSQL 16, and HTMX delivered responsive interactivity, strong security defaults, and clean Linux deployment without the maintenance overhead of a heavy SPA build pipeline. Static assets are content-hashed and served via WhiteNoise.
+                    </p>
+                    <div class="stack-tags">
+                        <span class="tag">Python 3.12</span>
+                        <span class="tag">Django 5.2</span>
+                        <span class="tag">PostgreSQL 16</span>
+                        <span class="tag">HTMX</span>
+                        <span class="tag">Alpine.js</span>
+                        <span class="tag">Docker Compose</span>
+                        <span class="tag">Gunicorn &amp; WhiteNoise</span>
+                        <span class="tag">Nginx &amp; HSTS</span>
+                        <span class="tag">PWA</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-banner">
+                <div>
+                    <h3>Planning a custom web product or subscription SaaS?</h3>
+                    <p>I can help take your product from brand identity and UI through back-end engineering, database design, and server deployment.</p>
+                </div>
+                <a class="btn btn-accent" href="../../#contact">Get in Touch →</a>
+            </section>
+
+            <nav class="proj-pager" aria-label="Project navigation">
+                <a class="pager-link next" href="../esgold/" style="grid-column: 2;">
+                    <span>Next Project →</span>
+                    <strong>Online Gold &amp; Bullion Trading Platform</strong>
+                </a>
+            </nav>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>© <span id="year">2026</span> <a href="../../" rel="author">Mohammad Hossein Khademi</a></span>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+</div>
+    <script src="../../../assets/app.js?v=11" defer></script>
+</body>
+
+</html>

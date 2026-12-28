@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="preload" href="../../assets/fonts/Peyda/Peyda-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/Peyda/Peyda-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb" id="metaTheme">
+    <meta name="description" content="بررسی فنی پلتفرم مدیریت هوشمند مزون و خیاطی ماسورین (masoorin.ir) — سامانه ابری B2B SaaS پیاده‌سازی‌شده با Django 5.2، PostgreSQL، HTMX و Docker.">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <title>ماسورین — سامانه هوشمند مدیریت مزون و خیاطی | محمد حسین خادمی</title>
+    <link rel="canonical" href="https://mhkhademi87.ir/projects/masoorin/">
+    <link rel="alternate" hreflang="fa" href="https://mhkhademi87.ir/projects/masoorin/">
+    <link rel="alternate" hreflang="en" href="https://mhkhademi87.ir/en/projects/masoorin/">
+    <link rel="alternate" hreflang="x-default" href="https://mhkhademi87.ir/projects/masoorin/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="محمد حسین خادمی">
+    <meta property="og:title" content="ماسورین — سامانه هوشمند مدیریت مزون و خیاطی | محمد حسین خادمی">
+    <meta property="og:description" content="بررسی فنی پلتفرم ابری B2B SaaS ماسورین: ثبت دیجیتال اندازه‌ها، تقویم پرو و تحویل، پورتال پیگیری سفارش کوکنما و پیامک خودکار با Django 5.2 و PostgreSQL.">
+    <meta property="og:url" content="https://mhkhademi87.ir/projects/masoorin/">
+    <meta property="og:image" content="https://mhkhademi87.ir/assets/projects/og-masoorin.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="پیش‌نمایش پلتفرم مدیریت مزون و خیاطی ماسورین">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ماسورین — سامانه هوشمند مدیریت مزون و خیاطی | محمد حسین خادمی">
+    <meta name="twitter:description" content="بررسی فنی پلتفرم ابری B2B SaaS ماسورین: Django 5.2، PostgreSQL، HTMX و استقرار با Docker.">
+    <meta name="twitter:image" content="https://mhkhademi87.ir/assets/projects/og-masoorin.jpg">
+    <meta name="twitter:image:alt" content="پیش‌نمایش پلتفرم مدیریت مزون و خیاطی ماسورین">
+
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("mhkh_theme");
+                if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <style id="font-style">
+        @font-face { font-family: "Peyda Fallback"; src: local("Tahoma"); font-weight: 400 500; ascent-override: 90%; descent-override: 50%; line-gap-override: 0%; }
+        @font-face { font-family: "Peyda Fallback"; src: local("Tahoma Bold"); font-weight: 600 900; ascent-override: 90%; descent-override: 50%; line-gap-override: 0%; }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 400; font-display: optional; src: url("../../assets/fonts/Peyda/Peyda-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 500; font-display: optional; src: url("../../assets/fonts/Peyda/Peyda-Medium.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 700; font-display: optional; src: url("../../assets/fonts/Peyda/Peyda-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "Peyda"; font-style: normal; font-weight: 800; font-display: optional; src: url("../../assets/fonts/Peyda/Peyda-ExtraBold.woff2") format("woff2"); }
+    </style>
+    <style id="page-style">
+        :root, [data-theme="light"] {
+            --bg: #f5f2eb; --surface: #fbf9f5; --surface-2: #ede9df;
+            --ink: #141413; --ink-muted: #52514c; --ink-dim: #65635d;
+            --line: rgba(20, 20, 19, 0.12); --line-strong: rgba(20, 20, 19, 0.28);
+            --accent: #c23c09; --accent-hover: #a63206; --accent-soft: rgba(194, 60, 9, 0.1);
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        [data-theme="dark"] {
+            --bg: #111110; --surface: #191917; --surface-2: #22221f;
+            --ink: #f3f0e8; --ink-muted: #b3b0a6; --ink-dim: #8e8c84;
+            --line: rgba(243, 240, 232, 0.11); --line-strong: rgba(243, 240, 232, 0.28);
+            --accent: #ff6b3d; --accent-hover: #ff825c; --accent-soft: rgba(255, 107, 61, 0.14);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; background: var(--bg); color: var(--ink);
+            font-family: "Peyda", "Peyda Fallback", system-ui, -apple-system, Tahoma, sans-serif;
+            font-size: 16px; line-height: 1.85; -webkit-font-smoothing: antialiased; overflow-x: clip;
+        }
+        ::selection { background: var(--accent); color: #fff; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+        :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+        .icon { width: 1.05em; height: 1.05em; fill: currentColor; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+        .container { width: min(1040px, calc(100% - 32px)); margin-inline: auto; }
+
+        .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+        .topbar-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-muted); padding: 6px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+        .back-link:hover { border-color: var(--line-strong); color: var(--ink); }
+        .topbar-right { display: flex; align-items: center; gap: 8px; }
+        .brand { font-family: var(--mono); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+        .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .lang-btn { height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+        .lang-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+        .theme-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: inline-grid; place-items: center; color: var(--ink-muted); }
+        .theme-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+        .case-hero { padding: 40px 0 32px; }
+        .eyebrow { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 10px; }
+        .case-hero h1 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.25; }
+        .case-lead { margin: 0 0 24px; font-size: 16.5px; color: var(--ink-muted); max-width: 68ch; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+
+        .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .meta-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+        .meta-box span { display: block; font-size: 12px; color: var(--ink-dim); margin-bottom: 2px; }
+        .meta-box strong { font-size: 14.5px; font-weight: 800; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 44px; }
+        .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+        .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+        .shot figcaption { margin-top: 8px; font-size: 12.5px; color: var(--ink-dim); text-align: center; }
+
+        .case-sections { display: grid; gap: 44px; padding-bottom: 56px; }
+        .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 20px; flex-wrap: wrap; }
+        .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; display: inline-flex; align-items: center; gap: 10px; }
+        .sec-head h2 span { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+        .sec-sub { font-size: 13.5px; color: var(--ink-dim); }
+
+        .split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+        .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+        .card p { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.75; }
+        .feat-num { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-muted); }
+
+        .cta-banner { background: linear-gradient(135deg, var(--surface) 60%, var(--accent-soft)); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .cta-banner h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+        .cta-banner p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+        .proj-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .pager-link { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s ease, transform 0.15s ease; }
+        .pager-link:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+        .pager-link span { font-size: 12px; color: var(--ink-dim); }
+        .pager-link strong { font-size: 15px; font-weight: 800; color: var(--ink); }
+        .pager-link.next { text-align: left; }
+
+        footer { border-top: 1px solid var(--line); padding: 22px 0 34px; font-size: 13px; color: var(--ink-dim); }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        @media (max-width: 900px) { .meta-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            .container { width: calc(100% - 24px); }
+            .meta-grid, .split-2, .grid-3, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+            .proj-pager { gap: 10px; }
+            .pager-link { padding: 12px 14px; }
+            .pager-link strong { font-size: 13.5px; }
+            .back-link { font-size: 13px; padding: 5px 10px; }
+            .case-hero { padding-top: 26px; }
+        }
+        @media (max-width: 480px) { .brand { display: none; } }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://mhkhademi87.ir/projects/masoorin/#webpage",
+          "url": "https://mhkhademi87.ir/projects/masoorin/",
+          "inLanguage": "fa",
+          "isPartOf": {
+            "@id": "https://mhkhademi87.ir/#website"
+          },
+          "name": "ماسورین — سامانه هوشمند مدیریت مزون و خیاطی",
+          "author": {
+            "@type": "Person",
+            "@id": "https://mhkhademi87.ir/#person",
+            "name": "محمد حسین خادمی",
+            "url": "https://mhkhademi87.ir/"
+          },
+          "image": "https://mhkhademi87.ir/assets/projects/og-masoorin.jpg",
+          "description": "بررسی فنی پلتفرم مدیریت هوشمند مزون و خیاطی ماسورین (masoorin.ir) — سامانه ابری B2B SaaS پیاده‌سازی‌شده با Django 5.2، PostgreSQL، HTMX و Docker.",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "محمد حسین خادمی",
+                "item": "https://mhkhademi87.ir/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ماسورین — سامانه هوشمند مدیریت مزون و خیاطی"
+              }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/profile.css?v=12">
+</head>
+
+<body id="top">
+<div id="app-root">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+    </svg>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="back-link" href="../../#projects">← بازگشت به پروژه‌ها</a>
+            <div class="topbar-right">
+                <a class="brand" href="../../">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span dir="ltr">mhkhademi87.ir</span>
+                </a>
+                <a class="lang-btn" href="../../en/projects/masoorin/" hreflang="en" lang="en" data-no-soft aria-label="Switch to English" title="English Version">EN</a>
+                <button class="theme-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک">
+                    <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="case-hero">
+            <span class="eyebrow">FEATURED CASE STUDY • B2B SAAS PLATFORM</span>
+            <h1>ماسورین — سامانه هوشمند مدیریت مزون و خیاطی</h1>
+            <p class="case-lead">
+                پلتفرم ابری و موبایلی (B2B SaaS) برای مزون‌های مانتو، لباس شب و خیاطان سفارشی‌دوز؛
+                طراحی و پیاده‌سازی کامل از هویت بصری و رابط کاربری تا بک‌اند Django، دیتابیس PostgreSQL، پورتال پیگیری سفارش مشتری («کوکنما») و استقرار با Docker و Nginx.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-accent" href="https://masoorin.ir" target="_blank" rel="noopener">مشاهده سایت آنلاین ↗</a>
+                <a class="btn" href="../../#contact">سفارش پروژه مشابه</a>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-box"><span>دامنه فعال</span><strong dir="ltr">masoorin.ir</strong></div>
+                <div class="meta-box"><span>نوع محصول</span><strong>B2B SaaS (اشتراکی)</strong></div>
+                <div class="meta-box"><span>نقش من</span><strong>صفر تا صد (End-to-End)</strong></div>
+                <div class="meta-box"><span>زیرساخت</span><strong>Docker · PostgreSQL · Nginx</strong></div>
+            </div>
+        </section>
+
+        <div class="gallery-grid" aria-label="تصاویر محیط ماسورین">
+            <figure class="shot">
+                <img src="../../assets/projects/masoorin-1.webp" alt="صفحه اصلی و پیش‌نمایش محیط کاربری ماسورین" width="1024" height="650">
+                <figcaption>صفحه معرفی ماسورین با نمونه زنده کارت سفارش و پیش‌نمایش پیامک خودکار</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../assets/projects/masoorin-2.webp" alt="پنل موبایل مزون‌دار و پورتال پیگیری سفارش کوکنما" width="1024" height="650" loading="lazy">
+                <figcaption>نمای واقعی پنل موبایل مزون‌دار در کنار پورتال اختصاصی مشتری («کوکنما»)</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../assets/projects/masoorin-3.webp" alt="امکانات کلیدی ماسورین: اندازه‌ها، تقویم پرو و پیامک" width="1024" height="650" loading="lazy">
+                <figcaption>سه ماژول اصلی پای میز برش: پرونده دیجیتال اندازه‌ها، برنامه پرو و پیامک خودکار</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../../assets/projects/masoorin-4.webp" alt="پلن‌های اشتراکی ماهانه و سالانه ماسورین" width="1024" height="650" loading="lazy">
+                <figcaption>ساختار تعرفه‌های سه‌سطحی (شروع، حرفه‌ای، ویژه) با سوییچر ماهانه و سالانه</figcaption>
+            </figure>
+        </div>
+
+        <div class="case-sections">
+            <section>
+                <div class="sec-head">
+                    <h2><span>01</span> مسئله و هدف پروژه</h2>
+                    <span class="sec-sub">چالش‌های روزمره مزون‌ها و خیاطی‌های سفارشی‌دوز</span>
+                </div>
+                <div class="split-2">
+                    <article class="card">
+                        <h3>دردسر دفترچه کاغذی و تماس‌های تکراری</h3>
+                        <p>
+                            در بسیاری از مزون‌ها، اندازه‌های مشتریان، یادداشت‌های الگو و تاریخ پرو در دفترچه‌های کاغذی یا پیام‌های پراکنده واتساپ نگهداری می‌شود.
+                            این روش باعث گم‌شدن سوابق، فراموشی نوبت‌ها و تماس‌های مداوم مشتری برای پیگیری وضعیت لباس می‌شود.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>ساده، موبایل‌محور و بدون پیچیدگی اضافی</h3>
+                        <p>
+                            هدف ماسورین ساخت یک ابزار کاملاً فارسی و سبک بود که مزون‌دار بدون نیاز به نصب اپلیکیشن یا آموزش نرم‌افزارهای سنگین حسابداری،
+                            بتواند کل سفارش‌ها، اندازه‌ها، بیعانه و هماهنگی مشتری را مستقیم از موبایل مدیریت کند.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>02</span> امکانات و دستاوردهای مهندسی</h2>
+                    <span class="sec-sub">طراحی محصول، بک‌اند و زیرساخت عملیاتی</span>
+                </div>
+                <div class="grid-3">
+                    <article class="card">
+                        <span class="feat-num">01</span>
+                        <h3>پرونده دیجیتال مشتریان و اندازه‌ها</h3>
+                        <p>ثبت و جستجوی سریع اطلاعات مشتری، اندازه‌های دقیق بدن (دور سینه، کمر، باسن، سرشانه، قد آستین و لباس)، یادداشت الگو و پیوست عکس مدل و پارچه.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">02</span>
+                        <h3>پورتال مشتری («کوکنما») و پیامک خودکار</h3>
+                        <p>ارسال پیامک با نام مزون شامل لینک اختصاصی پیگیری سفارش (<code dir="ltr">masoorin.ir/track/...</code>) تا مشتری مراحل دوخت و نوبت پرو را بدون نصب برنامه ببیند.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">03</span>
+                        <h3>تقویم پرو، بیعانه و گزارش کارگاه</h3>
+                        <p>پیگیری وضعیت سفارش‌ها از ثبت تا تحویل، کنترل بیعانه و مانده حساب، برنامه هفتگی پرو و دسترسی هم‌زمان برای تیم‌های چندنفره مزون.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">04</span>
+                        <h3>معماری سبک بدون Node.js</h3>
+                        <p>پیاده‌سازی فرانت‌اند با Django Templates، Vanilla CSS3، HTMX و Alpine.js همراه با فونت لوکال <code dir="ltr">IRANSansXFaNum</code> برای سرعت لود بالا روی اینترنت موبایل.</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">05</span>
+                        <h3>هویت بصری، تم دوگانه و سئوی فنی</h3>
+                        <p>طراحی پالت اختصاصی زرشکی-طلایی (<code dir="ltr">#8B263E</code>)، حالت روشن/تاریک، صفحات مقایسه و راهنمای مزون‌داری و اسکیمای JSON-LD کامل (SoftwareApplication و FAQPage).</p>
+                    </article>
+                    <article class="card">
+                        <span class="feat-num">06</span>
+                        <h3>استقرار کانتینری و امنیت پروداکشن</h3>
+                        <p>اجرا روی Docker Compose با کانتینرهای ایزوله PostgreSQL 16 و Gunicorn (<code dir="ltr">mem_limit</code> و <code dir="ltr">no-new-privileges</code>)، Nginx، فشرده‌سازی gzip، HSTS و هدرهای امنیتی.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <div class="sec-head">
+                    <h2><span>03</span> پشته تکنولوژی</h2>
+                    <span class="sec-sub">ابزارها و معماری پیاده‌سازی</span>
+                </div>
+                <div class="card">
+                    <h3>بک‌اند پایدار Django + فرانت‌اند سریع با HTMX</h3>
+                    <p>
+                        انتخاب ترکیب Django 5.2، PostgreSQL 16 و HTMX باعث شد بدون پیچیدگی نگهداری یک SPA سنگین و مرحله بیلد Node.js،
+                        تجربه کاربری تعاملی، امنیت بالا و استقرار تمیز روی سرور لینوکسی به دست بیاید. فایل‌های استاتیک نیز با WhiteNoise و هش محتوا سرو می‌شوند.
+                    </p>
+                    <div class="stack-tags">
+                        <span class="tag">Python 3.12</span>
+                        <span class="tag">Django 5.2</span>
+                        <span class="tag">PostgreSQL 16</span>
+                        <span class="tag">HTMX</span>
+                        <span class="tag">Alpine.js</span>
+                        <span class="tag">Docker Compose</span>
+                        <span class="tag">Gunicorn &amp; WhiteNoise</span>
+                        <span class="tag">Nginx &amp; HSTS</span>
+                        <span class="tag">PWA</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-banner">
+                <div>
+                    <h3>قصد طراحی و راه‌اندازی یک محصول وب یا سامانه اشتراکی (SaaS) دارید؟</h3>
+                    <p>از طراحی هویت و رابط کاربری تا بک‌اند، دیتابیس و استقرار کامل روی سرور کنارتان هستم.</p>
+                </div>
+                <a class="btn btn-accent" href="../../#contact">گفتگو و همکاری ←</a>
+            </section>
+
+            <nav class="proj-pager" aria-label="جابه‌جایی بین پروژه‌ها">
+                <a class="pager-link next" href="../esgold/" style="grid-column: 2;">
+                    <span>پروژه بعدی ←</span>
+                    <strong>سامانه معامله آنلاین طلا و مسکوکات</strong>
+                </a>
+            </nav>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>© <span id="year">2026</span> <a href="../../" rel="author">محمد حسین خادمی</a></span>
+            <a href="#top">بازگشت به بالا ↑</a>
+        </div>
+    </footer>
+</div>
+    <script src="../../assets/app.js?v=11" defer></script>
+</body>
+
+</html>
