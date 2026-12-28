@@ -247,9 +247,9 @@
             '<img class="lb-img" src="" alt="">' +
             '<div class="lb-cap"></div>' +
             '<div class="lb-controls">' +
-            '<button type="button" class="lb-btn" data-lb="prev">' + (en ? "← Prev" : "→ قبلی") + '</button>' +
+            '<button type="button" class="lb-btn" data-lb="prev">' + (en ? "<svg class=\"ico-arrow ico-arrow-left\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 8H3m4-4L3 8l4 4\"/></svg>Prev" : "<svg class=\"ico-arrow ico-arrow-right\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10m-4-4l4 4-4 4\"/></svg>قبلی") + '</button>' +
             '<button type="button" class="lb-btn" data-lb="close">' + (en ? "Close (Esc)" : "بستن (Esc)") + '</button>' +
-            '<button type="button" class="lb-btn" data-lb="next">' + (en ? "Next →" : "بعدی ←") + '</button>' +
+            '<button type="button" class="lb-btn" data-lb="next">' + (en ? "Next<svg class=\"ico-arrow ico-arrow-right\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10m-4-4l4 4-4 4\"/></svg>" : "بعدی<svg class=\"ico-arrow ico-arrow-left\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 8H3m4-4L3 8l4 4\"/></svg>") + '</button>' +
             '</div>' +
             '</div>';
         document.body.appendChild(wrap);

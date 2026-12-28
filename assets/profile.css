@@ -30,9 +30,42 @@
     border-color: var(--line-strong);
 }
 
-.rail-cta .btn span {
-    font-size: 18px;
-    line-height: 1;
+.rail-cta .btn .ico-arrow {
+    width: 16px;
+    height: 16px;
+}
+
+.ico-arrow {
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+    display: inline-block;
+    vertical-align: middle;
+    transition: transform var(--control-speed) ease;
+}
+
+.back-link, .lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.pager-link > span, footer a[href="#top"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn { gap: 8px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(a, button):hover > .ico-arrow-left,
+    :is(a, button):hover > span > .ico-arrow-left { transform: translateX(-3px); }
+    :is(a, button):hover > .ico-arrow-right,
+    :is(a, button):hover > span > .ico-arrow-right { transform: translateX(3px); }
+    :is(a, button):hover > .ico-arrow-ext { transform: translate(2px, -2px); }
+    :is(a, button):hover > .ico-arrow-up { transform: translateY(-2px); }
 }
 
 :is(a, button):focus-visible {
@@ -119,6 +152,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 5px;
     min-height: 36px;
     padding-inline: 8px;
     white-space: nowrap;
