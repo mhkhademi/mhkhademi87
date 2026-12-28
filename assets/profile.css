@@ -41,7 +41,6 @@
     flex: none;
     display: inline-block;
     vertical-align: middle;
-    transition: transform var(--control-speed) ease;
 }
 
 .back-link, .lb-btn {
@@ -58,15 +57,6 @@
 }
 
 .btn { gap: 8px; }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    :is(a, button):hover > .ico-arrow-left,
-    :is(a, button):hover > span > .ico-arrow-left { transform: translateX(-3px); }
-    :is(a, button):hover > .ico-arrow-right,
-    :is(a, button):hover > span > .ico-arrow-right { transform: translateX(3px); }
-    :is(a, button):hover > .ico-arrow-ext { transform: translate(2px, -2px); }
-    :is(a, button):hover > .ico-arrow-up { transform: translateY(-2px); }
-}
 
 :is(a, button):focus-visible {
     outline: 2px solid var(--accent);
