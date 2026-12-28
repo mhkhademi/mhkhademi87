@@ -42,6 +42,7 @@
     display: inline-block;
     vertical-align: middle;
 }
+[dir="rtl"] .ico-arrow-ext { transform: scaleX(-1); }
 
 .back-link, .lb-btn {
     display: inline-flex;
