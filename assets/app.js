@@ -68,6 +68,8 @@
                 });
                 fb.classList.add("active");
                 fb.setAttribute("aria-pressed", "true");
+                var wrap = document.querySelector(".projects-wrap");
+                if (wrap) wrap.setAttribute("data-active-filter", cat);
                 projects.forEach(function (p) {
                     var match = cat === "all" || p.getAttribute("data-cat") === cat;
                     p.classList.toggle("hidden", !match);

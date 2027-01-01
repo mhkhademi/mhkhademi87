@@ -330,6 +330,7 @@
         gap: 12px;
     }
     .proj-thumb { order: -1; }
+    #projects .projects-wrap[data-active-filter="all"] .proj:nth-child(n+4) { display: none; }
 }
 .proj.featured h3 { font-size: 1.25rem; }
 .proj.featured .proj-badge { background: var(--accent-soft); color: var(--accent-hover); }
